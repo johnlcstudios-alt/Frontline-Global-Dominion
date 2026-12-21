@@ -1,0 +1,37 @@
+name: Build Windows release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build and verify the game and launcher
+        run: npm ci; npm run build:exe
+        shell: pwsh
+
+      - name: Create GitHub release and upload the Windows executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" "release/Frontline-Global-Dominion.exe" --title "FRONTLINE: GLOBAL DOMINION $env:GITHUB_REF_NAME" --generate-notes
+        shell: pwsh

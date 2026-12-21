@@ -1,0 +1,2814 @@
+{
+  "schema": "frontline-vox-manifest-v2",
+  "masterScale": {
+    "terrainBlockMeters": 1,
+    "detailVoxelMeters": 0.25,
+    "ratio": "four detail voxels per terrain meter"
+  },
+  "artDirection": "chunky silhouette-first military voxel, flat faction palette, no photoreal texture",
+  "provenance": "Generated from original project source; no external model inputs",
+  "assets": [
+    {
+      "id": "helios_infantry_rifle",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_rifle.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 560,
+      "bytes": 3336,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_infantry_heavy",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_heavy.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 560,
+      "bytes": 3336,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_infantry_at",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_at.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 575,
+      "bytes": 3396,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_infantry_aa",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_aa.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 575,
+      "bytes": 3396,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_infantry_recon",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_recon.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 579,
+      "bytes": 3412,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_infantry_engineer",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_engineer.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 618,
+      "bytes": 3568,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_infantry_specops",
+      "faction": "helios",
+      "category": "infantry",
+      "path": "assets/vox/helios/infantry_specops.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 576,
+      "bytes": 3400,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_mbt",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_mbt.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_heavy",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_heavy.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_ifv",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_ifv.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_rocket",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_rocket.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_artillery",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_artillery.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_technical",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_technical.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2250,
+      "bytes": 10096,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_supply",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_supply.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2592,
+      "bytes": 11464,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_scout",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_scout.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_radar",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_radar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2016,
+      "bytes": 9160,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_sam_carrier",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_sam_carrier.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_shorad",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_shorad.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_vehicle_atgm",
+      "faction": "helios",
+      "category": "vehicles",
+      "path": "assets/vox/helios/vehicle_atgm.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2332,
+      "bytes": 10424,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_aircraft_heli",
+      "faction": "helios",
+      "category": "aircraft",
+      "path": "assets/vox/helios/aircraft_heli.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 558,
+      "bytes": 3328,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "mainRotor",
+        "tailRotor"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_aircraft_fighter",
+      "faction": "helios",
+      "category": "aircraft",
+      "path": "assets/vox/helios/aircraft_fighter.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 494,
+      "bytes": 3072,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_aircraft_bomber",
+      "faction": "helios",
+      "category": "aircraft",
+      "path": "assets/vox/helios/aircraft_bomber.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 666,
+      "bytes": 3760,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_aircraft_drone",
+      "faction": "helios",
+      "category": "aircraft",
+      "path": "assets/vox/helios/aircraft_drone.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 246,
+      "bytes": 2080,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_aircraft_transport",
+      "faction": "helios",
+      "category": "aircraft",
+      "path": "assets/vox/helios/aircraft_transport.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 558,
+      "bytes": 3328,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "mainRotor",
+        "tailRotor"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_hq",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_hq.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3717,
+      "bytes": 15964,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_barracks",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_barracks.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_factory",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_factory.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4371,
+      "bytes": 18580,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_hangar",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_hangar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4371,
+      "bytes": 18580,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_power",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_power.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3748,
+      "bytes": 16088,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_depot",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_depot.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_refinery",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_refinery.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_tech",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_tech.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_radar",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_radar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4016,
+      "bytes": 17160,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_repair",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_repair.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_turret",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_turret.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 2984,
+      "bytes": 13032,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_aa",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_aa.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 2984,
+      "bytes": 13032,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_bunker",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_bunker.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "helios_building_superweapon",
+      "faction": "helios",
+      "category": "buildings",
+      "path": "assets/vox/helios/building_superweapon.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3544,
+      "bytes": 15272,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_rifle",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_rifle.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 560,
+      "bytes": 3336,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_heavy",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_heavy.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 560,
+      "bytes": 3336,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_at",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_at.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 575,
+      "bytes": 3396,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_aa",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_aa.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 575,
+      "bytes": 3396,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_recon",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_recon.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 579,
+      "bytes": 3412,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_engineer",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_engineer.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 618,
+      "bytes": 3568,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_infantry_specops",
+      "faction": "iron_pact",
+      "category": "infantry",
+      "path": "assets/vox/iron_pact/infantry_specops.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 576,
+      "bytes": 3400,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_mbt",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_mbt.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_heavy",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_heavy.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_ifv",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_ifv.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_rocket",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_rocket.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_artillery",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_artillery.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_technical",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_technical.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2250,
+      "bytes": 10096,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_supply",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_supply.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2592,
+      "bytes": 11464,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_scout",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_scout.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_radar",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_radar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2016,
+      "bytes": 9160,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_sam_carrier",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_sam_carrier.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_shorad",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_shorad.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_vehicle_atgm",
+      "faction": "iron_pact",
+      "category": "vehicles",
+      "path": "assets/vox/iron_pact/vehicle_atgm.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2332,
+      "bytes": 10424,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_aircraft_heli",
+      "faction": "iron_pact",
+      "category": "aircraft",
+      "path": "assets/vox/iron_pact/aircraft_heli.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 558,
+      "bytes": 3328,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "mainRotor",
+        "tailRotor"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_aircraft_fighter",
+      "faction": "iron_pact",
+      "category": "aircraft",
+      "path": "assets/vox/iron_pact/aircraft_fighter.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 494,
+      "bytes": 3072,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_aircraft_bomber",
+      "faction": "iron_pact",
+      "category": "aircraft",
+      "path": "assets/vox/iron_pact/aircraft_bomber.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 666,
+      "bytes": 3760,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_aircraft_drone",
+      "faction": "iron_pact",
+      "category": "aircraft",
+      "path": "assets/vox/iron_pact/aircraft_drone.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 246,
+      "bytes": 2080,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_aircraft_transport",
+      "faction": "iron_pact",
+      "category": "aircraft",
+      "path": "assets/vox/iron_pact/aircraft_transport.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 558,
+      "bytes": 3328,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "mainRotor",
+        "tailRotor"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_hq",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_hq.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3717,
+      "bytes": 15964,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_barracks",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_barracks.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_factory",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_factory.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4371,
+      "bytes": 18580,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_hangar",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_hangar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4371,
+      "bytes": 18580,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_power",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_power.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3748,
+      "bytes": 16088,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_depot",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_depot.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_refinery",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_refinery.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_tech",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_tech.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_radar",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_radar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4016,
+      "bytes": 17160,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_repair",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_repair.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_turret",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_turret.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 2984,
+      "bytes": 13032,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_aa",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_aa.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 2984,
+      "bytes": 13032,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_bunker",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_bunker.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "iron_pact_building_superweapon",
+      "faction": "iron_pact",
+      "category": "buildings",
+      "path": "assets/vox/iron_pact/building_superweapon.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3544,
+      "bytes": 15272,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_rifle",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_rifle.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 560,
+      "bytes": 3336,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_heavy",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_heavy.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 560,
+      "bytes": 3336,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_at",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_at.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 575,
+      "bytes": 3396,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_aa",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_aa.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 575,
+      "bytes": 3396,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_recon",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_recon.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 579,
+      "bytes": 3412,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_engineer",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_engineer.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 618,
+      "bytes": 3568,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_infantry_specops",
+      "faction": "meridian",
+      "category": "infantry",
+      "path": "assets/vox/meridian/infantry_specops.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        12,
+        12,
+        16
+      ],
+      "voxelCount": 576,
+      "bytes": 3400,
+      "scaleMeters": 0.25,
+      "parts": [
+        "body",
+        "head",
+        "legs",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_mbt",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_mbt.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_heavy",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_heavy.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_ifv",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_ifv.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_rocket",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_rocket.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_artillery",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_artillery.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_technical",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_technical.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2250,
+      "bytes": 10096,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_supply",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_supply.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2592,
+      "bytes": 11464,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_scout",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_scout.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2116,
+      "bytes": 9560,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_radar",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_radar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2016,
+      "bytes": 9160,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_sam_carrier",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_sam_carrier.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_shorad",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_shorad.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2224,
+      "bytes": 9992,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_vehicle_atgm",
+      "faction": "meridian",
+      "category": "vehicles",
+      "path": "assets/vox/meridian/vehicle_atgm.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        20,
+        24,
+        12
+      ],
+      "voxelCount": 2332,
+      "bytes": 10424,
+      "scaleMeters": 0.25,
+      "parts": [
+        "hull",
+        "turret",
+        "weapon"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_aircraft_heli",
+      "faction": "meridian",
+      "category": "aircraft",
+      "path": "assets/vox/meridian/aircraft_heli.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 558,
+      "bytes": 3328,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "mainRotor",
+        "tailRotor"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_aircraft_fighter",
+      "faction": "meridian",
+      "category": "aircraft",
+      "path": "assets/vox/meridian/aircraft_fighter.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 494,
+      "bytes": 3072,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_aircraft_bomber",
+      "faction": "meridian",
+      "category": "aircraft",
+      "path": "assets/vox/meridian/aircraft_bomber.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 666,
+      "bytes": 3760,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_aircraft_drone",
+      "faction": "meridian",
+      "category": "aircraft",
+      "path": "assets/vox/meridian/aircraft_drone.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 246,
+      "bytes": 2080,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "wings"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_aircraft_transport",
+      "faction": "meridian",
+      "category": "aircraft",
+      "path": "assets/vox/meridian/aircraft_transport.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        10
+      ],
+      "voxelCount": 558,
+      "bytes": 3328,
+      "scaleMeters": 0.25,
+      "parts": [
+        "fuselage",
+        "mainRotor",
+        "tailRotor"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_hq",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_hq.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3717,
+      "bytes": 15964,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_barracks",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_barracks.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_factory",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_factory.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4371,
+      "bytes": 18580,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_hangar",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_hangar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4371,
+      "bytes": 18580,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_power",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_power.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3748,
+      "bytes": 16088,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_depot",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_depot.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_refinery",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_refinery.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_tech",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_tech.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_radar",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_radar.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 4016,
+      "bytes": 17160,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_repair",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_repair.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_turret",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_turret.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 2984,
+      "bytes": 13032,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_aa",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_aa.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 2984,
+      "bytes": 13032,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_bunker",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_bunker.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3756,
+      "bytes": 16120,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "meridian_building_superweapon",
+      "faction": "meridian",
+      "category": "buildings",
+      "path": "assets/vox/meridian/building_superweapon.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        24,
+        24,
+        16
+      ],
+      "voxelCount": 3544,
+      "bytes": 15272,
+      "scaleMeters": 0.25,
+      "parts": [
+        "foundation",
+        "body",
+        "factionMarking"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_tree",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/tree.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 868,
+      "bytes": 4568,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_rock",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/rock.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 1272,
+      "bytes": 6184,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_cactus",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/cactus.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 152,
+      "bytes": 1704,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_derrick",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/derrick.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 568,
+      "bytes": 3368,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_crystal",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/crystal.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 240,
+      "bytes": 2056,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_barrel",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/barrel.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 704,
+      "bytes": 3912,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_supply_crate",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/supply_crate.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 1440,
+      "bytes": 6856,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    },
+    {
+      "id": "prop_rubble",
+      "faction": "neutral",
+      "category": "prop",
+      "path": "assets/vox/props/rubble.vox",
+      "format": "MagicaVoxel v150",
+      "size": [
+        16,
+        16,
+        18
+      ],
+      "voxelCount": 1440,
+      "bytes": 6856,
+      "scaleMeters": 0.25,
+      "parts": [
+        "static"
+      ],
+      "source": "scripts/generate_vox_library.mjs",
+      "license": "Original IP — project license",
+      "technicalChecksPassed": true
+    }
+  ]
+}

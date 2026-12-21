@@ -1,0 +1,27 @@
+{
+  "name": "frontline-global-dominion",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "FRONTLINE: GLOBAL DOMINION — Original Voxel 3D Real-Time Strategy Game",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "vox": "node scripts/generate_vox_library.mjs",
+    "screenshots": "node scripts/capture_readme_screenshots.mjs",
+    "build:exe": "npm run vox && npm test && npm run build && node desktop/prepare_assets.mjs && dotnet publish desktop/FrontlineLauncher.csproj -c Release -o release"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^3.0.4"
+  }
+}

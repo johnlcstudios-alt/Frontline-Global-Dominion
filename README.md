@@ -1,164 +1,171 @@
 <div align="center">
 
-[FRONTLINE: GLOBAL DOMINION — Voxel RTS](docs/images/banner.webp)
+![FRONTLINE: GLOBAL DOMINION — voxel battlefield](docs/images/banner.webp)
 
 # FRONTLINE: GLOBAL DOMINION
 
-### A Voxel 3D Real-Time Strategy Game — Modern Military Warfare, Built Block by Block
+### A modern military voxel real-time strategy game by **JohnLC OSS**
 
-**Build the base. Command the army. Blow it apart, voxel by voxel.**
+Build a base, command combined-arms forces, and fight across block-built battlefields.
 
-[[Status](https://img.shields.io/badge/status-in--development-orange?style=for-the-badge)](#roadmap)
-[[Genre](https://img.shields.io/badge/genre-Voxel%203D%20RTS-blue?style=for-the-badge)](#features)
-[[Art](https://img.shields.io/badge/art-chunky%20voxel-green?style=for-the-badge)](#voxel-art-direction)
-[[Factions](https://img.shields.io/badge/factions-3-red?style=for-the-badge)](#factions)
-[[Commanders](https://img.shields.io/badge/commanders-9-purple?style=for-the-badge)](#commanders)
+[![Version](https://img.shields.io/badge/version-0.9.0-159ee8?style=for-the-badge)](#download-and-run)
+[![Factions](https://img.shields.io/badge/factions-3-bc343f?style=for-the-badge)](#factions)
+[![Commanders](https://img.shields.io/badge/commanders-9-7049ae?style=for-the-badge)](#commanders)
+[![Voxel sources](https://img.shields.io/badge/voxel%20sources-122-459c65?style=for-the-badge)](#voxel-pipeline)
 
-[Features](#features) • [Voxel Art](#voxel-art-direction) • [Factions](#factions) • [Commanders](#commanders) • [Modes](#game-modes) • [Getting Started](#getting-started) • [Roadmap](#roadmap)
+[Screenshots](#screenshots) · [Features](#features) · [Controls](#controls) · [Build from source](#build-from-source) · [Known limits](#known-limitations)
 
 </div>
 
-> An original **voxel** RTS inspired by the depth of classic modern-warfare RTS design: base construction, asymmetric factions, commander doctrines, resource economies, combined-arms combat, and intelligent enemy commanders — every tank, building, tree, and explosion built from voxels. All factions, units, artwork, music, and narrative are original.
+FRONTLINE: GLOBAL DOMINION is an original 3D RTS made with TypeScript, Three.js, and WebGL2. It combines faction-specific armies, base construction, resource and power management, research, tactical combat, AI skirmishes, and a live voxel battlefield. **JohnLC OSS** is the studio brand; factions, commanders, models, maps, music, and story content are original to this project.
 
-[Voxel gameplay — desert base and HUD](docs/images/gameplay-base.webp)
+## Screenshots
 
-## About
-Begin with a small voxel outpost. Establish your economy, expand, research, build an army of voxel infantry, vehicles, and aircraft, then defeat commanders who build, scout, adapt, and counter-attack.
+These screenshots were captured from the running game in Microsoft Edge at 1600×900.
 
-| | |
-|---|---|
-| **Genre** | Voxel 3D RTS / Modern Military Warfare |
-| **Perspective** | Elevated isometric tactical camera (pan/zoom/rotate/tilt) |
-| **Visual Style** | Chunky voxel, flat-shaded, limited palette, voxel destruction |
-| **Players** | Campaign & skirmish vs AI, multiplayer-ready architecture |
+### Main menu
 
-[Voxel urban battle](docs/images/battle-urban.webp)
+![Main menu running in the game](docs/images/screenshots/main-menu.png)
+
+### Skirmish setup
+
+![Skirmish setup with difficulty, map size, and unlimited-economy controls](docs/images/screenshots/skirmish-setup.png)
+
+### Battle HUD
+
+![Live battle HUD showing unlimited resources, build categories, and production status](docs/images/screenshots/battle-hud.png)
 
 ## Features
-- **Voxel everything** — destructible voxel terrain/buildings, voxel particles, voxel rubble
-- **Base construction** — placement, construction animation (built up block-by-block), power, repair, destruction
-- **3 asymmetric factions, 9 commander doctrines**
-- **Combined arms** — infantry, vehicles, aircraft, drones, artillery, superweapons
-- **Living battlefield** — animated voxel turrets/rotors, recoil, tracers, dynamic weather, day/night
-- **Economy, tech trees, fog of war, radar, veterancy, formations**
-- **Strategic AI**, campaign/skirmish/gauntlet, save/load, replays, multiplayer-ready
 
+- **Three asymmetric factions** with nine commander doctrines and distinct unit, building, weapon, and technology rosters.
+- **Eight voxel maps**, sized 96×96 or 112×112, with terrain elevation, strategic points, resource nodes, roads, rivers, bridges, biome props, weather, and day/night lighting.
+- **Base construction and economy:** place, build, repair, sell, and defend structures; manage supplies, fuel, materials, power, and population.
+- **Combined-arms combat:** infantry, tanks, IFVs, artillery, mobile air defence, helicopters, fighters, bombers, drones, missiles, ballistic shells, EMP, and superweapons.
+- **Skirmish difficulty options:** Easy and Normal AI react and attack more slowly. The player also deals 1.6× damage to Easy enemies and 1.3× to Normal enemies in skirmishes.
+- **Unlimited economy option:** free player construction, training, research, repairs, upgrades, and abilities; no player population limit and no player power brownouts. The AI economy stays standard.
+- **Defense upgrades:** Reinforced Bastion increases a defensive structure’s health by 40%; Fire Control Array increases damage and range by 20% and reduces reload time by 10%.
+- **Production overview:** a persistent HUD list tracks every friendly structure under construction and every unit in a production queue. Select a row to focus its production building.
+- **Building categories:** filter Command, Production, Economy, Defense, Support, or Strategic structures in the build panel.
+- **Tactical controls:** box selection, formations, attack-move, patrol, guard, hold, focus fire, minimap movement, and control groups 1–9.
+- **Other modes and tools:** 15 campaign missions, Commander Gauntlet, Combat School, replay playback, local save/load, and a voxel map editor.
+- **Live voxel presentation:** chunked terrain, greedy-meshed voxel geometry, part-based unit animation, projectiles, particles, destruction, fog of war, and synthesized audio.
 
-## Voxel Art Direction
-- **Everything is voxel:** terrain, units, buildings, props, trees, projectiles, explosions, smoke, debris, clouds, water — built from cubes on a consistent voxel grid.
-- **Chunky, readable silhouettes:** exaggerated proportions, strong faction colors, clear team-color voxels. Readable at max zoom-out.
-- **Voxel scale:** define one master voxel unit (e.g. 0.25m infantry detail / 1m terrain block); document it and never mix scales arbitrarily.
-- **Palette:** limited, curated per faction/biome; flat-shaded faces, baked AO / per-face shading, no photoreal textures. Detail comes from voxel placement, not texture maps.
-- **Destruction is voxel-native:** buildings/units shed individual voxel chunks, collapse block-by-block, leave voxel rubble and craters. Damage = missing/scorched voxels.
-- **Animation:** voxel models are rigged in parts (turret, barrel, rotor, limbs as voxel sub-models) — rotate/translate parts, squash-and-stretch lightly, never deform voxels.
-- **VFX:** voxel particles for explosions, smoke, fire, dust, splashes, muzzle flash; tracers/missile trails as glowing voxel trails.
-- **Tools/formats:** MagicaVoxel (.vox) as source, exported/converted to engine meshes with greedy meshing; keep .vox sources in repo. Alternatives: Goxel, Qubicle.
-- **Performance:** greedy meshing, chunked terrain, instancing for repeated voxel props, merged static voxel meshes, LOD by voxel decimation. Never render one draw call per voxel.
+## Screenshots and key art
 
+The screenshots above show the current running build. Additional faction and battlefield artwork is available below.
+
+| Helios Defense Alliance | Iron Pact Directorate | Meridian Liberation Front |
+|---|---|---|
+| ![Helios voxel faction art](docs/images/faction-helios.webp) | ![Iron Pact voxel faction art](docs/images/faction-iron-pact.webp) | ![Meridian voxel faction art](docs/images/faction-meridian.webp) |
+
+![Voxel urban battlefield artwork](docs/images/battle-urban.webp)
 
 ## Factions
-### 🔵 Helios Defense Alliance
-[Helios](docs/images/faction-helios.webp)
-*High-tech, air power, precision, intelligence.* Blue/white sleek voxel designs, glowing cyan accents. Units: Rifleman, Engineer, Anti-Armor, Recon, Spec Ops, MBT, IFV, Missile/EW vehicles, fighters, attack helicopter, bomber, drones. **Superweapon:** high-altitude precision strike.
 
-### 🔴 Iron Pact Directorate
-[Iron Pact](docs/images/faction-iron-pact.webp)
-*Industry, heavy armor, artillery, fortifications.* Red/gunmetal bulky voxel designs. Units: Heavy infantry, Shock Troopers, Heavy MBT, Siege Tank, artillery, MLRS, APC, mobile AA, bomber, gunship. **Superweapon:** strategic artillery installation.
-
-### 🟢 Meridian Liberation Front
-[Meridian](docs/images/faction-meridian.webp)
-*Asymmetry, mobility, guerrilla warfare.* Olive/tan improvised voxel designs, camo netting, jungle bases. Units: Militia, Saboteur, Demolition, Infiltrators, technicals, mobile artillery, light helicopter, drones. **Superweapon:** electromagnetic disruption system.
+| Faction | Doctrine | Example units |
+|---|---|---|
+| **Helios Defense Alliance** | Precision, air power, intelligence, and electronic warfare | Rifle squads, Skyguard mobile interceptor, IFV, MBT, drone, strike aircraft |
+| **Iron Pact Directorate** | Heavy armor, industry, artillery, and fortifications | Shock infantry, Palisade SHORAD, siege tank, MLRS, artillery, gunship |
+| **Meridian Liberation Front** | Mobility, stealth, salvage, and improvised weapons | Militia, technical, Dustcat tank-hunter, mobile artillery, light helicopter |
 
 ## Commanders
-| Faction | Commander | Doctrine |
-|---|---|---|
-| Helios | Air Superiority / Tactical Systems / Expeditionary | Aviation / drones+EW / rapid combined arms |
-| Iron Pact | Armored / Industrial / Strategic Artillery | Tanks / mass production / siege |
-| Meridian | Guerrilla / Logistics / Special Ops | Stealth+ambush / cheap sustainment / sabotage |
 
-Each: personality, exclusive voxel unit variants, upgrades, ability tree (recon, reinforcements, repair, air support, EW, bombardment), distinct AI.
-
-## Game Modes
-**Campaign** (3 storylines, 5+ missions each) · **Skirmish** (fully configurable, multi-AI/teams) · **Commander Gauntlet** (defeat all 9) · **Multiplayer-ready** (PvP/co-op/lobbies) · Survival, Sandbox, Training, Replay, Spectator, **Voxel Map Editor**
-
-## Core Systems
-<details><summary><b>🏗️ Base & Economy</b></summary>
-HQ, Construction Yard, Barracks, Vehicle Factory, Hangar, Supply Depot, Refinery, Power Plant, Tech Center, Radar, Repair, Turrets, AA, Bunker, Superweapon. Supplies/fuel/materials/power; automated voxel supply trucks between fields and refineries.
-</details>
-<details><summary><b>⚔️ Combat & Weapons</b></summary>
-Attack-move, guard, stances, patrol, focus fire, LOS, armor/damage types, counters. MGs, autocannons, tank cannons, guided/SAM missiles, artillery, rockets, bombs, EMP, incendiary — distinct voxel projectiles/VFX/audio per weapon.
-</details>
-<details><summary><b>🧠 AI / ✈️ Aircraft / 🌦️ Environment</b></summary>
-Easy–Brutal AI (better decisions, not cheats). Voxel aircraft: takeoff, banking, strafing, rearming. Voxel biomes: desert, urban, jungle, snow, coastal, mountain; rain/snow/sandstorm/fog, day/night.
-</details>
-
-
-## Start-Up & Main Menu Screens
-![Start-Up Screen](docs/images/startup-screen.webp)
-*Start-up / title screen — studio splash, animated voxel backdrop, real loading bar, press any key.*
-
-![Main Menu](docs/images/main-menu.webp)
-*Main menu — Campaign, Skirmish, Commander Gauntlet, Multiplayer, Training, Settings, Exit over a live voxel base.*
-
-Full specification (boot sequence, first-launch flow, attract mode, every menu path, accessibility) is in [`PROMPT.md` §14A](PROMPT.md).
+Each faction has three doctrine commanders. Helios fields Air Superiority, Tactical Systems, and Expeditionary; Iron Pact fields Armored, Industrial, and Strategic Artillery; Meridian fields Guerrilla, Logistics, and Special Ops. Commanders have individual AI weights, bonuses, and unlockable abilities.
 
 ## Controls
+
 | Input | Action |
 |---|---|
-| LMB / Drag / Shift+LMB | Select / drag-select / add |
-| RMB | Move / attack |
-| A+LMB | Attack-move |
-| Ctrl+1–9 / 1–9 | Control groups |
-| WASD / wheel / MMB | Pan / zoom / rotate-tilt |
+| Left click / drag | Select / box select |
+| Shift + left click | Add to selection |
+| Double-click a unit | Select visible units of the same type |
+| Right click | Move, attack, gather, repair, or capture |
+| A, then click | Attack-move |
+| H / S / P / G | Hold / stop / patrol / guard |
+| Ctrl + 1–9 / 1–9 | Assign / recall a control group |
+| WASD / arrow keys / edge scroll | Pan camera |
+| Mouse wheel | Zoom |
+| Q / E or middle-mouse drag | Rotate / tilt camera |
+| Space | Pause / resume |
+| Escape | Cancel the current action / open the game menu |
 
-## Getting Started
-> ⚠️ In development. Engine finalized after repo inspection (Unity/Godot/Unreal). Voxel pipeline: MagicaVoxel `.vox` → greedy-meshed engine meshes.
+## Download and run
+
+### Windows executable
+
+Download `Frontline-Global-Dominion.exe` from the [latest GitHub release](https://github.com/johnlcstudios-alt/Frontline-Global-Dominion/releases/latest). The launcher needs the .NET 8 Desktop Runtime and Microsoft Edge WebView2 Runtime. Windows 11 usually includes WebView2.
+
+### Browser development build
+
+Requirements: Node.js 20+, npm 10+, and a browser with WebGL2.
+
 ```bash
-git clone https://github.com/<your-username>/frontline-global-dominion.git
-cd frontline-global-dominion
-# TODO: engine-specific run instructions
+npm install
+npm run dev
 ```
 
-## Project Structure
+For a production website build:
+
+```bash
+npm run build
+npm run preview
+```
+
+### Build the Windows executable
+
+On Windows with the .NET 8 SDK installed:
+
+```bash
+npm run build:exe
+```
+
+The standalone launcher is written to `release/Frontline-Global-Dominion.exe`.
+
+### Tests and voxel sources
+
+```bash
+npm test
+npm run typecheck
+npm run vox
+```
+
+The `.vox` generator writes 122 MagicaVoxel v150 source models and refreshes `assets/vox/manifest.json`. The screenshot capture helper uses Microsoft Edge and the local Vite server:
+
+```bash
+npm run dev
+npm run screenshots
+```
+
+## Project layout
+
 ```text
-frontline-global-dominion/
-├── docs/images/        # README voxel key art
-├── docs/design/        # GDD, faction/unit specs, voxel style guide
-├── src/                # gameplay, AI, simulation, UI, voxel meshing
-├── assets/vox/         # .vox source models (units/buildings/props)
-├── assets/meshes/      # exported greedy-meshed models
-├── assets/audio/  assets/ui/
-├── maps/  tests/  PROMPT.md  README.md
+assets/vox/       Original faction and environment MagicaVoxel sources
+desktop/          WebView2 Windows launcher source
+docs/design/      Game design, architecture, installation, and test notes
+docs/images/      Screenshots and faction/battlefield artwork
+scripts/          Voxel asset and screenshot generation tools
+src/data/         Factions, units, maps, commanders, and technology
+src/sim/          Deterministic simulation, combat, economy, and AI
+src/ui/           Boot, menus, HUD, map editor, and battle session
+src/voxel/        Parsing, greedy meshing, terrain, and runtime models
+tests/            Gameplay, simulation, and voxel asset checks
 ```
 
-## Architecture
-Modular: Game State, Voxel World/Chunks, Camera, Input, Selection, Commands, Pathfinding, Formations, Building, Production, Resources, Combat, Voxel Destruction, Animation, VFX, Factions/Commanders, Tech, Fog/Radar, AI, Missions, Audio, Multiplayer, Save/Load, UI. Performance: greedy meshing, chunking, instancing, pooling, LOD by voxel decimation, spatial partitioning.
+## Technical notes
 
-Orchestration: `/reverse-engineer-anything` · `/agent-reach` (research) · `/create-game-assets` (voxel asset production)
+Matches use a deterministic 20 Hz simulation. Static voxel geometry is greedily meshed and terrain is split into chunks. Unit rigs animate grouped voxel meshes such as turrets, barrels, legs, and rotors; rendering does not create a draw call for every source voxel. The simulation command log supports deterministic battle replay and a future multiplayer transport layer.
 
-## Roadmap
-- [x] Phase 1 — Research, design, voxel style guide
-- [ ] Phase 2 — Foundation: voxel terrain, camera, selection, movement
-- [ ] Phase 3 — Base construction & economy
-- [ ] Phase 4 — Combat foundation
-- [ ] Phase 5 — All 3 factions
-- [ ] Phase 6 — Abilities, tech, fog, AI, aircraft, superweapons, weather
-- [ ] Phase 7 — Modes: skirmish/campaign/gauntlet/multiplayer
-- [ ] Phase 8 — Voxel art/audio production pass
-- [ ] Phase 9 — Testing & optimization
-- [ ] Phase 10 — Polish
+## Known limitations
 
-## Minimum Playable Release
-1 playable + 1 AI faction, 1 voxel map, camera/selection/groups, infantry+vehicle production, economy, 6+ units (3+ vehicles), combat, voxel building destruction, basic abilities, AI, victory/defeat, pause/speed, save/load.
+- Online multiplayer is offline; there is no lobby service or network transport.
+- Unit transport capacity and boarding are not simulated.
+- The current interface language is English.
+- The MagicaVoxel files are original procedural source assets; detailed external artist passes and recorded voice performances are not included.
 
-## Contributing
-Fork → branch → modular code → no placeholder cubes as final assets (irony noted: finished assets *are* cubes, but designed voxel models, not grey boxes) → test before expanding → PR with what works/doesn't.
+## License and originality
 
-## Originality & IP
-Genre reference only. No existing game's names, logos, units, art, music, maps, code, or assets are reproduced. Everything here is original.
-
-## License
-TBD — add `LICENSE` before public release.
+This project is published under the MIT License in [`LICENSE`](LICENSE). Game content is original and does not reproduce another game’s art, code, map, music, names, or dialogue.
 
 ---
-<div align="center"><b>Establish the base. Command massive voxel armies. Watch it all come apart block by block.</b></div>
+
+<div align="center"><b>FRONTLINE: GLOBAL DOMINION · A JohnLC OSS project</b></div>
