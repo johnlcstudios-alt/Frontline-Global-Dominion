@@ -27,7 +27,12 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Build and verify the game and launcher
-        run: npm ci; npm run build:exe
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build:exe
+          exit $LASTEXITCODE
         shell: pwsh
 
       - name: Create GitHub release and upload the Windows executable

@@ -8,7 +8,7 @@
 
 Build a base, command combined-arms forces, and fight across block-built battlefields.
 
-[![Version](https://img.shields.io/badge/version-0.9.0-159ee8?style=for-the-badge)](#download-and-run)
+[![Version](https://img.shields.io/badge/version-1.0.0-159ee8?style=for-the-badge)](#download-and-run)
 [![Factions](https://img.shields.io/badge/factions-3-bc343f?style=for-the-badge)](#factions)
 [![Commanders](https://img.shields.io/badge/commanders-9-7049ae?style=for-the-badge)](#commanders)
 [![Voxel sources](https://img.shields.io/badge/voxel%20sources-122-459c65?style=for-the-badge)](#voxel-pipeline)
@@ -39,6 +39,7 @@ These screenshots were captured from the running game in Microsoft Edge at 1600�
 
 - **Three asymmetric factions** with nine commander doctrines and distinct unit, building, weapon, and technology rosters.
 - **Eight voxel maps**, sized 96×96 or 112×112, with terrain elevation, strategic points, resource nodes, roads, rivers, bridges, biome props, weather, and day/night lighting.
+- **Four battlefield scales** in Skirmish: Classic 96×96, Large 128×128, Huge 144×144, and Frontier 160×160. Resource fields and the outer strategic objectives scale with the selected map.
 - **Base construction and economy:** place, build, repair, sell, and defend structures; manage supplies, fuel, materials, power, and population.
 - **Combined-arms combat:** infantry, tanks, IFVs, artillery, mobile air defence, helicopters, fighters, bombers, drones, missiles, ballistic shells, EMP, and superweapons.
 - **Skirmish difficulty options:** Easy and Normal AI react and attack more slowly. The player also deals 1.6× damage to Easy enemies and 1.3× to Normal enemies in skirmishes.

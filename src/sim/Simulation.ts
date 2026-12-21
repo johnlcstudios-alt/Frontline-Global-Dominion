@@ -79,7 +79,7 @@ export class Simulation {
     this.rng = new SeededRNG(config.seed || 1042);
     this.terrain = config.customTerrain
       ? structuredClone(config.customTerrain)
-      : generateTerrain(config.biome, getMapById(config.mapId).size, config.seed || 1042);
+      : generateTerrain(config.biome, this.resolveMapSize(config), config.seed || 1042);
     this.fogGrid = new Uint8Array(this.terrain.width * this.terrain.height);
     this.blockedGrid = new Uint8Array(this.terrain.width * this.terrain.height);
 
@@ -89,6 +89,14 @@ export class Simulation {
     }
 
     this.initWorld();
+  }
+
+  private resolveMapSize(config: GameConfig): number {
+    const authoredSize = getMapById(config.mapId).size;
+    const requested = config.mapSize;
+    if (requested === undefined || !Number.isFinite(requested)) return authoredSize;
+    // Keep user saves/replays sane if config data has been hand-edited or is from an older mod.
+    return Math.max(96, Math.min(160, Math.round(requested / 16) * 16));
   }
 
   private initWorld(): void {

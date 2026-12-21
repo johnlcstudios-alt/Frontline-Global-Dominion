@@ -284,7 +284,7 @@ export class MainMenu {
 
         <div class="menu-bottom-left">
           <span class="badge green">LOCAL READY</span>
-          <span>v0.9.0 · 20Hz Deterministic Core</span>
+          <span>v1.0.0 · 20Hz Deterministic Core</span>
         </div>
         <div class="menu-bottom-right">
           <span>Multiplayer Relay: Offline (no network transport in this build)</span>
@@ -414,6 +414,15 @@ export class MainMenu {
         <div class="field"><label for="sk-map">Voxel Battlefield Map</label>
           <select id="sk-map">${MAPS.map((mp) => `<option value="${mp.id}">${mp.name} (${mp.size} × ${mp.size} · ${mp.biome})</option>`).join('')}</select>
         </div>
+        <div class="field"><label for="sk-map-size">Battlefield Scale</label>
+          <select id="sk-map-size">
+            <option value="128" selected>Large · 128 × 128</option>
+            <option value="144">Huge · 144 × 144</option>
+            <option value="160">Frontier · 160 × 160</option>
+            <option value="96">Classic · 96 × 96</option>
+          </select>
+          <div class="field-note">Larger maps spread resources and strategic objectives farther apart.</div>
+        </div>
         <div class="field"><label for="sk-diff">AI Difficulty</label>
           <select id="sk-diff">
             <option value="easy">Easy — relaxed, slow attacks, no superweapon</option>
@@ -486,6 +495,7 @@ export class MainMenu {
       const cfg: GameConfig = {
         mode: sandbox ? 'sandbox' : 'skirmish',
         mapId: map.id,
+        mapSize: parseInt((m.querySelector('#sk-map-size') as HTMLSelectElement).value, 10),
         biome: map.biome,
         seed: map.seed,
         weather: map.weather,

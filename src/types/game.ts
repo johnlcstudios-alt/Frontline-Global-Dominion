@@ -526,6 +526,8 @@ export interface MapDef {
 export interface GameConfig {
   mode: GameMode;
   mapId: string;
+  /** Optional custom square battlefield size; absent uses the authored map default. */
+  mapSize?: number;
   biome: BiomeId;
   seed: number;
   weather: WeatherType;

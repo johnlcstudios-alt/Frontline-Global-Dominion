@@ -107,8 +107,8 @@ export function generateTerrain(biome: BiomeId, size: number, seed: number): Ter
     { kind: 'materials', x: spawns[0].x - 1, z: spawns[0].z - 9, amount: 4000 },
     { kind: 'supplies', x: spawns[1].x - 9, z: spawns[1].z - 1, amount: 6500 },
     { kind: 'materials', x: spawns[1].x + 1, z: spawns[1].z + 9, amount: 4000 },
-    { kind: 'oil', x: 18, z: 18, amount: 9999 },
-    { kind: 'oil', x: size - 19, z: size - 19, amount: 9999 },
+    { kind: 'oil', x: Math.round(size * 0.2), z: Math.round(size * 0.2), amount: 9999 },
+    { kind: 'oil', x: Math.round(size * 0.8), z: Math.round(size * 0.8), amount: 9999 },
     { kind: 'supplies', x: Math.floor(size * 0.34), z: Math.floor(size * 0.34), amount: 5000 },
     { kind: 'supplies', x: Math.floor(size * 0.66), z: Math.floor(size * 0.66), amount: 5000 },
     { kind: 'materials', x: Math.floor(size / 2), z: Math.floor(size / 2), amount: 6000 }
@@ -116,9 +116,9 @@ export function generateTerrain(biome: BiomeId, size: number, seed: number): Ter
 
   // Strategic control points
   strategicPoints.push(
-    { name: 'Alpha Relay', x: 18, z: 18 },
+    { name: 'Alpha Relay', x: Math.round(size * 0.2), z: Math.round(size * 0.2) },
     { name: 'Central Plaza', x: Math.floor(size / 2), z: Math.floor(size / 2) },
-    { name: 'Omega Refinery', x: size - 19, z: size - 19 }
+    { name: 'Omega Refinery', x: Math.round(size * 0.8), z: Math.round(size * 0.8) }
   );
 
   // Scatter voxel props away from spawns/roads/water

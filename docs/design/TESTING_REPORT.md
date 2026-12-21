@@ -3,19 +3,24 @@
 ## Date
 2026-12-22
 
+## Version 1.0.0 Update
+- Skirmish offers 96, 128, 144, and 160 tile battlefield scales.
+- Custom sizes are clamped to the supported 96–160 tile range; map objectives scale with the map.
+- Reproducible `.vox` generation, gameplay tests, typecheck, production bundle, and Windows publish are run for this milestone.
+
 ## Automated Verification Summary
 | Check | Command | Result |
 |---|---|---|
 | TypeScript Strict Typecheck | `npm run typecheck` | **PASS** (0 errors) |
 | Production Bundle | `npm run build` | **PASS** (TypeScript check and Vite production build completed) |
-| Automated Test Suite | `npm test` | **PASS** (3 test files, 25/25 tests passed) |
+| Automated Test Suite | `npm test` | **PASS** (3 test files, 26/26 tests passed) |
 | `.vox` Library Generation | `npm run vox` | **PASS** (122 original MagicaVoxel v150 `.vox` files + `manifest.json`) |
 | Windows Launcher | `dotnet publish desktop/FrontlineLauncher.csproj -c Release -o release` | **PASS** (single-file Windows launcher published; existing WindowsBase reference conflict warning) |
 
 ### Bundle Output (`dist/`)
-- `dist/index.html`: `1.01 kB` (gzip `0.53 kB`)
+- `dist/index.html`: `1.02 kB` (gzip `0.54 kB`)
 - `dist/assets/index-RT2hYKHW.css`: `19.43 kB` (gzip `4.79 kB`)
-- `dist/assets/index-BLOuRbPp.js`: `258.04 kB` (gzip `75.38 kB`)
+- `dist/assets/index-Cz19mWIj.js`: `258.86 kB` (gzip `75.64 kB`)
 - `dist/assets/three-B_fiiGNb.js`: `471.41 kB` (gzip `117.69 kB`)
 
 ### Test Coverage (`tests/`)
@@ -29,6 +34,7 @@
 8. **Expanded vehicle roster:** Checks Helios mobile SAM, Iron Pact short-range air defence, and Meridian stealth ATGM unit specifications and weapon roles.
 9. **Skirmish accessibility and upgrades:** Checks difficulty damage multipliers, unlimited economy purchases/population/power, defense upgrade installation, and upgrade persistence in save/load.
 10. **Browser screenshot flow:** Microsoft Edge headless ran the boot-to-menu flow, opened skirmish setup, launched an unlimited-economy match, queued a unit, and captured 1600×900 screenshots in `docs/images/screenshots/`.
+11. **Version 1.0 battlefield scale:** Checks custom map sizing, supported-size clamping, and proportional strategic objective placement.
 
 ## Honest Limitations & Known Gaps
 - **Hardware visual performance:** Core screens were rendered and visually checked in headless Edge at 1600×900. Frame rate on end-user GPUs and camera feel still need testing on target hardware.

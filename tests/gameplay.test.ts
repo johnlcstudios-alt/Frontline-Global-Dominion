@@ -147,6 +147,17 @@ describe('Map scale and challenge tuning', () => {
     expect(sim.terrain.height).toBe(112);
   });
 
+  it('supports selectable large and frontier map sizes with proportionally placed objectives', () => {
+    const huge = new Simulation(skirmish({ mapId: 'desert_basin', mapSize: 144 }));
+    expect(huge.terrain.width).toBe(144);
+    expect(huge.terrain.height).toBe(144);
+    expect(huge.terrain.strategicPoints[0].x).toBe(29);
+    expect(huge.terrain.strategicPoints[2].x).toBe(115);
+
+    const clamped = new Simulation(skirmish({ mapSize: 1000 }));
+    expect(clamped.terrain.width).toBe(160);
+  });
+
   it('makes Easy and Normal less aggressive than the higher challenge levels without changing resources', () => {
     expect(AI_DIFFICULTY_PROFILE.easy.think).toBeGreaterThan(AI_DIFFICULTY_PROFILE.normal.think);
     expect(AI_DIFFICULTY_PROFILE.normal.think).toBeGreaterThan(AI_DIFFICULTY_PROFILE.hard.think);

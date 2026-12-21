@@ -2,6 +2,11 @@
 
 Status legend: `[x]` Implemented & verified in this build · `[~]` Implemented foundation / partial depth · `[ ]` Planned future work
 
+## Version 1.0.0 release milestone
+- [x] Configurable Skirmish battlefield scales from 96×96 to 160×160.
+- [x] Scale outer resource fields and strategic relays with the selected battlefield.
+- [x] Version metadata and player-facing build labels aligned to 1.0.0.
+
 - [x] **Phase 1 — Research, Design & Voxel Style Guide**
   - GDD, Voxel Style Guide, Technical Architecture, Install Guide
   - Comparative analysis of C&C Generals: Zero Hour, StarCraft II, Supreme Commander, CoH, Wargame
