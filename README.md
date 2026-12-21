@@ -1,6 +1,6 @@
 <div align="center">
 
-![FRONTLINE: GLOBAL DOMINION — Voxel RTS](docs/images/banner.webp)
+[FRONTLINE: GLOBAL DOMINION — Voxel RTS](docs/images/banner.webp)
 
 # FRONTLINE: GLOBAL DOMINION
 
@@ -8,11 +8,11 @@
 
 **Build the base. Command the army. Blow it apart, voxel by voxel.**
 
-[![Status](https://img.shields.io/badge/status-in--development-orange?style=for-the-badge)](#roadmap)
-[![Genre](https://img.shields.io/badge/genre-Voxel%203D%20RTS-blue?style=for-the-badge)](#features)
-[![Art](https://img.shields.io/badge/art-chunky%20voxel-green?style=for-the-badge)](#voxel-art-direction)
-[![Factions](https://img.shields.io/badge/factions-3-red?style=for-the-badge)](#factions)
-[![Commanders](https://img.shields.io/badge/commanders-9-purple?style=for-the-badge)](#commanders)
+[[Status](https://img.shields.io/badge/status-in--development-orange?style=for-the-badge)](#roadmap)
+[[Genre](https://img.shields.io/badge/genre-Voxel%203D%20RTS-blue?style=for-the-badge)](#features)
+[[Art](https://img.shields.io/badge/art-chunky%20voxel-green?style=for-the-badge)](#voxel-art-direction)
+[[Factions](https://img.shields.io/badge/factions-3-red?style=for-the-badge)](#factions)
+[[Commanders](https://img.shields.io/badge/commanders-9-purple?style=for-the-badge)](#commanders)
 
 [Features](#features) • [Voxel Art](#voxel-art-direction) • [Factions](#factions) • [Commanders](#commanders) • [Modes](#game-modes) • [Getting Started](#getting-started) • [Roadmap](#roadmap)
 
@@ -20,7 +20,7 @@
 
 > An original **voxel** RTS inspired by the depth of classic modern-warfare RTS design: base construction, asymmetric factions, commander doctrines, resource economies, combined-arms combat, and intelligent enemy commanders — every tank, building, tree, and explosion built from voxels. All factions, units, artwork, music, and narrative are original.
 
-![Voxel gameplay — desert base and HUD](docs/images/gameplay-base.webp)
+[Voxel gameplay — desert base and HUD](docs/images/gameplay-base.webp)
 
 ## About
 Begin with a small voxel outpost. Establish your economy, expand, research, build an army of voxel infantry, vehicles, and aircraft, then defeat commanders who build, scout, adapt, and counter-attack.
@@ -32,7 +32,7 @@ Begin with a small voxel outpost. Establish your economy, expand, research, buil
 | **Visual Style** | Chunky voxel, flat-shaded, limited palette, voxel destruction |
 | **Players** | Campaign & skirmish vs AI, multiplayer-ready architecture |
 
-![Voxel urban battle](docs/images/battle-urban.webp)
+[Voxel urban battle](docs/images/battle-urban.webp)
 
 ## Features
 - **Voxel everything** — destructible voxel terrain/buildings, voxel particles, voxel rubble
@@ -58,15 +58,15 @@ Begin with a small voxel outpost. Establish your economy, expand, research, buil
 
 ## Factions
 ### 🔵 Helios Defense Alliance
-![Helios](docs/images/faction-helios.webp)
+[Helios](docs/images/faction-helios.webp)
 *High-tech, air power, precision, intelligence.* Blue/white sleek voxel designs, glowing cyan accents. Units: Rifleman, Engineer, Anti-Armor, Recon, Spec Ops, MBT, IFV, Missile/EW vehicles, fighters, attack helicopter, bomber, drones. **Superweapon:** high-altitude precision strike.
 
 ### 🔴 Iron Pact Directorate
-![Iron Pact](docs/images/faction-iron-pact.webp)
+[Iron Pact](docs/images/faction-iron-pact.webp)
 *Industry, heavy armor, artillery, fortifications.* Red/gunmetal bulky voxel designs. Units: Heavy infantry, Shock Troopers, Heavy MBT, Siege Tank, artillery, MLRS, APC, mobile AA, bomber, gunship. **Superweapon:** strategic artillery installation.
 
 ### 🟢 Meridian Liberation Front
-![Meridian](docs/images/faction-meridian.webp)
+[Meridian](docs/images/faction-meridian.webp)
 *Asymmetry, mobility, guerrilla warfare.* Olive/tan improvised voxel designs, camo netting, jungle bases. Units: Militia, Saboteur, Demolition, Infiltrators, technicals, mobile artillery, light helicopter, drones. **Superweapon:** electromagnetic disruption system.
 
 ## Commanders
@@ -91,6 +91,16 @@ Attack-move, guard, stances, patrol, focus fire, LOS, armor/damage types, counte
 <details><summary><b>🧠 AI / ✈️ Aircraft / 🌦️ Environment</b></summary>
 Easy–Brutal AI (better decisions, not cheats). Voxel aircraft: takeoff, banking, strafing, rearming. Voxel biomes: desert, urban, jungle, snow, coastal, mountain; rain/snow/sandstorm/fog, day/night.
 </details>
+
+
+## Start-Up & Main Menu Screens
+![Start-Up Screen](docs/images/startup-screen.webp)
+*Start-up / title screen — studio splash, animated voxel backdrop, real loading bar, press any key.*
+
+![Main Menu](docs/images/main-menu.webp)
+*Main menu — Campaign, Skirmish, Commander Gauntlet, Multiplayer, Training, Settings, Exit over a live voxel base.*
+
+Full specification (boot sequence, first-launch flow, attract mode, every menu path, accessibility) is in [`PROMPT.md` §14A](PROMPT.md).
 
 ## Controls
 | Input | Action |
