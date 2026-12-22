@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -38,5 +39,7 @@ jobs:
       - name: Create GitHub release and upload the Windows executable
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$env:GITHUB_REF_NAME" "release/Frontline-Global-Dominion.exe" --title "FRONTLINE: GLOBAL DOMINION $env:GITHUB_REF_NAME" --generate-notes
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" "release/Frontline-Global-Dominion.exe" --title "FRONTLINE: GLOBAL DOMINION $env:GITHUB_REF_NAME" --generate-notes
+          exit $LASTEXITCODE
         shell: pwsh
