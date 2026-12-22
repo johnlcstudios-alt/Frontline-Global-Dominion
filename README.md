@@ -8,7 +8,7 @@
 
 Build a base, command combined-arms forces, and fight across block-built battlefields.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-159ee8?style=for-the-badge)](#download-and-run)
+[![Version](https://img.shields.io/badge/version-1.2.0-159ee8?style=for-the-badge)](#download-and-run)
 [![Factions](https://img.shields.io/badge/factions-3-bc343f?style=for-the-badge)](#factions)
 [![Commanders](https://img.shields.io/badge/commanders-9-7049ae?style=for-the-badge)](#commanders)
 [![Voxel sources](https://img.shields.io/badge/voxel%20sources-122-459c65?style=for-the-badge)](#voxel-pipeline)

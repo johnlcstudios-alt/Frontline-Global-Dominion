@@ -16,6 +16,7 @@ import {
   FormationType,
   GameSettings,
   PlayerProfile,
+  GameConfig,
   ReplayData,
   StanceType,
   UnitEntity,
@@ -41,7 +42,23 @@ export interface SessionOptions {
   restore?: SessionRestore;
   /** Live AI-vs-AI title backdrop session: HUD hidden, any input returns to the menu. */
   attract?: boolean;
+  /** Optional "Fight Again" action shown on the victory/defeat screen. */
+  onRematch?: (config: GameConfig) => void;
 }
+
+const MODE_LABELS: Partial<Record<GameConfig['mode'], string>> = {
+  campaign: 'Campaign',
+  skirmish: 'Skirmish',
+  gauntlet: 'Commander Gauntlet',
+  sandbox: 'Sandbox',
+};
+
+const DIFFICULTY_LABELS: Record<string, string> = {
+  easy: 'Easy',
+  normal: 'Normal',
+  hard: 'Hard',
+  brutal: 'Brutal',
+};
 
 const REPAIR_COST_SUPPLIES = 80;
 const projGeoCache = new Map<string, THREE.BoxGeometry>();
@@ -68,6 +85,7 @@ export class GameSession {
   private profile: PlayerProfile;
   private root: HTMLElement;
   private onExitToMenu: () => void;
+  private onRematch?: (config: GameConfig) => void;
 
   private terrainMesh: ChunkedTerrainMesh;
   private worldGroup = new THREE.Group();
@@ -146,6 +164,7 @@ export class GameSession {
     this.sim = sim;
     this.isReplay = isReplay;
     this.onExitToMenu = onExitToMenu;
+    this.onRematch = opts.onRematch;
     this.attract = !!opts.attract;
 
     this.vr.applyEnvironment(sim.terrain.biome, sim.config.weather, sim.config.timeOfDay);
@@ -1839,35 +1858,102 @@ export class GameSession {
       SaveSystem.saveReplay(replay);
     }
 
+    const enemyTeam = this.sim.teams.find((t) => t.team !== pTeam.team);
+    const enemyCommander = enemyTeam ? COMMANDERS[enemyTeam.commander] : undefined;
+    const enemyFaction = enemyTeam ? FACTIONS[enemyTeam.faction] : undefined;
+    const enemyUnits = enemyTeam ? this.sim.units.filter((u) => u.alive && u.team === enemyTeam.team).length : 0;
+    const enemyBuildings = enemyTeam ? this.sim.buildings.filter((b) => b.alive && b.team === enemyTeam.team).length : 0;
+    const enemyPoints = enemyTeam ? this.sim.strategicPoints.filter((sp) => sp.ownerTeam === enemyTeam.team).length : 0;
+    const playerCommander = COMMANDERS[pTeam.commander];
+    const faction = FACTIONS[pTeam.faction];
+    const clock = `${Math.floor(this.sim.elapsed / 60)}:${String(Math.floor(this.sim.elapsed % 60)).padStart(2, '0')}`;
+    const canRematch = !!this.onRematch && !this.isReplay;
+    const modeLabel = MODE_LABELS[mode] ?? mode;
+    const ribbonParts = [
+      modeLabel,
+      ...(obj.label && obj.label.toUpperCase() !== modeLabel.toUpperCase() ? [obj.label] : []),
+      ...(enemyTeam && DIFFICULTY_LABELS[enemyTeam.difficulty] ? [DIFFICULTY_LABELS[enemyTeam.difficulty]] : []),
+    ];
+    const recordNote = recorded
+      ? `${victory ? '+350 XP' : 'No XP awarded'} · Deterministic replay saved to Replay Theater.`
+      : 'Replay playback finished. Nothing was saved.';
+
     const modal = document.createElement('div');
-    modal.className = 'modal-backdrop end-card-wrap';
+    modal.className = 'match-end';
+    modal.dataset.result = victory ? 'victory' : 'defeat';
     modal.innerHTML = `
-      <div class="panel modal-card" style="text-align:center;">
-        <div class="end-kicker">${obj.label}</div>
-        <h2 style="font-size:2.1em;color:${victory ? '#45e67a' : '#ff4c5b'};">${victory ? 'VICTORY ACHIEVED' : 'COMMAND LOST'}</h2>
-        <p class="end-objective">${obj.text}</p>
-        <div class="debrief-stats">
-          <div><b>${pTeam.score}</b><small>Score</small></div><div><b>${pTeam.kills}</b><small>Enemy units</small></div>
-          <div><b>${pTeam.losses}</b><small>Units lost</small></div><div><b>${survivingUnits}</b><small>Survivors</small></div>
-          <div><b>${survivingBuildings}</b><small>Structures</small></div><div><b>${controlledPoints}/${this.sim.strategicPoints.length}</b><small>Strategic points</small></div>
-          <div><b>${Math.floor(this.sim.elapsed / 60)}:${String(Math.floor(this.sim.elapsed % 60)).padStart(2, '0')}</b><small>Battle time</small></div>
+      <div class="match-end-card" role="dialog" aria-modal="true" aria-labelledby="end-title" aria-describedby="end-obj">
+        <div class="match-end-ribbon">
+          ${ribbonParts.map((part) => `<span>${part}</span>`).join('<span class="sep">/</span>')}
         </div>
+        <div class="match-end-emblem" aria-hidden="true">${victory ? '★' : '✕'}</div>
+        <h2 id="end-title" class="match-end-title">${victory ? 'VICTORY ACHIEVED' : 'COMMAND LOST'}</h2>
+        <p class="match-end-sub">${victory ? 'The field is yours.' : 'Your command has fallen.'}</p>
+        <p class="end-objective" id="end-obj">${obj.text}</p>
+
+        <div class="match-end-duel">
+          <div class="match-end-side is-you">
+            <span class="side-tag">You</span>
+            <b>${playerCommander?.name ?? pTeam.name}</b>
+            <small>${faction.name} · ${survivingUnits} units · ${survivingBuildings} structures</small>
+            <div class="side-stats">
+              <div><b>${pTeam.score}</b><small>Score</small></div>
+              <div><b>${pTeam.kills}</b><small>Kills</small></div>
+              <div><b>${pTeam.losses}</b><small>Lost</small></div>
+            </div>
+          </div>
+          <div class="match-end-vs" aria-hidden="true">VS</div>
+          <div class="match-end-side is-enemy">
+            <span class="side-tag">Enemy</span>
+            <b>${enemyCommander?.name ?? enemyTeam?.name ?? 'Unknown'}</b>
+            <small>${enemyFaction ? enemyFaction.name : '—'} · ${enemyUnits} units · ${enemyBuildings} structures</small>
+            <div class="side-stats">
+              <div><b>${enemyTeam?.score ?? 0}</b><small>Score</small></div>
+              <div><b>${enemyTeam?.kills ?? 0}</b><small>Kills</small></div>
+              <div><b>${enemyTeam?.losses ?? 0}</b><small>Lost</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="debrief-stats">
+          <div><b>${clock}</b><small>Battle time</small></div>
+          <div><b>${controlledPoints}/${this.sim.strategicPoints.length}</b><small>Your points</small></div>
+          <div><b>${enemyPoints}/${this.sim.strategicPoints.length}</b><small>Enemy points</small></div>
+          <div><b>${victory ? 'Won' : 'Lost'}</b><small>Result</small></div>
+        </div>
+
         ${victory && mode === 'campaign' ? '<p class="end-unlock">Next campaign mission unlocked in the Campaign menu.</p>' : ''}
         ${victory && mode === 'gauntlet' && this.sim.teams[1] ? `<p class="end-unlock">${COMMANDERS[this.sim.teams[1].commander].name} defeated — next Gauntlet opponent unlocked.</p>` : ''}
-        ${recorded
-          ? `<p style="font-size:0.82em;color:#f0b848;margin-bottom:14px;">${victory ? '+350 XP' : 'No XP awarded'} · Deterministic replay saved to Replay Theater.</p>`
-          : '<p style="font-size:0.82em;color:#f0b848;margin-bottom:14px;">Replay playback finished. Nothing was saved.</p>'}
-        <button class="btn primary" id="end-menu">Return to Main Menu</button>
+        <p class="match-end-note">${recordNote}</p>
+
+        <div class="match-end-actions">
+          ${canRematch ? '<button class="btn gold" id="end-rematch">Fight Again</button>' : ''}
+          <button class="btn primary" id="end-menu">Return to Main Menu</button>
+        </div>
       </div>
     `;
     this.root.appendChild(modal);
     this.modal = modal;
-    (modal.querySelector('#end-menu') as HTMLButtonElement).onclick = () => {
+    const close = () => {
       modal.remove();
       this.modal = null;
       this.exitToMenu();
     };
-    (modal.querySelector('#end-menu') as HTMLButtonElement).focus({ preventScroll: true });
+    const rematch = modal.querySelector('#end-rematch') as HTMLButtonElement | null;
+    if (rematch) {
+      rematch.onclick = () => {
+        const cb = this.onRematch;
+        const config = this.sim.config;
+        modal.remove();
+        this.modal = null;
+        this.dispose();
+        cb?.(config);
+      };
+      rematch.focus({ preventScroll: true });
+    }
+    const menuBtn = modal.querySelector('#end-menu') as HTMLButtonElement;
+    menuBtn.onclick = close;
+    if (!rematch) menuBtn.focus({ preventScroll: true });
   }
 
   dispose(): void {

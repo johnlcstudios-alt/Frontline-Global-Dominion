@@ -254,7 +254,9 @@ class App {
       sim,
       false,
       () => (attract ? this.showBoot(true) : this.showMainMenu()),
-      attract ? { attract: true } : undefined
+      attract
+        ? { attract: true }
+        : { onRematch: (cfg) => this.startSkirmish(cfg) }
     );
   }
 
@@ -270,14 +272,16 @@ class App {
       sim,
       false,
       () => this.showMainMenu(),
-      { restore: { camera: slot.camera, paused: slot.paused } }
+      { restore: { camera: slot.camera, paused: slot.paused }, onRematch: (cfg) => this.startSkirmish(cfg) }
     );
   }
 
   private playReplay(rep: ReplayData): void {
     this.clearViews();
     const sim = new Simulation(rep.config, rep.commands);
-    this.session = new GameSession(this.vr, this.audio, this.uiRoot, this.settings, this.profile, sim, true, () => this.showMainMenu());
+    this.session = new GameSession(this.vr, this.audio, this.uiRoot, this.settings, this.profile, sim, true, () => this.showMainMenu(), {
+      onRematch: (cfg) => this.startSkirmish(cfg),
+    });
   }
 
   private openEditor(): void {

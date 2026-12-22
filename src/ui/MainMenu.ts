@@ -286,7 +286,7 @@ export class MainMenu {
 
         <div class="menu-bottom-left">
           <span class="badge green">LOCAL READY</span>
-          <span>v1.1.0 · 20Hz Deterministic Core</span>
+          <span>v1.2.0 · 20Hz Deterministic Core</span>
         </div>
         <div class="menu-bottom-right">
           <span>Multiplayer Relay: Offline (no network transport in this build)</span>

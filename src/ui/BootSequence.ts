@@ -137,7 +137,7 @@ export class BootSequence {
         </div>
         <button class="press-any-key" id="press-key-btn" style="display:none;">PRESS ANY KEY / CLICK TO CONTINUE</button>
         <div class="boot-footer">
-          <span>BUILD v1.1.0 · VOXEL PIPELINE ACTIVE</span>
+          <span>BUILD v1.2.0 · VOXEL PIPELINE ACTIVE</span>
           <span>© 2026 JohnLC OSS · FRONTLINE: GLOBAL DOMINION</span>
         </div>
       </div>
