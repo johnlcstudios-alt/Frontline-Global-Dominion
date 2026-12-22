@@ -72,6 +72,9 @@ export type GameMode =
 
 export type VictoryCondition = 'annihilation' | 'hq_capture' | 'domination';
 
+/** How much time the player gets before the AI starts attacking. */
+export type BattlePacing = 'relaxed' | 'standard' | 'rapid';
+
 export interface ResourcePool {
   supplies: number;
   fuel: number;
@@ -534,6 +537,8 @@ export interface GameConfig {
   timeOfDay: number;
   victoryCondition: VictoryCondition;
   startingSupplies: number;
+  /** AI build-up speed. Absent means 'standard'. */
+  pacing?: BattlePacing;
   /** Gives the local player free construction/research/production, unlimited pop, and stable power. */
   unlimitedResources?: boolean;
   missionId?: string;

@@ -5,6 +5,7 @@ import { MAPS } from '../data/maps';
 import { AudioEngine } from '../engine/AudioEngine';
 import { DEFAULT_SETTINGS, SaveSystem } from '../engine/SaveSystem';
 import {
+  BattlePacing,
   CommanderId,
   Difficulty,
   FactionId,
@@ -58,6 +59,7 @@ interface MenuPrefs {
   commander?: CommanderId;
   gauntletFaction?: FactionId;
   gauntletCommander?: CommanderId;
+  pacing?: BattlePacing;
 }
 
 const PREFS_KEY = 'frontline_gd_menu_prefs_v1';
@@ -284,7 +286,7 @@ export class MainMenu {
 
         <div class="menu-bottom-left">
           <span class="badge green">LOCAL READY</span>
-          <span>v1.0.0 · 20Hz Deterministic Core</span>
+          <span>v1.1.0 · 20Hz Deterministic Core</span>
         </div>
         <div class="menu-bottom-right">
           <span>Multiplayer Relay: Offline (no network transport in this build)</span>
@@ -432,6 +434,14 @@ export class MainMenu {
           </select>
           <div class="field-note">Easy and Normal enemies take 1.6× and 1.3× damage from you in Skirmish.</div>
         </div>
+        <div class="field"><label for="sk-pace">Battle Pace</label>
+          <select id="sk-pace">
+            <option value="relaxed" selected>Relaxed — long build-up before the first enemy attack</option>
+            <option value="standard">Standard — balanced build-up</option>
+            <option value="rapid">Rapid — early enemy pressure</option>
+          </select>
+          <div class="field-note">Relaxed gives you more time to build structures and train units before the AI attacks.</div>
+        </div>
         <div class="field"><label for="sk-sup">Starting Supplies</label>
           <select id="sk-sup">
             <option value="1200">Standard (1,200)</option>
@@ -481,6 +491,13 @@ export class MainMenu {
       this.prefs.commander = pCmd.value as CommanderId;
       savePrefs(this.prefs);
     };
+    const paceSel = m.querySelector('#sk-pace') as HTMLSelectElement;
+    const savedPace = this.prefs.pacing && paceSel.querySelector(`option[value="${this.prefs.pacing}"]`) ? this.prefs.pacing : 'relaxed';
+    paceSel.value = savedPace;
+    paceSel.onchange = () => {
+      this.prefs.pacing = paceSel.value as BattlePacing;
+      savePrefs(this.prefs);
+    };
     pCmd.onchange = () => {
       this.prefs.commander = pCmd.value as CommanderId;
       savePrefs(this.prefs);
@@ -491,6 +508,7 @@ export class MainMenu {
       const map = MAPS.find((x) => x.id === (m.querySelector('#sk-map') as HTMLSelectElement).value) || MAPS[0];
       this.prefs.faction = pFac.value as FactionId;
       this.prefs.commander = pCmd.value as CommanderId;
+      this.prefs.pacing = paceSel.value as BattlePacing;
       savePrefs(this.prefs);
       const cfg: GameConfig = {
         mode: sandbox ? 'sandbox' : 'skirmish',
@@ -502,6 +520,7 @@ export class MainMenu {
         timeOfDay: map.timeOfDay,
         victoryCondition: (m.querySelector('#sk-vic') as HTMLSelectElement).value as VictoryCondition,
         startingSupplies: sandbox ? 25000 : parseInt((m.querySelector('#sk-sup') as HTMLSelectElement).value, 10),
+        pacing: paceSel.value as GameConfig['pacing'],
         unlimitedResources: sandbox || (m.querySelector('#sk-unlimited') as HTMLInputElement).checked,
         teams: [
           { team: 0, name: this.profile.name, faction: pFac.value as FactionId, commander: pCmd.value as CommanderId, isAI: false, difficulty: 'normal' },

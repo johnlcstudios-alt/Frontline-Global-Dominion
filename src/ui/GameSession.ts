@@ -115,6 +115,7 @@ export class GameSession {
   private bldRepairBtn: HTMLButtonElement | null = null;
   private trainingGuideSignature = '';
   private productionOverviewSignature = '\0';
+  private firstWavePending = false;
 
   // Input & Box Select
   private raycaster = new THREE.Raycaster();
@@ -551,6 +552,7 @@ export class GameSession {
         <div class="obj-text" id="obj-text"></div>
         <div class="obj-detail" id="obj-detail"></div>
         <div class="obj-bar"><div id="obj-fill"></div></div>
+        <div class="obj-prep" id="obj-prep" style="display:none;"></div>
       </div>
 
       <section class="hud-production" id="hud-production" aria-label="Active construction and unit production" aria-live="polite"></section>
@@ -1159,26 +1161,47 @@ export class GameSession {
   private updateProductionOverview(): void {
     const panel = this.root.querySelector<HTMLElement>('#hud-production');
     if (!panel) return;
-    const tasks: Array<{ buildingId: number; label: string; detail: string; progress: number }> = [];
+    type Task = { buildingId: number; label: string; detail: string; progress: number; secondsLeft: number; queued: number };
+    const structures: Task[] = [];
+    const units: Task[] = [];
     for (const b of this.sim.buildings) {
       if (!b.alive || b.team !== 0) continue;
+      const bspec = getBuildingSpec(b.faction, b.type);
       if (!b.built) {
-        tasks.push({ buildingId: b.id, label: getBuildingSpec(b.faction, b.type).name, detail: 'Construction', progress: b.buildProgress });
+        structures.push({
+          buildingId: b.id,
+          label: bspec.name,
+          detail: 'Under construction',
+          progress: b.buildProgress,
+          secondsLeft: Math.ceil(bspec.buildTime * Math.max(0, 1 - b.buildProgress)),
+          queued: 0,
+        });
       }
       for (let i = 0; i < b.queue.length; i++) {
         const item = b.queue[i];
-        tasks.push({ buildingId: b.id, label: getUnitSpec(item.specId).name, detail: `${getBuildingSpec(b.faction, b.type).name} · ${i === 0 ? 'Training' : `Queued #${i + 1}`}`, progress: i === 0 ? item.progress / Math.max(0.01, item.totalTime) : 0 });
+        units.push({
+          buildingId: b.id,
+          label: getUnitSpec(item.specId).name,
+          detail: `${bspec.name} · ${i === 0 ? 'Training' : `Queued #${i + 1}`}`,
+          progress: i === 0 ? item.progress / Math.max(0.01, item.totalTime) : 0,
+          secondsLeft: i === 0 ? Math.ceil(Math.max(0, item.totalTime - item.progress)) : Math.ceil(item.totalTime),
+          queued: b.queue.length - 1,
+        });
       }
     }
-    const signature = tasks.map((task) => `${task.buildingId}:${task.label}:${Math.floor(task.progress * 20)}`).join('|');
+    const tasks = [...structures, ...units];
+    const signature = `${structures.length}|${units.length}|${tasks.map((task) => `${task.buildingId}:${task.label}:${Math.floor(task.progress * 20)}`).join('|')}`;
     if (signature === this.productionOverviewSignature) return;
     this.productionOverviewSignature = signature;
-    panel.innerHTML = `<div class="production-head"><b>ACTIVE PRODUCTION</b><span class="badge">${tasks.length}</span></div>${tasks.length === 0
-      ? '<div class="production-empty">No buildings or units in production.</div>'
-      : `<div class="production-list">${tasks.map((task) => {
+    const renderSection = (title: string, list: Task[]) => list.length === 0 ? '' : `
+      <div class="production-section">${title}<span>${list.length}</span></div>${list.map((task) => {
         const pct = Math.max(0, Math.min(100, Math.round(task.progress * 100)));
-        return `<button class="production-item" data-production-building="${task.buildingId}" title="Focus this production building"><span class="production-name"><b>${task.label}</b><small>${task.detail}</small></span><span class="production-progress"><i style="width:${pct}%"></i></span><span class="production-pct">${pct}%</span></button>`;
-      }).join('')}</div>`}`;
+        const extra = task.queued > 0 ? ` · ${task.queued} more queued` : '';
+        return `<button class="production-item" data-production-building="${task.buildingId}" title="Focus this production building"><span class="production-name"><b>${task.label}</b><small>${task.detail}${extra}</small></span><span class="production-progress"><i style="width:${pct}%"></i></span><span class="production-pct">${task.secondsLeft}s</span></button>`;
+      }).join('')}`;
+    panel.innerHTML = `<div class="production-head"><b>ACTIVE PRODUCTION</b><span class="badge">${tasks.length}</span></div>${tasks.length === 0
+      ? '<div class="production-empty">No structures or units in production.</div>'
+      : `<div class="production-list">${renderSection('STRUCTURES', structures)}${renderSection('UNITS', units)}</div>`}`;
     panel.querySelectorAll<HTMLButtonElement>('[data-production-building]').forEach((button) => {
       button.onclick = () => {
         const buildingId = Number(button.dataset.productionBuilding);
@@ -1193,6 +1216,26 @@ export class GameSession {
         this.updateBuildingPanel();
       };
     });
+  }
+
+  private updateFirstWaveTimer(): void {
+    const el = this.root.querySelector<HTMLElement>('#obj-prep');
+    if (!el) return;
+    const left = this.isReplay ? null : this.sim.enemyFirstAttackIn(0);
+    if (left === null) {
+      if (this.firstWavePending) {
+        this.firstWavePending = false;
+        this.pushAlert('Enemy first wave is on the move', true);
+      }
+      if (el.style.display !== 'none') el.style.display = 'none';
+      return;
+    }
+    this.firstWavePending = true;
+    const secs = Math.max(0, Math.ceil(left));
+    const text = `FIRST ENEMY ATTACK IN ${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+    if (el.textContent !== text) el.textContent = text;
+    if (el.style.display !== '') el.style.display = '';
+    el.classList.toggle('warn', secs <= 15);
   }
 
   private updateHUDDynamic(): void {
@@ -1220,6 +1263,7 @@ export class GameSession {
     if (powerPill) powerPill.classList.toggle('warn', t.lowPower);
 
     this.updateProductionOverview();
+    this.updateFirstWaveTimer();
 
     const sec = Math.floor(this.sim.elapsed);
     setText('#hud-timer', `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`);

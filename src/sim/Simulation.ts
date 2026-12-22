@@ -91,6 +91,21 @@ export class Simulation {
     this.initWorld();
   }
 
+  /**
+   * Seconds until an enemy AI may launch its first attack wave, or null when no wave is pending
+   * (no AI opponent, replay playback, or the window has already opened).
+   */
+  enemyFirstAttackIn(team = 0): number | null {
+    let soonest: number | null = null;
+    for (const ai of this.ais) {
+      if (ai.team === team) continue;
+      const left = ai.firstWaveAt - this.elapsed;
+      if (left <= 0) continue;
+      if (soonest === null || left < soonest) soonest = left;
+    }
+    return soonest;
+  }
+
   private resolveMapSize(config: GameConfig): number {
     const authoredSize = getMapById(config.mapId).size;
     const requested = config.mapSize;
@@ -192,7 +207,7 @@ export class Simulation {
       this.spawnUnit(t.team, mbtId, sp.x + dir * 5.6, sp.z - dir * 5.0);
 
       if (t.isAI) {
-        this.ais.push(new AIController(t.team, t.difficulty, (this.config.seed || 1042) + t.team * 977));
+        this.ais.push(new AIController(t.team, t.difficulty, (this.config.seed || 1042) + t.team * 977, this.config.pacing ?? 'standard'));
       }
     }
 

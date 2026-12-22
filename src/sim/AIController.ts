@@ -1,7 +1,7 @@
 import { COMMANDERS } from '../data/commanders';
 import { getBuildingSpec } from '../data/factions';
 import { getTechsForFaction } from '../data/tech';
-import { BuildingType, Difficulty } from '../types/game';
+import { BattlePacing, BuildingType, Difficulty } from '../types/game';
 import { SeededRNG } from './rng';
 import type { Simulation } from './Simulation';
 
@@ -9,11 +9,20 @@ import type { Simulation } from './Simulation';
 export const AI_DIFFICULTY_PROFILE: Record<Difficulty, {
   think: number; attackCooldown: number; minimumWave: number; queueLimit: number;
   superweapon: boolean; abilities: boolean; hangarAfter: number; techAfter: number;
+  /** Seconds of build-up before the first attack wave. */
+  firstAttack: number;
 }> = {
-  easy: { think: 4.8, attackCooldown: 88, minimumWave: 12, queueLimit: 1, superweapon: false, abilities: false, hangarAfter: Infinity, techAfter: 42 },
-  normal: { think: 3.6, attackCooldown: 60, minimumWave: 9, queueLimit: 1, superweapon: true, abilities: false, hangarAfter: 30, techAfter: 26 },
-  hard: { think: 1.45, attackCooldown: 29, minimumWave: 5, queueLimit: 2, superweapon: true, abilities: true, hangarAfter: 13, techAfter: 17 },
-  brutal: { think: 0.95, attackCooldown: 22, minimumWave: 4, queueLimit: 2, superweapon: true, abilities: true, hangarAfter: 12, techAfter: 15 },
+  easy: { think: 4.8, attackCooldown: 88, minimumWave: 12, queueLimit: 1, superweapon: false, abilities: false, hangarAfter: Infinity, techAfter: 42, firstAttack: 170 },
+  normal: { think: 3.6, attackCooldown: 60, minimumWave: 9, queueLimit: 1, superweapon: true, abilities: false, hangarAfter: 30, techAfter: 26, firstAttack: 140 },
+  hard: { think: 1.45, attackCooldown: 29, minimumWave: 5, queueLimit: 2, superweapon: true, abilities: true, hangarAfter: 13, techAfter: 17, firstAttack: 110 },
+  brutal: { think: 0.95, attackCooldown: 22, minimumWave: 4, queueLimit: 2, superweapon: true, abilities: true, hangarAfter: 12, techAfter: 15, firstAttack: 95 },
+};
+
+/** Battle pace scales the AI build-up window and wave cadence, not its combat strength. */
+export const AI_BATTLE_PACING: Record<BattlePacing, { firstAttackMult: number; cooldownMult: number }> = {
+  relaxed: { firstAttackMult: 1.7, cooldownMult: 1.45 },
+  standard: { firstAttackMult: 1.15, cooldownMult: 1.15 },
+  rapid: { firstAttackMult: 0.6, cooldownMult: 0.85 },
 };
 
 /**
@@ -27,17 +36,28 @@ export class AIController {
   private timer = 1.5;
   private attackCooldown = 28;
   private stepCount = 0;
+  /** No attack order is issued before this simulation time (seconds). */
+  private firstAttackAt: number;
+  private attackCooldownBase: number;
   /** Private RNG stream so AI decisions in live matches never desynchronise replay playback. */
   private rng: SeededRNG;
   private profile: typeof AI_DIFFICULTY_PROFILE[Difficulty];
 
-  constructor(team: number, difficulty: Difficulty, seed = 1042 + team * 7919) {
+  constructor(team: number, difficulty: Difficulty, seed = 1042 + team * 7919, pacing: BattlePacing = 'standard') {
     this.team = team;
     this.difficulty = difficulty;
     this.profile = AI_DIFFICULTY_PROFILE[difficulty];
     this.rng = new SeededRNG(seed);
+    const pace = AI_BATTLE_PACING[pacing] ?? AI_BATTLE_PACING.standard;
+    this.firstAttackAt = this.profile.firstAttack * pace.firstAttackMult;
+    this.attackCooldownBase = this.profile.attackCooldown * pace.cooldownMult;
     this.timer = this.profile.think;
-    this.attackCooldown = this.profile.attackCooldown;
+    this.attackCooldown = this.attackCooldownBase;
+  }
+
+  /** Simulation time of the first attack wave (seconds since match start). */
+  get firstWaveAt(): number {
+    return this.firstAttackAt;
   }
 
   update(sim: Simulation, dt: number): void {
@@ -92,9 +112,12 @@ export class AIController {
     }
 
     // 3. Unit Production weighted by commander doctrine
+    // During the build-up window the AI keeps a small garrison instead of hoarding a doom stack.
+    const idleCombat = sim.units.filter((u) => u.alive && u.team === this.team && u.state === 'idle' && !u.specId.includes('supply') && !u.specId.includes('engineer')).length;
+    const garrisonCap = sim.elapsed < this.firstAttackAt ? this.profile.minimumWave + 4 : Infinity;
     const pref = t.faction === 'iron_pact' ? 'iron' : t.faction === 'meridian' ? 'mer' : 'helios';
     const bks = sim.buildings.find((b) => b.alive && b.built && b.team === this.team && b.type === 'barracks' && b.queue.length < 2);
-    if (bks && bks.queue.length < this.profile.queueLimit && t.resources.supplies > 240) {
+    if (idleCombat < garrisonCap && bks && bks.queue.length < this.profile.queueLimit && t.resources.supplies > 240) {
       const pick =
         this.stepCount % 3 === 0 ? `${pref}_at` :
         this.stepCount % 5 === 0 ? `${pref}_aa` :
@@ -103,7 +126,7 @@ export class AIController {
     }
 
     const fac = sim.buildings.find((b) => b.alive && b.built && b.team === this.team && b.type === 'factory' && b.queue.length < 2);
-    if (fac && fac.queue.length < this.profile.queueLimit && t.resources.supplies > 550 && t.resources.fuel > 80) {
+    if (idleCombat < garrisonCap && fac && fac.queue.length < this.profile.queueLimit && t.resources.supplies > 550 && t.resources.fuel > 80) {
       const r = this.rng.next();
       const pick =
         r < cmd.aiProfile.artilleryWeight && t.faction !== 'helios' ? `${pref}_artillery` :
@@ -113,7 +136,7 @@ export class AIController {
     }
 
     const hang = sim.buildings.find((b) => b.alive && b.built && b.team === this.team && b.type === 'hangar' && b.queue.length < 1);
-    if (hang && hang.queue.length < this.profile.queueLimit && t.resources.supplies > 850 && t.resources.fuel > 120) {
+    if (idleCombat < garrisonCap && hang && hang.queue.length < this.profile.queueLimit && t.resources.supplies > 850 && t.resources.fuel > 120) {
       const airPick = t.faction === 'iron_pact' ? 'iron_gunship' : `${pref}_heli`;
       sim.submitCommand({ team: this.team, kind: 'train', buildingId: hang.id, specId: airPick });
     }
@@ -142,8 +165,8 @@ export class AIController {
       return u.state === 'idle' && !u.specId.includes('supply') && !u.specId.includes('engineer');
     });
     const minWave = this.profile.minimumWave;
-    if (enemyHq && combatUnits.length >= minWave && this.attackCooldown <= 0) {
-      this.attackCooldown = this.profile.attackCooldown;
+    if (enemyHq && combatUnits.length >= minWave && this.attackCooldown <= 0 && sim.elapsed >= this.firstAttackAt) {
+      this.attackCooldown = this.attackCooldownBase;
       sim.submitCommand({
         team: this.team,
         kind: 'move',
