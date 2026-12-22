@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   reduceMotion: false,
   skipSplash: false,
   uiScale: 1.0,
+  fullscreen: false,
 };
 
 export const DEFAULT_PROFILE: PlayerProfile = {

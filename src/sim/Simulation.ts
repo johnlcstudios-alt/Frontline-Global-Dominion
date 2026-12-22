@@ -111,7 +111,7 @@ export class Simulation {
     const requested = config.mapSize;
     if (requested === undefined || !Number.isFinite(requested)) return authoredSize;
     // Keep user saves/replays sane if config data has been hand-edited or is from an older mod.
-    return Math.max(96, Math.min(160, Math.round(requested / 16) * 16));
+    return Math.max(96, Math.min(256, Math.round(requested / 16) * 16));
   }
 
   private initWorld(): void {
@@ -233,14 +233,6 @@ export class Simulation {
     if (tileX < 1 || tileZ < 1 || tileX + w >= this.terrain.width - 1 || tileZ + h >= this.terrain.height - 1) return false;
     if (spec.requires && !this.hasBuilt(team, spec.requires)) return false;
 
-    // Must be within build radius of an existing friendly structure (prevents forward-building anywhere on the map).
-    const cx = tileX + w * 0.5;
-    const cz = tileZ + h * 0.5;
-    const nearOwn = this.buildings.some(
-      (b) => b.alive && b.team === team && Math.hypot(b.tileX + b.w * 0.5 - cx, b.tileZ + b.h * 0.5 - cz) <= BUILD_RADIUS
-    );
-    if (!nearOwn) return false;
-
     // Resource nodes occupy their tiles.
     for (const n of this.nodes) {
       if (n.x >= tileX && n.x < tileX + w && n.z >= tileZ && n.z < tileZ + h) return false;
@@ -294,6 +286,30 @@ export class Simulation {
     };
     this.buildings.push(b);
     return b;
+  }
+
+  /** Finds the nearest water or shallow tile for spawning naval units cleanly. */
+  private findNearestWaterTile(x: number, z: number): Vec2 | null {
+    const w = this.terrain.width;
+    const h = this.terrain.height;
+    const sx = Math.max(0, Math.min(w - 1, Math.floor(x)));
+    const sz = Math.max(0, Math.min(h - 1, Math.floor(z)));
+    const maxR = Math.min(64, Math.max(w, h));
+    for (let r = 0; r <= maxR; r++) {
+      for (let dz = -r; dz <= r; dz++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.abs(dx) !== r && Math.abs(dz) !== r) continue;
+          const tx = sx + dx;
+          const tz = sz + dz;
+          if (tx < 1 || tz < 1 || tx >= w - 1 || tz >= h - 1) continue;
+          const tt = this.terrain.tileType[tx + tz * w];
+          if (tt === TILE_TYPE_INDEX.water || tt === TILE_TYPE_INDEX.shallow) {
+            return { x: tx + 0.5, z: tz + 0.5 };
+          }
+        }
+      }
+    }
+    return null;
   }
 
   spawnUnit(team: number, specId: string, x: number, z: number): UnitEntity | null {
@@ -473,7 +489,9 @@ export class Simulation {
         u.targetBuildingId = null;
         u.patrolPoints = [];
         u.attackMovePos = cmd.attackMove ? { x: tx, z: tz } : null;
-        u.orderQueue = spec.isFlying ? [{ x: tx, z: tz }] : findPath(this.terrain, this.blockedGrid, u.x, u.z, tx, tz);
+        u.orderQueue = spec.isFlying
+          ? [{ x: tx, z: tz }]
+          : findPath(this.terrain, this.blockedGrid, u.x, u.z, tx, tz, undefined, spec.category === 'naval' ? 'naval' : 'land');
         u.state = 'moving';
       });
     } else if (cmd.kind === 'attack_unit') {
@@ -871,18 +889,32 @@ export class Simulation {
         item.progress += dt * rate;
         if (item.progress >= item.totalTime) {
           b.queue.shift();
-          const spawnX = b.x + (this.rng.next() - 0.5) * 1.4;
-          const spawnZ = b.z + b.h * 0.5 + 1.2;
+          const itemSpec = getUnitSpec(item.specId);
+          let spawnX = b.x + (this.rng.next() - 0.5) * 1.4;
+          let spawnZ = b.z + b.h * 0.5 + 1.2;
+          if (itemSpec.category === 'naval') {
+            const waterPt = this.findNearestWaterTile(spawnX, spawnZ);
+            if (waterPt) { spawnX = waterPt.x; spawnZ = waterPt.z; }
+          }
           const u = this.spawnUnit(b.team, item.specId, spawnX, spawnZ);
           if (u) {
-            if (getUnitSpec(u.specId).isHarvester) {
+            if (itemSpec.isHarvester) {
               const near = this.findNearestResource(u.x, u.z, 'supplies');
               if (near) { u.gatherNodeId = near.id; u.state = 'gathering'; }
             } else {
-              u.orderQueue = findPath(this.terrain, this.blockedGrid, u.x, u.z, b.rallyPoint.x, b.rallyPoint.z);
+              u.orderQueue = findPath(
+                this.terrain,
+                this.blockedGrid,
+                u.x,
+                u.z,
+                b.rallyPoint.x,
+                b.rallyPoint.z,
+                undefined,
+                itemSpec.category === 'naval' ? 'naval' : 'land'
+              );
               u.state = 'moving';
             }
-            this.events.push({ type: 'unit_ready', team: b.team, x: u.x, y: u.y, z: u.z, text: `${getUnitSpec(u.specId).name} ready` });
+            this.events.push({ type: 'unit_ready', team: b.team, x: u.x, y: u.y, z: u.z, text: `${itemSpec.name} ready` });
           }
         }
       }

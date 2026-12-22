@@ -25,7 +25,7 @@ export type WeatherType = 'clear' | 'rain' | 'snow' | 'sandstorm' | 'fog';
 
 export type Difficulty = 'easy' | 'normal' | 'hard' | 'brutal';
 
-export type UnitCategory = 'infantry' | 'vehicle' | 'aircraft';
+export type UnitCategory = 'infantry' | 'vehicle' | 'aircraft' | 'naval';
 
 export type ArmorClass = 'infantry' | 'light' | 'heavy' | 'air' | 'building';
 
@@ -142,7 +142,9 @@ export interface UnitSpec {
     | 'gunship'
     | 'fighter'
     | 'bomber'
-    | 'drone';
+    | 'drone'
+    | 'naval_gunboat'
+    | 'naval_frigate';
   stealth?: boolean;
   detectsStealth?: boolean;
   isHarvester?: boolean;
@@ -590,6 +592,7 @@ export interface GameSettings {
   reduceMotion: boolean;
   skipSplash: boolean;
   uiScale: number;
+  fullscreen: boolean;
 }
 
 export interface PlayerProfile {

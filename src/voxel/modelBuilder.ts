@@ -428,11 +428,94 @@ function buildAircraftParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.Mes
   return { root, hull, mainRotor, tailRotor, selectionRing, hpBg, hpFill, vetGroup };
 }
 
+function buildNavalParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshLambertMaterial): RiggedUnitMesh {
+  const s = spec.scale ?? 1.15;
+  const frigate = spec.modelType === 'naval_frigate';
+  const root = new THREE.Group();
+  const hull = new THREE.Group();
+  root.add(hull);
+
+  const hullGeo = cachedMesh(`nav_hull_${spec.faction}_${spec.modelType}`, () => {
+    const g = new VoxelGrid(12, 9, frigate ? 26 : 20);
+    const maxZ = frigate ? 25 : 19;
+    // Dark armored waterline hull with tapered bow
+    g.box(2, 0, 1, 9, 2, maxZ - 4, pal.dark);
+    g.box(3, 0, maxZ - 3, 8, 2, maxZ - 1, pal.dark);
+    g.box(4, 0, maxZ, 7, 2, maxZ, pal.teamDark);
+    // Main deck
+    g.box(1, 3, 2, 10, 3, maxZ - 4, pal.primary);
+    g.box(3, 3, maxZ - 3, 8, 3, maxZ - 1, pal.secondary);
+    g.box(1, 3, 6, 10, 3, maxZ - 8, pal.team);
+    // Bridge superstructure
+    g.box(3, 4, 6, 8, frigate ? 7 : 5, frigate ? 13 : 11, pal.primary);
+    g.box(3, frigate ? 6 : 5, 11, 8, frigate ? 6 : 5, frigate ? 13 : 11, pal.glass);
+    // Mast & aft missile pod
+    g.box(5, frigate ? 8 : 6, 9, 6, frigate ? 8 : 7, 10, pal.metal);
+    if (frigate) {
+      g.box(3, 4, 2, 8, 5, 5, pal.teamDark);
+      g.box(4, 6, 3, 7, 6, 4, pal.hazard);
+    }
+    return g;
+  }, 0.16 * s, true, 0);
+
+  const hullMesh = new THREE.Mesh(hullGeo, mat);
+  hullMesh.castShadow = true;
+  hullMesh.receiveShadow = true;
+  hull.add(hullMesh);
+
+  // Unlit emissive navigation & bridge beacon lights (glow cleanly at night)
+  const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(pal.glow) });
+  const beacon = new THREE.Mesh(new THREE.BoxGeometry(0.18 * s, 0.18 * s, 0.18 * s), glowMat);
+  beacon.position.set(0, (frigate ? 1.52 : 1.32) * s, -0.08 * s);
+  const portLight = new THREE.Mesh(new THREE.BoxGeometry(0.14 * s, 0.12 * s, 0.14 * s), new THREE.MeshBasicMaterial({ color: 0xff3c3c }));
+  portLight.position.set(-0.78 * s, 0.65 * s, 0.35 * s);
+  const stbdLight = new THREE.Mesh(new THREE.BoxGeometry(0.14 * s, 0.12 * s, 0.14 * s), new THREE.MeshBasicMaterial({ color: 0x3cff8a }));
+  stbdLight.position.set(0.78 * s, 0.65 * s, 0.35 * s);
+  hull.add(beacon, portLight, stbdLight);
+
+  // Rotating fore deck turret
+  const turret = new THREE.Group();
+  turret.position.set(0, 0.65 * s, (frigate ? 1.0 : 0.72) * s);
+  const tGeo = cachedMesh(`nav_tur_${spec.faction}`, () => {
+    const g = new VoxelGrid(5, 3, 6);
+    g.box(0, 0, 0, 4, 2, 4, pal.secondary);
+    g.box(1, 2, 1, 3, 2, 3, pal.team);
+    return g;
+  }, 0.14 * s, true, 0);
+  const bGeo = cachedMesh(`nav_bar_${spec.faction}`, () => {
+    const g = new VoxelGrid(2, 2, 8);
+    g.box(0, 0, 0, 1, 1, 7, pal.metal);
+    return g;
+  }, 0.1 * s, true, 0);
+  const tMesh = new THREE.Mesh(tGeo, mat);
+  tMesh.castShadow = true;
+  const barrel = new THREE.Group();
+  const bMesh = new THREE.Mesh(bGeo, mat);
+  bMesh.position.set(0, 0.16 * s, 0.55 * s);
+  barrel.add(bMesh);
+  turret.add(tMesh, barrel);
+  hull.add(turret);
+
+  const selectionRing = makeRing(1.55 * s, 0x2ef2ff);
+  const hpBg = makeBar(1.8 * s, 0.16, 0x11161d);
+  const hpFill = makeBar(1.76 * s, 0.12, 0x45e67a);
+  hpBg.position.y = 2.0 * s;
+  hpFill.position.y = 2.0 * s;
+  hpBg.visible = false;
+  hpFill.visible = false;
+
+  const vetGroup = new THREE.Group();
+  vetGroup.position.y = 2.25 * s;
+  root.add(selectionRing, hpBg, hpFill, vetGroup);
+  return { root, hull, turret, barrel, selectionRing, hpBg, hpFill, vetGroup };
+}
+
 export function createUnitMesh(spec: UnitSpec): RiggedUnitMesh {
   const pal = FACTION_PALETTES[spec.faction];
   const mat = getVoxelMaterial(`u_${spec.faction}`);
   if (spec.category === 'infantry') return buildInfantryParted(spec, pal, mat);
   if (spec.category === 'aircraft') return buildAircraftParted(spec, pal, mat);
+  if (spec.category === 'naval') return buildNavalParted(spec, pal, mat);
   return buildVehicleParted(spec, pal, mat);
 }
 

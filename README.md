@@ -8,10 +8,10 @@
 
 Build a base, command combined-arms forces, and fight across block-built battlefields.
 
-[![Version](https://img.shields.io/badge/version-1.2.0-159ee8?style=for-the-badge)](#download-and-run)
+[![Version](https://img.shields.io/badge/version-1.3.0-159ee8?style=for-the-badge)](#download-and-run)
 [![Factions](https://img.shields.io/badge/factions-3-bc343f?style=for-the-badge)](#factions)
 [![Commanders](https://img.shields.io/badge/commanders-9-7049ae?style=for-the-badge)](#commanders)
-[![Voxel sources](https://img.shields.io/badge/voxel%20sources-122-459c65?style=for-the-badge)](#voxel-pipeline)
+[![Voxel sources](https://img.shields.io/badge/voxel%20sources-128-459c65?style=for-the-badge)](#voxel-pipeline)
 
 [Screenshots](#screenshots) · [Features](#features) · [Controls](#controls) · [Build from source](#build-from-source) · [Known limits](#known-limitations)
 
@@ -38,8 +38,10 @@ These screenshots were captured from the running game in Microsoft Edge at 1600�
 ## Features
 
 - **Three asymmetric factions** with nine commander doctrines and distinct unit, building, weapon, and technology rosters.
-- **Eight voxel maps**, sized 96×96 or 112×112, with terrain elevation, strategic points, resource nodes, roads, rivers, bridges, biome props, weather, and day/night lighting.
-- **Four battlefield scales** in Skirmish: Classic 96×96, Large 128×128, Huge 144×144, and Frontier 160×160. Resource fields and the outer strategic objectives scale with the selected map.
+- **Twelve voxel maps**, including four XXXL naval maps from 192×192 to 256×256, with terrain elevation, strategic points, resource nodes, roads, rivers, bridges, biome props, weather, and day/night lighting.
+- **Seven battlefield scales** in Skirmish: Classic 96×96, Large 128×128, Huge 144×144, Frontier 160×160, XXXL 192×192, XXXL+ 224×224, and XXXL MAX 256×256. Resource fields and the outer strategic objectives scale with the selected map.
+- **Naval warfare:** every faction has a fast gunboat and a heavy warship, built at the factory, with anti-ship missiles, deck cannons, and shore bombardment.
+- **Build anywhere:** place structures on any free land tile, not only near your existing base.
 - **Base construction and economy:** place, build, repair, sell, and defend structures; manage supplies, fuel, materials, power, and population.
 - **Combined-arms combat:** infantry, tanks, IFVs, artillery, mobile air defence, helicopters, fighters, bombers, drones, missiles, ballistic shells, EMP, and superweapons.
 - **Skirmish difficulty options:** Easy and Normal AI react and attack more slowly. The player also deals 1.6× damage to Easy enemies and 1.3× to Normal enemies in skirmishes.
@@ -48,7 +50,9 @@ These screenshots were captured from the running game in Microsoft Edge at 1600�
 - **Production overview:** a persistent HUD list tracks every friendly structure under construction and every unit in a production queue. Select a row to focus its production building.
 - **Building categories:** filter Command, Production, Economy, Defense, Support, or Strategic structures in the build panel.
 - **Tactical controls:** box selection, formations, attack-move, patrol, guard, hold, focus fire, minimap movement, and control groups 1–9.
-- **Other modes and tools:** 15 campaign missions, Commander Gauntlet, Combat School, replay playback, local save/load, and a voxel map editor.
+- **Fullscreen setting:** play windowed or fullscreen; the desktop launcher follows the in-game setting and Esc leaves fullscreen.
+- **Voxel map editor:** sculpt elevation, paint water, roads, bridges, and grass, set biome, map size, faction, and difficulty, undo edits, and save, load, or export custom maps as JSON.
+- **Other modes and tools:** 15 campaign missions, Commander Gauntlet, Combat School, replay playback, and local save/load.
 - **Live voxel presentation:** chunked terrain, greedy-meshed voxel geometry, part-based unit animation, projectiles, particles, destruction, fog of war, and synthesized audio.
 
 ## Screenshots and key art
@@ -130,7 +134,7 @@ npm run typecheck
 npm run vox
 ```
 
-The `.vox` generator writes 122 MagicaVoxel v150 source models and refreshes `assets/vox/manifest.json`. The screenshot capture helper uses Microsoft Edge and the local Vite server:
+The `.vox` generator writes 128 MagicaVoxel v150 source models and refreshes `assets/vox/manifest.json`. The screenshot capture helper uses Microsoft Edge and the local Vite server:
 
 ```bash
 npm run dev

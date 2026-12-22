@@ -134,10 +134,13 @@ class App {
   private session: GameSession | null = null;
   private editor: MapEditor | null = null;
 
+  private fullscreenRetryBound = false;
+
   constructor() {
     this.applySettings(this.settings);
     this.vr = new VoxelRenderer(this.container, this.settings);
     this.applyDisplaySettings(this.settings);
+    this.watchFullscreen();
     this.showBoot(false);
   }
 
@@ -150,6 +153,45 @@ class App {
   private applyDisplaySettings(s: GameSettings): void {
     this.vr.applySettings(s);
     document.documentElement.style.setProperty('--ui-scale', String(s.uiScale));
+    this.applyFullscreen(s.fullscreen);
+  }
+
+  /** Puts the game in or out of fullscreen to match the saved setting. */
+  private applyFullscreen(on: boolean): void {
+    try {
+      if (on && !document.fullscreenElement) {
+        // Browsers need a user gesture. On a cold start, wait for the first click or key press.
+        const req = document.documentElement.requestFullscreen();
+        if (req) req.catch(() => this.retryFullscreenOnInput());
+      } else if (!on && document.fullscreenElement) {
+        void document.exitFullscreen().catch(() => {});
+      }
+    } catch {
+      // This shell has no Fullscreen API.
+    }
+  }
+
+  private retryFullscreenOnInput(): void {
+    if (this.fullscreenRetryBound) return;
+    this.fullscreenRetryBound = true;
+    const tryOnce = () => {
+      window.removeEventListener('pointerdown', tryOnce, true);
+      window.removeEventListener('keydown', tryOnce, true);
+      this.fullscreenRetryBound = false;
+      if (this.settings.fullscreen && !document.fullscreenElement) this.applyFullscreen(true);
+    };
+    window.addEventListener('pointerdown', tryOnce, true);
+    window.addEventListener('keydown', tryOnce, true);
+  }
+
+  /** Keeps the saved setting equal to the real window, because Esc also leaves fullscreen. */
+  private watchFullscreen(): void {
+    document.addEventListener('fullscreenchange', () => {
+      const actual = document.fullscreenElement !== null;
+      if (actual === this.settings.fullscreen) return;
+      this.settings = { ...this.settings, fullscreen: actual };
+      SaveSystem.saveSettings(this.settings);
+    });
   }
 
   private showBoot(fromAttract = false): void {

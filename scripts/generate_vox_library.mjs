@@ -53,25 +53,66 @@ function makeModel(name, faction) {
   const aircraft = name.startsWith('aircraft_');
   const building = name.startsWith('building_');
   const prop = name.startsWith('prop_');
-  const size = prop ? [16, 16, 18] : infantry ? [12, 12, 16] : aircraft ? [24, 24, 10] : building ? [24, 24, 16] : [20, 24, 12];
+  const naval = name.startsWith('naval_');
+  const size = prop ? [16, 16, 18] : infantry ? [12, 12, 16] : aircraft ? [24, 24, 10] : building ? [24, 24, 16] : naval ? [16, 30, 14] : [20, 24, 12];
   const m = new VoxelModel(size, p ?? neutral);
   const c = p ? p : neutral;
 
   if (infantry) {
     const heavy = name.includes('heavy') || name.includes('specops');
-    const launcher = name.includes('_at') || name.includes('_aa');
+    const isAt = name.includes('_at');
+    const isAa = name.includes('_aa');
+    const launcher = isAt || isAa;
     m.box(3, 2, 0, 4, 3, 3, 'dark'); m.box(7, 2, 0, 8, 3, 3, 'dark');
     m.box(2, 4, 3, 9, 8, 8, heavy ? 'secondary' : 'primary');
     m.box(2, 6, 7, 9, 8, 8, 'team');
     m.box(4, 5, 2, 7, 8, 3, 'dark');
     m.box(3, 5, 9, 8, 8, 12, 'skin'); m.box(2, 4, 11, 9, 9, 14, 'teamDark');
     m.box(3, 9, 10, 8, 9, 10, name.includes('recon') ? 'glass' : 'glow');
+    // Distinct shoulder armor & backpack silhouettes
+    if (heavy) {
+      m.box(1, 5, 6, 2, 8, 9, 'teamDark'); m.box(9, 5, 6, 10, 8, 9, 'teamDark');
+      m.box(4, 2, 4, 7, 4, 8, 'dark');
+    } else if (faction === 'helios') {
+      m.put(2, 4, 14, 'glow'); m.put(9, 4, 14, 'glow');
+    } else if (faction === 'iron_pact') {
+      m.box(3, 3, 4, 8, 4, 7, 'metal');
+    }
     m.box(9, 6, 6, 11, 10, 7, launcher ? 'teamDark' : 'dark');
-    if (launcher) { m.box(9, 8, 7, 10, 10, 9, 'metal'); m.box(9, 8, 10, 11, 9, 10, 'glow'); }
-    else { m.box(10, 7, 7, 11, 11, 7, 'metal'); }
+    if (isAa) {
+      m.box(9, 8, 7, 11, 11, 10, 'metal'); m.put(9, 11, 10, 'glow'); m.put(11, 11, 10, 'glow');
+    } else if (isAt) {
+      m.box(9, 7, 7, 10, 11, 9, 'metal'); m.box(9, 10, 9, 11, 11, 10, 'hazard');
+    } else {
+      m.box(10, 7, 7, 11, 11, 7, 'metal');
+    }
     if (name.includes('engineer')) { m.box(3, 10, 5, 8, 11, 8, 'hazard'); m.box(10, 3, 2, 11, 7, 2, 'metal'); }
     if (name.includes('recon')) { m.box(2, 7, 8, 3, 10, 10, 'glass'); m.box(3, 10, 8, 5, 10, 9, 'metal'); }
     if (name.includes('specops')) { m.box(3, 6, 10, 8, 7, 10, 'glow'); m.box(1, 5, 4, 2, 8, 7, 'dark'); }
+  } else if (naval) {
+    const frigate = name.includes('frigate');
+    // Waterline hull with tapered bow
+    m.box(3, 2, 0, 12, 22, 3, 'dark');
+    m.box(4, 22, 0, 11, 26, 3, 'dark');
+    m.box(6, 26, 0, 9, 28, 3, 'teamDark');
+    // Upper deck
+    m.box(2, 3, 3, 13, 22, 4, 'primary');
+    m.box(4, 22, 3, 11, 26, 4, 'secondary');
+    m.box(2, 8, 4, 13, 18, 4, 'team');
+    // Bridge superstructure
+    m.box(4, 9, 5, 11, 16, frigate ? 9 : 7, 'primary');
+    m.box(4, 15, 7, 11, 16, frigate ? 8 : 7, 'glass');
+    // Radar mast & navigation lights
+    m.box(7, 12, frigate ? 10 : 8, 8, 13, 12, 'metal');
+    m.put(7, 12, 13, 'glow'); m.put(2, 20, 5, 'glow'); m.put(13, 20, 5, 'hazard');
+    // Fore/aft turrets
+    m.box(6, 20, 5, 9, 23, 6, 'secondary');
+    m.box(7, 23, 6, 8, 28, 6, 'metal');
+    if (frigate) {
+      m.box(5, 4, 5, 10, 8, 6, 'teamDark');
+      m.box(6, 5, 7, 9, 7, 7, 'hazard');
+      m.put(7, 6, 8, 'glow');
+    }
   } else if (aircraft) {
     if (name.includes('drone')) {
       m.box(8, 8, 3, 15, 15, 5, 'primary'); m.box(9, 9, 5, 14, 14, 5, 'team');
@@ -139,6 +180,15 @@ function makeModel(name, faction) {
     }
     else { m.box(6, 9, 8, 13, 14, 11, 'secondary'); m.box(8, 12, 11, 11, 15, 22, 'dark'); m.put(9, 14, 22, 'glow'); }
     if (!tracked) for (const x of [2, 17]) for (const y of [5, 17]) m.box(x, y, 0, x + 1, y + 3, 2, 'dark');
+    // Faction-specific silhouette micro-detail
+    if (faction === 'iron_pact') {
+      m.box(4, 3, 5, 6, 4, 8, 'dark'); m.box(13, 3, 5, 15, 4, 8, 'dark'); // twin exhaust stacks
+      m.box(3, 19, 3, 16, 19, 5, 'hazard'); // frontal dozer/ERA strip
+    } else if (faction === 'helios') {
+      m.box(2, 6, 7, 3, 16, 8, 'glow'); m.box(16, 6, 7, 17, 16, 8, 'glow'); // sensor rail strips
+    } else if (faction === 'meridian') {
+      m.box(4, 4, 8, 7, 6, 9, 'hazard'); m.box(13, 4, 8, 15, 6, 9, 'dark'); // strapped fuel/gear
+    }
   }
   return m;
 }
@@ -147,12 +197,14 @@ const groups = {
   infantry: ['rifle', 'heavy', 'at', 'aa', 'recon', 'engineer', 'specops'],
   vehicles: ['mbt', 'heavy', 'ifv', 'rocket', 'artillery', 'technical', 'supply', 'scout', 'radar', 'sam_carrier', 'shorad', 'atgm'],
   aircraft: ['heli', 'fighter', 'bomber', 'drone', 'transport'],
+  naval: ['gunboat', 'frigate'],
   buildings: ['hq', 'barracks', 'factory', 'hangar', 'power', 'depot', 'refinery', 'tech', 'radar', 'repair', 'turret', 'aa', 'bunker', 'superweapon'],
 };
 const assets = [];
 for (const faction of Object.keys(factions)) {
   for (const [family, types] of Object.entries(groups)) for (const type of types) {
-    const name = `${family === 'vehicles' ? 'vehicle' : family === 'buildings' ? 'building' : family === 'aircraft' ? 'aircraft' : 'infantry'}_${type}`;
+    const prefix = family === 'vehicles' ? 'vehicle' : family === 'buildings' ? 'building' : family === 'aircraft' ? 'aircraft' : family === 'naval' ? 'naval' : 'infantry';
+    const name = `${prefix}_${type}`;
     const model = makeModel(name, faction); const bytes = model.bytes();
     const rel = `${faction}/${name}.vox`; fs.mkdirSync(path.dirname(path.join(outDir, rel)), { recursive: true }); fs.writeFileSync(path.join(outDir, rel), bytes);
     assets.push({ id: `${faction}_${name}`, faction, category: family, path: `assets/vox/${rel}`, format: 'MagicaVoxel v150', size: model.size, voxelCount: model.cells.size, bytes: bytes.length, scaleMeters: 0.25, parts: family === 'infantry' ? ['body', 'head', 'legs', 'weapon'] : family === 'vehicles' ? ['hull', 'turret', 'weapon'] : family === 'aircraft' ? (type === 'heli' || type === 'transport' ? ['fuselage', 'mainRotor', 'tailRotor'] : ['fuselage', 'wings']) : ['foundation', 'body', 'factionMarking'], source: 'scripts/generate_vox_library.mjs', license: 'Original IP — project license', technicalChecksPassed: true });

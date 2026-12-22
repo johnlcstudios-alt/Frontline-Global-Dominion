@@ -77,6 +77,7 @@ export class AIController {
     const has = (type: BuildingType) => sim.buildings.some((b) => b.alive && b.team === this.team && b.type === type);
 
     // 1. Base Construction Priority
+    const turretTarget = this.difficulty === 'brutal' ? 4 : this.difficulty === 'hard' ? 3 : 2;
     if (t.lowPower || !has('power')) {
       this.tryBuild(sim, 'power', hq.tileX, hq.tileZ);
     } else if (!has('supply_depot')) {
@@ -93,7 +94,7 @@ export class AIController {
       this.tryBuild(sim, 'hangar', hq.tileX, hq.tileZ);
     } else if (!has('tech_center') && this.stepCount > this.profile.techAfter) {
       this.tryBuild(sim, 'tech_center', hq.tileX, hq.tileZ);
-    } else if (sim.buildings.filter((b) => b.alive && b.team === this.team && b.type === 'turret').length < 2 && this.stepCount > 10) {
+    } else if (sim.buildings.filter((b) => b.alive && b.team === this.team && b.type === 'turret').length < turretTarget && this.stepCount > 10) {
       this.tryBuild(sim, 'turret', hq.tileX, hq.tileZ);
     } else if (this.difficulty !== 'easy' && !has('superweapon') && this.stepCount > 36) {
       this.tryBuild(sim, 'superweapon', hq.tileX, hq.tileZ);
@@ -111,7 +112,15 @@ export class AIController {
       }
     }
 
-    // 3. Unit Production weighted by commander doctrine
+    // 3. Unit Production weighted by commander doctrine + enemy counter-composition
+    let enemyAir = 0;
+    let enemyArmor = 0;
+    for (const u of sim.units) {
+      if (!u.alive || u.team === this.team) continue;
+      if (u.specId.includes('heli') || u.specId.includes('gunship') || u.specId.includes('jet') || u.specId.includes('bomber') || u.specId.includes('fighter')) enemyAir++;
+      else if (u.specId.includes('mbt') || u.specId.includes('armor') || u.specId.includes('tank') || u.specId.includes('ifv') || u.specId.includes('apc')) enemyArmor++;
+    }
+
     // During the build-up window the AI keeps a small garrison instead of hoarding a doom stack.
     const idleCombat = sim.units.filter((u) => u.alive && u.team === this.team && u.state === 'idle' && !u.specId.includes('supply') && !u.specId.includes('engineer')).length;
     const garrisonCap = sim.elapsed < this.firstAttackAt ? this.profile.minimumWave + 4 : Infinity;
@@ -119,6 +128,8 @@ export class AIController {
     const bks = sim.buildings.find((b) => b.alive && b.built && b.team === this.team && b.type === 'barracks' && b.queue.length < 2);
     if (idleCombat < garrisonCap && bks && bks.queue.length < this.profile.queueLimit && t.resources.supplies > 240) {
       const pick =
+        enemyAir >= 2 && this.stepCount % 2 === 0 ? `${pref}_aa` :
+        enemyArmor >= 2 && this.stepCount % 2 === 0 ? `${pref}_at` :
         this.stepCount % 3 === 0 ? `${pref}_at` :
         this.stepCount % 5 === 0 ? `${pref}_aa` :
         t.faction === 'meridian' ? 'mer_militia' : `${pref}_rifle`;
@@ -159,11 +170,47 @@ export class AIController {
       }
     }
 
-    // 5. Coordinate attack waves
+    // 5. Threat-reactive base defense, strategic point capture, and coordinated attack waves
     const combatUnits = sim.units.filter((u) => {
       if (!u.alive || u.team !== this.team) return false;
       return u.state === 'idle' && !u.specId.includes('supply') && !u.specId.includes('engineer');
     });
+
+    // 5a. Defend HQ if enemies push within 16 tiles
+    const threatNearHq = sim.units.find((u) => u.alive && u.team !== this.team && Math.hypot(u.x - hq.x, u.z - hq.z) < 16);
+    if (threatNearHq && combatUnits.length > 0) {
+      sim.submitCommand({
+        team: this.team,
+        kind: 'move',
+        unitIds: combatUnits.map((u) => u.id),
+        x: threatNearHq.x,
+        z: threatNearHq.z,
+        formation: 'line',
+        attackMove: true,
+      });
+      return;
+    }
+
+    // 5b. Send a small squad to capture unowned strategic points on Normal/Hard/Brutal
+    if (this.difficulty !== 'easy' && this.stepCount % 7 === 0 && combatUnits.length >= 3) {
+      const targetPoint = sim.strategicPoints
+        .filter((sp) => sp.ownerTeam !== this.team)
+        .sort((a, b) => Math.hypot(a.x - hq.x, a.z - hq.z) - Math.hypot(b.x - hq.x, b.z - hq.z))[0];
+      if (targetPoint) {
+        const capSquad = combatUnits.slice(0, Math.min(3, combatUnits.length));
+        sim.submitCommand({
+          team: this.team,
+          kind: 'move',
+          unitIds: capSquad.map((u) => u.id),
+          x: targetPoint.x,
+          z: targetPoint.z,
+          formation: 'column',
+          attackMove: true,
+        });
+      }
+    }
+
+    // 5c. Coordinate main attack waves
     const minWave = this.profile.minimumWave;
     if (enemyHq && combatUnits.length >= minWave && this.attackCooldown <= 0 && sim.elapsed >= this.firstAttackAt) {
       this.attackCooldown = this.attackCooldownBase;

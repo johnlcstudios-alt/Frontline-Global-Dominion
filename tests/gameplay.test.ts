@@ -117,7 +117,7 @@ describe('Replay determinism (live match vs recorded command log)', () => {
 });
 
 describe('Building placement rules', () => {
-  it('enforces build radius around existing friendly structures and blocks resource tiles', () => {
+  it('allows building anywhere on valid land while blocking occupied and resource tiles', () => {
     const sim = new Simulation(skirmish());
     const hq = sim.buildings.find((b) => b.team === 0 && b.type === 'hq')!;
     // Find a free tile near the HQ and confirm it is buildable.
@@ -130,7 +130,16 @@ describe('Building placement rules', () => {
       }
     }
     expect(near).toBeTruthy();
-    expect(sim.canPlaceBuilding(0, 'refinery', 10, 24)).toBe(false); // far from any friendly building
+    // Build-anywhere: a valid empty land tile far from HQ is allowed.
+    let far: { x: number; z: number } | null = null;
+    for (let z = 30; z < 60 && !far; z++) {
+      for (let x = 30; x < 60 && !far; x++) {
+        if (Math.hypot(x - hq.tileX, z - hq.tileZ) > 25 && sim.canPlaceBuilding(0, 'power', x, z)) {
+          far = { x, z };
+        }
+      }
+    }
+    expect(far).toBeTruthy();
     expect(sim.canPlaceBuilding(0, 'refinery', hq.tileX + 1, hq.tileZ + 1)).toBe(false); // occupied by HQ
     const supplyNode = sim.nodes.find((n) => n.kind === 'supplies')!;
     expect(sim.canPlaceBuilding(0, 'power', Math.floor(supplyNode.x), Math.floor(supplyNode.z))).toBe(false);
@@ -147,15 +156,23 @@ describe('Map scale and challenge tuning', () => {
     expect(sim.terrain.height).toBe(112);
   });
 
-  it('supports selectable large and frontier map sizes with proportionally placed objectives', () => {
+  it('supports selectable large, frontier, and XXXL naval map sizes with proportionally placed objectives', () => {
     const huge = new Simulation(skirmish({ mapId: 'desert_basin', mapSize: 144 }));
     expect(huge.terrain.width).toBe(144);
     expect(huge.terrain.height).toBe(144);
     expect(huge.terrain.strategicPoints[0].x).toBe(29);
     expect(huge.terrain.strategicPoints[2].x).toBe(115);
 
+    const xxxl = new Simulation(skirmish({ mapId: 'coral_armada', biome: 'island' }));
+    expect(xxxl.terrain.width).toBe(256);
+    expect(xxxl.terrain.height).toBe(256);
+
     const clamped = new Simulation(skirmish({ mapSize: 1000 }));
-    expect(clamped.terrain.width).toBe(160);
+    expect(clamped.terrain.width).toBe(256);
+
+    expect(getUnitSpec('helios_gunboat').category).toBe('naval');
+    expect(getUnitSpec('iron_frigate').category).toBe('naval');
+    expect(getUnitSpec('mer_gunboat').category).toBe('naval');
   });
 
   it('makes Easy and Normal less aggressive than the higher challenge levels without changing resources', () => {

@@ -103,6 +103,7 @@ export class GameSession {
   private inspectedEnemy: { kind: 'unit' | 'building'; id: number } | null = null;
   private menuPausedSim = false;
   private controlGroups = new Map<number, number[]>();
+  private cameraBookmarks = new Map<number, { x: number; z: number }>();
   private activeTab: 'build' | 'units' | 'tech' | 'abilities' = 'build';
   private buildingCategory = 'all';
   private formation: FormationType = 'line';
@@ -116,6 +117,7 @@ export class GameSession {
   private ghostOk: boolean | null = null;
   private targetingRing: THREE.Mesh;
   private targetingMat: THREE.MeshBasicMaterial;
+  private rangeRing: THREE.LineLoop;
 
   private paused = false;
   private simSpeed = 1;
@@ -201,10 +203,25 @@ export class GameSession {
     this.targetingRing.visible = false;
     this.targetingRing.renderOrder = 4;
 
+    // Live weapon range ring for single selected unit or defensive structure
+    const rangePts: THREE.Vector3[] = [];
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      rangePts.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)));
+    }
+    const rangeGeo = new THREE.BufferGeometry().setFromPoints(rangePts);
+    const rangeMat = new THREE.LineBasicMaterial({ color: 0x2ef2ff, transparent: true, opacity: 0.48, depthWrite: false });
+    this.ownedGeos.push(rangeGeo);
+    this.ownedMats.push(rangeMat);
+    this.rangeRing = new THREE.LineLoop(rangeGeo, rangeMat);
+    this.rangeRing.visible = false;
+    this.rangeRing.renderOrder = 3;
+
     this.populateStaticProps();
     this.populateResourceNodes();
     this.populateStrategicPoints();
     this.worldGroup.add(this.targetingRing);
+    this.worldGroup.add(this.rangeRing);
     this.root.classList.toggle('attract', this.attract);
     this.renderHUD();
     this.bindInput();
@@ -506,6 +523,34 @@ export class GameSession {
       }
     }
 
+    // Update live weapon range ring for single selected unit or defensive building
+    let showRange = false;
+    if (this.selectedUnits.size === 1) {
+      const onlyId = this.selectedUnits.values().next().value as number;
+      const u = this.sim.units.find((x) => x.id === onlyId && x.alive && x.team === 0);
+      if (u) {
+        const sp = getUnitSpec(u.specId);
+        if (sp.weapon && sp.weapon.range > 0) {
+          this.rangeRing.position.set(u.x, u.y + 0.18, u.z);
+          this.rangeRing.scale.set(sp.weapon.range, 1, sp.weapon.range);
+          showRange = true;
+        }
+      }
+    } else if (this.selectedBuildingId !== null && this.selectedUnits.size === 0) {
+      const b = this.sim.buildings.find((x) => x.id === this.selectedBuildingId && x.alive && x.team === 0);
+      if (b) {
+        const sp = getBuildingSpec(b.faction, b.type);
+        if (sp.weapon && sp.weapon.range > 0) {
+          const rangeMult = b.upgrades.includes('fire_control') ? 1.2 : 1;
+          const r = sp.weapon.range * rangeMult;
+          this.rangeRing.position.set(b.x, b.y + 0.22, b.z);
+          this.rangeRing.scale.set(r, 1, r);
+          showRange = true;
+        }
+      }
+    }
+    this.rangeRing.visible = showRange;
+
     // Projectiles (glowing voxel tracers / shells / missiles)
     const aliveProj = new Set<number>();
     for (const p of this.sim.projectiles) {
@@ -602,6 +647,8 @@ export class GameSession {
           <div id="hud-sel-info" class="hud-sel-info">No units selected. Drag LMB to select · Arrow keys pan · A/S/D/G/H/S/X are unit hotkeys.</div>
           <div id="hud-bld-actions" class="hud-bld-actions" style="display:none;"></div>
           <div class="cmd-grid">
+            <button class="cmd-btn" id="cmd-all-units" title="Select all friendly units [U / Ctrl+A]">All Units [U]</button>
+            <button class="cmd-btn" id="cmd-idle-truck" title="Select & focus idle supply truck [I]">Idle Truck [I]</button>
             <button class="cmd-btn" id="cmd-atkmove" title="Attack-Move [A]: arm, then click a destination — units advance and engage enemies on the way">Atk-Move [A]</button>
             <button class="cmd-btn" id="cmd-patrol" title="Patrol [P]: arm, then click a destination — units walk there and back, engaging enemies in range">Patrol [P]</button>
             <button class="cmd-btn" id="cmd-agg" title="Aggressive stance [G]: engage and chase enemies at extended range">Aggressive [G]</button>
@@ -665,6 +712,8 @@ export class GameSession {
     q<HTMLButtonElement>('#hud-save')?.addEventListener('click', () => this.saveGame());
     q<HTMLButtonElement>('#hud-menu')?.addEventListener('click', () => this.openPauseMenu());
 
+    q<HTMLButtonElement>('#cmd-all-units')?.addEventListener('click', () => this.selectAllUnits());
+    q<HTMLButtonElement>('#cmd-idle-truck')?.addEventListener('click', () => this.selectIdleHarvester());
     q<HTMLButtonElement>('#cmd-atkmove')?.addEventListener('click', () => this.armOrder('attack_move'));
     q<HTMLButtonElement>('#cmd-patrol')?.addEventListener('click', () => this.armOrder('patrol'));
     q<HTMLButtonElement>('#cmd-agg')?.addEventListener('click', () => this.issueStance('aggressive'));
@@ -1664,6 +1713,35 @@ export class GameSession {
     }
   };
 
+  /** Selects every alive friendly unit automatically (button [All Units] / U / Ctrl+A). */
+  private selectAllUnits(): void {
+    const alive = this.sim.units.filter((u) => u.alive && u.team === 0);
+    if (alive.length === 0) {
+      this.pushAlert('No friendly units available', true);
+      return;
+    }
+    this.selectedUnits = new Set(alive.map((u) => u.id));
+    this.selectedBuildingId = null;
+    this.inspectedEnemy = null;
+    this.audio.radioAck(this.sim.teams[0].faction);
+    this.pushAlert(`Selected all ${alive.length} unit${alive.length === 1 ? '' : 's'}`, false);
+  }
+
+  /** Selects and focuses the camera on an idle friendly supply truck/harvester. */
+  private selectIdleHarvester(): void {
+    const idle = this.sim.units.find((u) => u.alive && u.team === 0 && u.specId.includes('supply') && u.state === 'idle')
+      ?? this.sim.units.find((u) => u.alive && u.team === 0 && u.specId.includes('supply'));
+    if (!idle) {
+      this.pushAlert('No supply trucks available', true);
+      return;
+    }
+    this.selectedUnits = new Set([idle.id]);
+    this.selectedBuildingId = null;
+    this.inspectedEnemy = null;
+    this.cam.focusOn(idle.x, idle.z);
+    this.audio.radioAck(this.sim.teams[0].faction);
+  }
+
   private onKeyDown = (e: KeyboardEvent) => {
     if (this.attract) {
       this.exitAttract();
@@ -1691,7 +1769,28 @@ export class GameSession {
     }
     if (this.endShown || this.isReplay) return;
 
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyA') {
+      e.preventDefault();
+      this.selectAllUnits();
+      return;
+    }
+
+    if (e.code === 'F1' || e.code === 'F2' || e.code === 'F3' || e.code === 'F4') {
+      e.preventDefault();
+      const idx = parseInt(e.code.slice(1), 10);
+      if (e.ctrlKey || e.metaKey) {
+        this.cameraBookmarks.set(idx, { x: this.cam.target.x, z: this.cam.target.z });
+        this.pushAlert(`Camera bookmark F${idx} saved`, false);
+      } else {
+        const bm = this.cameraBookmarks.get(idx);
+        if (bm) this.cam.focusOn(bm.x, bm.z);
+      }
+      return;
+    }
+
     switch (e.code) {
+      case 'KeyU': this.selectAllUnits(); return;
+      case 'KeyI': this.selectIdleHarvester(); return;
       case 'KeyA': this.armOrder('attack_move'); return;
       case 'KeyP': this.armOrder('patrol'); return;
       case 'KeyG': this.issueStance('aggressive'); return;
@@ -1887,7 +1986,7 @@ export class GameSession {
           ${ribbonParts.map((part) => `<span>${part}</span>`).join('<span class="sep">/</span>')}
         </div>
         <div class="match-end-emblem" aria-hidden="true">${victory ? '★' : '✕'}</div>
-        <h2 id="end-title" class="match-end-title">${victory ? 'VICTORY ACHIEVED' : 'COMMAND LOST'}</h2>
+        <h2 id="end-title" class="match-end-title">${victory ? 'Victorious' : 'Defeat'}</h2>
         <p class="match-end-sub">${victory ? 'The field is yours.' : 'Your command has fallen.'}</p>
         <p class="end-objective" id="end-obj">${obj.text}</p>
 
@@ -1919,7 +2018,7 @@ export class GameSession {
           <div><b>${clock}</b><small>Battle time</small></div>
           <div><b>${controlledPoints}/${this.sim.strategicPoints.length}</b><small>Your points</small></div>
           <div><b>${enemyPoints}/${this.sim.strategicPoints.length}</b><small>Enemy points</small></div>
-          <div><b>${victory ? 'Won' : 'Lost'}</b><small>Result</small></div>
+          <div><b>${victory ? 'Victorious' : 'Defeat'}</b><small>Result</small></div>
         </div>
 
         ${victory && mode === 'campaign' ? '<p class="end-unlock">Next campaign mission unlocked in the Campaign menu.</p>' : ''}

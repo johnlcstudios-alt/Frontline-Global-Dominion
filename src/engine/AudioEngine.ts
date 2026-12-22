@@ -55,7 +55,7 @@ export class AudioEngine {
 
   private startMusicLoop(): void {
     if (this.musicTimer !== null) return;
-    // Original brooding tactical brass/synth bass progression
+    // Original brooding tactical brass/synth bass progression with adaptive pad + combat pulse
     const menuNotes = [55, 55, 65.41, 61.74, 49, 49, 58.27, 55];
     const baseNotes = [65.41, 65.41, 73.42, 65.41, 58.27, 58.27, 65.41, 55];
     const combatNotes = [82.41, 82.41, 98.0, 82.41, 73.42, 82.41, 110.0, 98.0];
@@ -63,24 +63,60 @@ export class AudioEngine {
       if (!this.ctx || !this.musicGain || this.ctx.state !== 'running') return;
       const now = this.ctx.currentTime;
       const table = this.musicMood === 'combat' ? combatNotes : this.musicMood === 'base' ? baseNotes : menuNotes;
-      const freq = this.musicMood === 'victory' ? 130.81 : this.musicMood === 'defeat' ? 49 : table[this.musicStep % table.length];
+      const step = this.musicStep % table.length;
+      const freq = this.musicMood === 'victory' ? 130.81 : this.musicMood === 'defeat' ? 49 : table[step];
       this.musicStep++;
 
+      // Bass stem
       const osc = this.ctx.createOscillator();
       const filter = this.ctx.createBiquadFilter();
       const gain = this.ctx.createGain();
       osc.type = this.musicMood === 'combat' ? 'sawtooth' : 'triangle';
       osc.frequency.setValueAtTime(freq, now);
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(this.musicMood === 'combat' ? 520 : 280, now);
+      filter.frequency.setValueAtTime(this.musicMood === 'combat' ? 540 : 290, now);
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.18, now + 0.08);
+      gain.gain.linearRampToValueAtTime(0.16, now + 0.08);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
       osc.connect(filter);
       filter.connect(gain);
       gain.connect(this.musicGain);
       osc.start(now);
       osc.stop(now + 0.76);
+
+      // Harmony pad stem on every 4th step
+      if (step % 4 === 0 && this.musicMood !== 'defeat') {
+        const pad = this.ctx.createOscillator();
+        const padFilter = this.ctx.createBiquadFilter();
+        const padGain = this.ctx.createGain();
+        pad.type = 'sine';
+        pad.frequency.setValueAtTime(freq * 2, now);
+        padFilter.type = 'lowpass';
+        padFilter.frequency.setValueAtTime(this.musicMood === 'combat' ? 680 : 420, now);
+        padGain.gain.setValueAtTime(0.001, now);
+        padGain.gain.linearRampToValueAtTime(0.06, now + 0.35);
+        padGain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+        pad.connect(padFilter);
+        padFilter.connect(padGain);
+        padGain.connect(this.musicGain);
+        pad.start(now);
+        pad.stop(now + 2.9);
+      }
+
+      // Subtle tactical percussion pulse during combat
+      if (this.musicMood === 'combat' && step % 2 === 0) {
+        const kick = this.ctx.createOscillator();
+        const kickGain = this.ctx.createGain();
+        kick.type = 'sine';
+        kick.frequency.setValueAtTime(115, now);
+        kick.frequency.exponentialRampToValueAtTime(36, now + 0.14);
+        kickGain.gain.setValueAtTime(0.14, now);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        kick.connect(kickGain);
+        kickGain.connect(this.musicGain);
+        kick.start(now);
+        kick.stop(now + 0.18);
+      }
     }, 780);
   }
 
@@ -167,11 +203,13 @@ export class AudioEngine {
     setTimeout(() => this.tone(440, 660, 0.14, 'triangle', 0.08), 90);
   }
 
-  radioAck(): void {
-    // Crisp tactical radio chirp acknowledgement
+  radioAck(faction?: 'helios' | 'iron_pact' | 'meridian'): void {
+    // Crisp tactical radio chirp acknowledgement with distinct faction pitch signature
     if (this.voiceVolume <= 0.02) return;
-    this.tone(1280, 960, 0.04, 'sine', 0.04 * this.voiceVolume);
-    setTimeout(() => this.tone(860, 1180, 0.05, 'triangle', 0.03 * this.voiceVolume), 55);
+    const base = faction === 'iron_pact' ? 760 : faction === 'meridian' ? 1040 : 1280;
+    const end = faction === 'iron_pact' ? 520 : faction === 'meridian' ? 880 : 960;
+    this.tone(base, end, 0.045, faction === 'iron_pact' ? 'triangle' : 'sine', 0.045 * this.voiceVolume);
+    setTimeout(() => this.tone(end * 0.9, base * 0.92, 0.055, 'triangle', 0.032 * this.voiceVolume), 55);
   }
 
   dispose(): void {

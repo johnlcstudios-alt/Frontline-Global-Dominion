@@ -49,7 +49,7 @@ const MENU_DESC: Record<MenuKey, { title: string; body: string }> = {
   replay: { title: 'Battle Replay', body: 'Inspect and deterministically replay recorded match command logs with pause and speed controls.' },
   editor: { title: 'Voxel Map Editor', body: 'Sculpt elevation, paint terrain/biomes, place resources and strategic points, then launch directly into your custom map.' },
   load: { title: 'Load / Save Slots', body: 'Manage saved operations stored locally in your browser.' },
-  settings: { title: 'System Settings', body: 'Tune graphics quality, shadows, particles, brightness, audio volumes, camera speed, edge scroll, UI scale, reduce-motion, and splash screens.' },
+  settings: { title: 'System Settings', body: 'Tune fullscreen, graphics quality, shadows, particles, brightness, audio volumes, camera speed, edge scroll, UI scale, reduce-motion, and splash screens.' },
   credits: { title: 'Credits & IP', body: 'Original voxel universe, engineering architecture, and asset manifest details.' },
   exit: { title: 'Exit to Title', body: 'Return to the animated live voxel Title Screen.' },
 };
@@ -286,7 +286,7 @@ export class MainMenu {
 
         <div class="menu-bottom-left">
           <span class="badge green">LOCAL READY</span>
-          <span>v1.2.0 · 20Hz Deterministic Core</span>
+          <span>v1.3.0 · 20Hz Deterministic Core</span>
         </div>
         <div class="menu-bottom-right">
           <span>Multiplayer Relay: Offline (no network transport in this build)</span>
@@ -421,6 +421,9 @@ export class MainMenu {
             <option value="128" selected>Large · 128 × 128</option>
             <option value="144">Huge · 144 × 144</option>
             <option value="160">Frontier · 160 × 160</option>
+            <option value="192">XXXL · 192 × 192 (Massive)</option>
+            <option value="224">XXXL+ · 224 × 224 (Theater)</option>
+            <option value="256">XXXL MAX · 256 × 256 (Armada)</option>
             <option value="96">Classic · 96 × 96</option>
           </select>
           <div class="field-note">Larger maps spread resources and strategic objectives farther apart.</div>
@@ -823,6 +826,8 @@ export class MainMenu {
   // ---------------------------------------------------------------------------
 
   private openSettings(): void {
+    // Read the stored settings again: fullscreen can change outside this modal (Esc key).
+    this.settings = SaveSystem.loadSettings();
     const s = this.settings;
     const pct = (v: number) => `${Math.round(v * 100)}%`;
     const m = this.openModal('System Settings', `
@@ -875,6 +880,10 @@ export class MainMenu {
         <div class="field"><label for="st-skip">Skip Splash Screens</label>
           <select id="st-skip"><option value="0" ${!s.skipSplash ? 'selected' : ''}>No — play studio &amp; engine splashes</option><option value="1" ${s.skipSplash ? 'selected' : ''}>Yes — go straight to loading / title</option></select>
         </div>
+        <div class="field"><label for="st-fs">Fullscreen</label>
+          <select id="st-fs"><option value="1" ${s.fullscreen ? 'selected' : ''}>On — fill the whole screen</option><option value="0" ${!s.fullscreen ? 'selected' : ''}>Off — windowed</option></select>
+          <div class="field-note">Esc leaves fullscreen and turns this setting off.</div>
+        </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap;">
         <button class="btn" id="st-reset" title="Fill the form with default values (press Save & Apply to keep them)">Reset to Defaults</button>
@@ -923,6 +932,7 @@ export class MainMenu {
       }
       el<HTMLSelectElement>('#st-rm').value = d.reduceMotion ? '1' : '0';
       el<HTMLSelectElement>('#st-skip').value = d.skipSplash ? '1' : '0';
+      el<HTMLSelectElement>('#st-fs').value = d.fullscreen ? '1' : '0';
     };
     el<HTMLButtonElement>('#st-cancel').onclick = () => this.closeModal();
     el<HTMLButtonElement>('#st-save').onclick = () => {
@@ -944,6 +954,7 @@ export class MainMenu {
         voiceVolume: parseFloat(el<HTMLInputElement>('#st-voice').value),
         reduceMotion: el<HTMLSelectElement>('#st-rm').value === '1',
         skipSplash: el<HTMLSelectElement>('#st-skip').value === '1',
+        fullscreen: el<HTMLSelectElement>('#st-fs').value === '1',
       };
       this.settings = next;
       SaveSystem.saveSettings(next);

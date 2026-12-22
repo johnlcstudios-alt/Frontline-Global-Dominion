@@ -111,6 +111,18 @@ internal sealed class MainForm : Form
             core.Settings.IsStatusBarEnabled = false;
             core.Settings.IsZoomControlEnabled = false;
 
+            // The in-game Fullscreen setting asks the page for fullscreen; mirror it on the desktop window
+            core.ContainsFullScreenElementChanged += (_, _) =>
+            {
+                var on = core.ContainsFullScreenElement;
+                try
+                {
+                    if (InvokeRequired) BeginInvoke(new Action(() => SetFullscreen(on)));
+                    else SetFullscreen(on);
+                }
+                catch (Exception ex) { Program.Log($"Fullscreen change failed: {ex.Message}"); }
+            };
+
             // Capture JS runtime errors into launcher.log for easy diagnostics
             core.WebMessageReceived += (_, args) =>
             {
@@ -198,7 +210,13 @@ internal sealed class MainForm : Form
 
     private void ToggleFullscreen()
     {
-        if (!_isFullscreen)
+        SetFullscreen(!_isFullscreen);
+    }
+
+    private void SetFullscreen(bool on)
+    {
+        if (on == _isFullscreen) return;
+        if (on)
         {
             _prevState = WindowState;
             _prevStyle = FormBorderStyle;
