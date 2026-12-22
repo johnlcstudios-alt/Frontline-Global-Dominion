@@ -1,4 +1,4 @@
-# FRONTLINE: GLOBAL DOMINION — Redesign Research
+# FRONTLINE: IRON HORIZON — Redesign Research
 
 Research date: 2026-12-21
 

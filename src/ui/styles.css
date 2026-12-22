@@ -1,14 +1,14 @@
 :root {
   --bg-panel: rgba(11, 18, 28, 0.88);
   --bg-panel-solid: #0f1722;
-  --border-dim: rgba(100, 155, 210, 0.28);
-  --border-glow: rgba(46, 242, 255, 0.65);
-  --accent: #2ef2ff;
-  --accent-gold: #f0b848;
-  --accent-green: #45e67a;
-  --accent-red: #ff4c5b;
-  --text-main: #edf4fc;
-  --text-dim: #9ab0c7;
+  --border-dim: rgba(143, 157, 145, 0.25);
+  --border-glow: rgba(192, 173, 113, 0.58);
+  --accent: #b5c4a1;
+  --accent-gold: #d2a957;
+  --accent-green: #82a878;
+  --accent-red: #cf665d;
+  --text-main: #e5e9e3;
+  --text-dim: #a4afa7;
   --ui-scale: 1;
 }
 
@@ -62,18 +62,19 @@ html, body {
   z-index: 50;
 }
 
-.voxel-logo-grid {
+.studio-logo-grid {
   display: grid;
   grid-template-columns: repeat(5, 16px);
   gap: 4px;
   margin-bottom: 18px;
 }
 
-.voxel-logo-cell {
+.studio-logo-cell {
   width: 16px;
   height: 16px;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(46, 242, 255, 0.55), inset -3px -3px 0 rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(46, 242, 255, 0.48);
   animation: voxAssemble 0.55s cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -103,7 +104,7 @@ html, body {
   text-transform: uppercase;
   line-height: 0.96;
   color: #ffffff;
-  text-shadow: 0 4px 0 #163352, 0 8px 0 #0a1829, 0 0 28px rgba(46, 242, 255, 0.45);
+  text-shadow: 0 3px 0 #18221e, 0 7px 0 #0a1110, 0 0 24px rgba(151, 167, 143, 0.2);
 }
 
 .title-sub {
@@ -114,12 +115,12 @@ html, body {
   margin-top: 10px;
 }
 
-.vox-loading-wrap {
+.campaign-loading-wrap {
   width: min(460px, 84vw);
   text-align: center;
 }
 
-.vox-loading-blocks {
+.campaign-loading-bar {
   display: grid;
   grid-template-columns: repeat(20, 1fr);
   gap: 4px;
@@ -130,13 +131,13 @@ html, body {
   margin-bottom: 8px;
 }
 
-.vox-load-seg {
+.campaign-load-seg {
   height: 16px;
   background: rgba(255, 255, 255, 0.08);
   transition: background 0.2s, box-shadow 0.2s;
 }
 
-.vox-load-seg.filled {
+.campaign-load-seg.filled {
   background: linear-gradient(180deg, #5ef7ff, #1e6de8);
   box-shadow: 0 0 8px rgba(46, 242, 255, 0.55);
 }
@@ -619,7 +620,7 @@ html, body {
 .badge.red { background: rgba(255, 76, 91, 0.2); color: #ff8c96; border-color: rgba(255, 76, 91, 0.45); }
 .badge.green { background: rgba(69, 230, 122, 0.2); color: var(--accent-green); border-color: rgba(69, 230, 122, 0.45); }
 
-.voxel-wipe {
+.battlefield-wipe {
   position: fixed;
   inset: 0;
   background: #0a121e;
@@ -628,7 +629,7 @@ html, body {
   opacity: 0;
   transition: opacity 0.28s ease;
 }
-.voxel-wipe.show { opacity: 1; }
+.battlefield-wipe.show { opacity: 1; }
 
 .card-list-grid {
   display: grid;

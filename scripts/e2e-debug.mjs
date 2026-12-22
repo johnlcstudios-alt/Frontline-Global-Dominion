@@ -6,7 +6,7 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 await context.addInitScript(() => {
-  const key = 'frontline_gd_settings_v1';
+  const key = 'iron_horizon_settings_v2';
   if (!localStorage.getItem(key)) {
     localStorage.setItem(key, JSON.stringify({
       firstLaunchDone: false, language: 'en', brightness: 1.0, graphicsQuality: 'low', shadows: false, particles: false,

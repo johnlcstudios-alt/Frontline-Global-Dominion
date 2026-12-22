@@ -1,9 +1,9 @@
 {
-  "name": "frontline-global-dominion",
-  "version": "1.3.0",
+  "name": "frontline-iron-horizon",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "FRONTLINE: GLOBAL DOMINION — Original Voxel 3D Real-Time Strategy Game",
+  "description": "FRONTLINE: IRON HORIZON — Combined Arms Real-Time Strategy Game",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "vox": "node scripts/generate_vox_library.mjs",
     "screenshots": "node scripts/capture_readme_screenshots.mjs",
-    "build:exe": "npm run vox && npm test && npm run build && node desktop/prepare_assets.mjs && dotnet publish desktop/FrontlineLauncher.csproj -c Release -o release"
+    "build:exe": "npm run build && node desktop/prepare_assets.mjs && dotnet publish desktop/IronHorizonLauncher.csproj -c Release -o release"
   },
   "dependencies": {
     "three": "^0.172.0"

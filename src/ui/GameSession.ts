@@ -7,7 +7,7 @@ import { DEFENSE_UPGRADES } from '../data/defenseUpgrades';
 import { AudioEngine } from '../engine/AudioEngine';
 import { CameraController } from '../engine/CameraController';
 import { ParticleSystem } from '../engine/ParticleSystem';
-import { VoxelRenderer } from '../engine/Renderer';
+import { BattlefieldRenderer } from '../engine/Renderer';
 import { SaveSystem } from '../engine/SaveSystem';
 import { SIM_DT, Simulation } from '../sim/Simulation';
 import {
@@ -21,7 +21,7 @@ import {
   StanceType,
   UnitEntity,
 } from '../types/game';
-import { getBuildingIcon, getUnitIcon } from '../voxel/iconRenderer';
+import { getBuildingIcon, getUnitIcon } from '../battlefield/iconRenderer';
 import {
   createBuildingMesh,
   createPropMesh,
@@ -30,8 +30,8 @@ import {
   createUnitMesh,
   RiggedBuildingMesh,
   RiggedUnitMesh,
-} from '../voxel/modelBuilder';
-import { ChunkedTerrainMesh, getTerrainHeightAt } from '../voxel/terrain';
+} from '../battlefield/modelBuilder';
+import { ChunkedTerrainMesh, getTerrainHeightAt } from '../battlefield/terrain';
 
 export interface SessionRestore {
   camera?: { x: number; z: number; yaw: number; pitch: number; distance: number };
@@ -74,10 +74,10 @@ const BUILDING_CATEGORIES: Array<{ id: string; label: string; types?: BuildingTy
   { id: 'strategic', label: 'Strategic', types: ['tech_center', 'radar', 'superweapon'] },
 ];
 
-/** Full interactive RTS match controller: Simulation ↔ 3D Voxel Scene ↔ HUD ↔ Audio ↔ Input ↔ Replay. */
+/** Full interactive RTS match controller: simulation, battlefield, HUD, audio, input, and replay. */
 export class GameSession {
   readonly sim: Simulation;
-  private vr: VoxelRenderer;
+  private vr: BattlefieldRenderer;
   private cam: CameraController;
   private particles: ParticleSystem;
   private audio: AudioEngine;
@@ -148,7 +148,7 @@ export class GameSession {
   private modal: HTMLElement | null = null;
 
   constructor(
-    vr: VoxelRenderer,
+    vr: BattlefieldRenderer,
     audio: AudioEngine,
     root: HTMLElement,
     settings: GameSettings,
@@ -379,7 +379,7 @@ export class GameSession {
   }
 
   private syncScene(dt: number): void {
-    // Sync persistent voxel rubble
+    // Sync persistent battlefield rubble
     while (this.rubbleCount < this.sim.rubble.length) {
       const r = this.sim.rubble[this.rubbleCount++];
       const mesh = createRubbleMesh(r.scale, r.color);
@@ -501,7 +501,7 @@ export class GameSession {
         rig.progressFill.quaternion.copy(this.vr.camera.quaternion);
         rig.progressFill.scale.x = Math.min(1, prog);
       }
-      // Damage smoke feedback on critically damaged voxel buildings
+      // Damage smoke feedback on critically damaged buildings
       if (ratio < 0.45 && Math.random() < dt * 2.5) {
         this.particles.spawn({
           x: b.x + (Math.random() - 0.5) * 1.6,
@@ -551,7 +551,7 @@ export class GameSession {
     }
     this.rangeRing.visible = showRange;
 
-    // Projectiles (glowing voxel tracers / shells / missiles)
+      // Projectiles, shells, and missiles.
     const aliveProj = new Set<number>();
     for (const p of this.sim.projectiles) {
       aliveProj.add(p.id);
@@ -661,7 +661,7 @@ export class GameSession {
         </div>
       </div>
       <div class="attract-overlay">
-        <div class="attract-title">FRONTLINE · GLOBAL DOMINION</div>
+        <div class="attract-title">FRONTLINE · IRON HORIZON</div>
         <div class="attract-sub">Live battle simulation — click or press any key to return to the title</div>
       </div>
     `;
@@ -1049,7 +1049,7 @@ export class GameSession {
     this.ghostOk = null;
   }
 
-  /** Translucent voxel preview of the building being placed (shares cached model geometry, never disposed here). */
+  /** Translucent preview of the building being placed. */
   private createGhost(bt: BuildingType): void {
     this.removeGhost();
     const t = this.sim.teams[0];
@@ -1470,7 +1470,7 @@ export class GameSession {
     ctx.strokeRect(this.cam.target.x * sx - 16, this.cam.target.z * sz - 16, 32, 32);
   }
 
-  /** Projects a screen point onto the voxel terrain height field (iterative ray/height intersection). */
+  /** Projects a screen point onto the terrain height field (iterative ray/height intersection). */
   private screenToWorld(cx: number, cy: number): THREE.Vector3 | null {
     const mouse = new THREE.Vector2((cx / window.innerWidth) * 2 - 1, -(cy / window.innerHeight) * 2 + 1);
     this.raycaster.setFromCamera(mouse, this.vr.camera);
@@ -1478,7 +1478,7 @@ export class GameSession {
     const out = new THREE.Vector3();
     let t = 0;
     if (ray.direction.y < -1e-4) {
-      const t0 = (6 - ray.origin.y) / ray.direction.y; // start at the top of the tallest possible voxel column
+      const t0 = (6 - ray.origin.y) / ray.direction.y; // start above the highest terrain elevation
       if (t0 > 0) t = t0;
     }
     for (let i = 0; i < 24; i++) {

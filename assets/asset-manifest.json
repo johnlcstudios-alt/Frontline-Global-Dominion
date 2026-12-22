@@ -1,0 +1,14 @@
+{
+  "art_direction": "assets/realistic-rts-art-direction.md",
+  "runtime_source": "procedural Three.js assets in src/battlefield and src/engine",
+  "external_assets": [],
+  "families": [
+    { "name": "faction_units", "variants": ["infantry_roles", "tracked_armor", "wheeled_vehicles", "artillery", "air_defense", "aircraft", "naval"], "source": "src/battlefield/modelBuilder.ts", "license": "original project code", "runtime": true },
+    { "name": "faction_structures", "variants": ["hq", "barracks", "factory", "hangar", "power", "refinery", "depot", "technology", "repair", "defenses", "superweapon"], "source": "src/battlefield/modelBuilder.ts", "license": "original project code", "runtime": true },
+    { "name": "terrain", "variants": ["8 biomes", "roads", "bridges", "water", "elevation", "craters"], "source": "src/battlefield/terrain.ts", "license": "original project code", "runtime": true },
+    { "name": "props_and_resources", "variants": ["trees", "cacti", "rocks", "ruins", "containers", "lamps", "supplies", "materials", "oil"], "source": "src/battlefield/modelBuilder.ts", "license": "original project code", "runtime": true },
+    { "name": "command_icons", "variants": ["unit roles", "building types", "three factions"], "source": "src/battlefield/iconRenderer.ts", "license": "original project code", "runtime": true },
+    { "name": "effects_and_atmosphere", "variants": ["combat particles", "weather", "clouds", "daylight", "fog", "shadows"], "source": "src/engine", "license": "original project code", "runtime": true },
+    { "name": "legacy_vox_source", "variants": ["historical MagicaVoxel files"], "source": "assets/vox", "license": "original project source", "runtime": false }
+  ]
+}

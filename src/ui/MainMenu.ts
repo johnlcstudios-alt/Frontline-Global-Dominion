@@ -41,17 +41,17 @@ type MenuKey =
 
 const MENU_DESC: Record<MenuKey, { title: string; body: string }> = {
   continue: { title: 'Continue Match', body: 'Resume your most recent saved battlefield operation, including camera position and pause state.' },
-  campaign: { title: 'Story Campaign', body: '3 faction storylines × 5 missions (15 total). Command Helios, Iron Pact, or Meridian across global voxel theaters. Missions unlock in order as you clear them.' },
-  skirmish: { title: 'Custom Skirmish', body: 'Configure factions, 9 commanders, 8 voxel biomes, weather, time of day, AI difficulty, and victory conditions (HQ destruction, annihilation, or strategic-point domination).' },
+  campaign: { title: 'Story Campaign', body: '3 faction storylines × 5 missions (15 total). Command Helios, Iron Pact, or Meridian across global theaters. Missions unlock in order as you clear them.' },
+  skirmish: { title: 'Custom Skirmish', body: 'Configure factions, 9 commanders, 8 battlefield biomes, weather, time of day, AI difficulty, and victory conditions (HQ destruction, annihilation, or strategic-point domination).' },
   gauntlet: { title: 'Commander Gauntlet', body: 'Battle all 9 rival commanders in an ordered ladder. Pick your own faction and commander, then defeat each rival to unlock the next — the final rival fights on Brutal.' },
   multiplayer: { title: 'Multiplayer Lobby', body: 'No network multiplayer exists in this build. The deterministic 20 Hz command stream makes lockstep networking feasible, but no relay server, lobby, or transport is implemented — PvP is never simulated with local AI.' },
   training: { title: 'Combat School', body: 'Jump into a low-pressure training theater to practice base building, economy, selection, and combined arms against an Easy bot.' },
   replay: { title: 'Battle Replay', body: 'Inspect and deterministically replay recorded match command logs with pause and speed controls.' },
-  editor: { title: 'Voxel Map Editor', body: 'Sculpt elevation, paint terrain/biomes, place resources and strategic points, then launch directly into your custom map.' },
+  editor: { title: 'Battlefield Editor', body: 'Sculpt elevation, paint terrain/biomes, place resources and strategic points, then launch directly into your custom map.' },
   load: { title: 'Load / Save Slots', body: 'Manage saved operations stored locally in your browser.' },
   settings: { title: 'System Settings', body: 'Tune fullscreen, graphics quality, shadows, particles, brightness, audio volumes, camera speed, edge scroll, UI scale, reduce-motion, and splash screens.' },
-  credits: { title: 'Credits & IP', body: 'Original voxel universe, engineering architecture, and asset manifest details.' },
-  exit: { title: 'Exit to Title', body: 'Return to the animated live voxel Title Screen.' },
+  credits: { title: 'Credits & IP', body: 'Original military strategy universe, engineering architecture, and asset details.' },
+  exit: { title: 'Exit to Title', body: 'Return to the animated title screen.' },
 };
 
 interface MenuPrefs {
@@ -62,7 +62,7 @@ interface MenuPrefs {
   pacing?: BattlePacing;
 }
 
-const PREFS_KEY = 'frontline_gd_menu_prefs_v1';
+const PREFS_KEY = 'iron_horizon_menu_prefs_v2';
 
 function loadPrefs(): MenuPrefs {
   try {
@@ -232,7 +232,7 @@ export class MainMenu {
       { key: 'multiplayer', label: 'Multiplayer', badge: 'OFFLINE', red: true },
       { key: 'training', label: 'Combat School' },
       { key: 'replay', label: 'Battle Replay', badge: `${replays.length}` },
-      { key: 'editor', label: 'Voxel Map Editor' },
+      { key: 'editor', label: 'Battlefield Editor' },
       { key: 'load', label: 'Load Game', badge: `${saves.length}` },
       { key: 'settings', label: 'Settings' },
       { key: 'credits', label: 'Credits' },
@@ -243,8 +243,8 @@ export class MainMenu {
     this.root.innerHTML = `
       <div class="menu-screen">
         <div class="menu-brand">
-          <div class="tag">JohnLC OSS · Voxel 3D Real-Time Strategy</div>
-          <h1>FRONTLINE: GLOBAL DOMINION</h1>
+          <div class="tag">JohnLC OSS · Combined Arms Real-Time Strategy</div>
+          <h1>FRONTLINE: IRON HORIZON</h1>
         </div>
 
         <nav class="menu-nav" id="menu-nav" aria-label="Main menu">
@@ -266,8 +266,8 @@ export class MainMenu {
             <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;">
               <span class="badge">3 Factions</span>
               <span class="badge">9 Commanders</span>
-              <span class="badge">122 .VOX Sources</span>
-              <span class="badge green">Greedy AO Mesher</span>
+              <span class="badge">8 Theaters</span>
+              <span class="badge green">Combined Arms</span>
             </div>
             <div class="menu-keys-hint">↑/↓ select · Enter confirm · Esc close dialog · Mouse supported</div>
           </div>
@@ -286,7 +286,7 @@ export class MainMenu {
 
         <div class="menu-bottom-left">
           <span class="badge green">LOCAL READY</span>
-          <span>v1.3.0 · 20Hz Deterministic Core</span>
+          <span>v2.0.0 · 20Hz Deterministic Core</span>
         </div>
         <div class="menu-bottom-right">
           <span>Multiplayer Relay: Offline (no network transport in this build)</span>
@@ -413,7 +413,7 @@ export class MainMenu {
           </select>
         </div>
         <div class="field"><label for="sk-ecmd">Enemy Commander</label><select id="sk-ecmd"></select></div>
-        <div class="field"><label for="sk-map">Voxel Battlefield Map</label>
+        <div class="field"><label for="sk-map">Battlefield Map</label>
           <select id="sk-map">${MAPS.map((mp) => `<option value="${mp.id}">${mp.name} (${mp.size} × ${mp.size} · ${mp.biome})</option>`).join('')}</select>
         </div>
         <div class="field"><label for="sk-map-size">Battlefield Scale</label>
@@ -847,7 +847,7 @@ export class MainMenu {
         <div class="field"><label for="st-shd">Shadows</label>
           <select id="st-shd"><option value="1" ${s.shadows ? 'selected' : ''}>On</option><option value="0" ${!s.shadows ? 'selected' : ''}>Off</option></select>
         </div>
-        <div class="field"><label for="st-par">Voxel Particles</label>
+        <div class="field"><label for="st-par">Battlefield Effects</label>
           <select id="st-par"><option value="1" ${s.particles ? 'selected' : ''}>On</option><option value="0" ${!s.particles ? 'selected' : ''}>Reduced</option></select>
         </div>
         <div class="field"><label for="st-br">Brightness (<span id="st-br-val">${pct(s.brightness)}</span>)</label>
@@ -875,7 +875,7 @@ export class MainMenu {
           <input id="st-voice" type="range" min="0" max="1" step="0.05" value="${s.voiceVolume}" />
         </div>
         <div class="field"><label for="st-rm">Reduce Motion</label>
-          <select id="st-rm"><option value="0" ${!s.reduceMotion ? 'selected' : ''}>Off (animated voxel backdrop)</option><option value="1" ${s.reduceMotion ? 'selected' : ''}>On (calm static camera)</option></select>
+          <select id="st-rm"><option value="0" ${!s.reduceMotion ? 'selected' : ''}>Off (animated battlefield)</option><option value="1" ${s.reduceMotion ? 'selected' : ''}>On (calm static camera)</option></select>
         </div>
         <div class="field"><label for="st-skip">Skip Splash Screens</label>
           <select id="st-skip"><option value="0" ${!s.skipSplash ? 'selected' : ''}>No — play studio &amp; engine splashes</option><option value="1" ${s.skipSplash ? 'selected' : ''}>Yes — go straight to loading / title</option></select>
@@ -966,13 +966,13 @@ export class MainMenu {
   private openCredits(): void {
     this.openModal('Credits & Originality', `
       <p style="line-height:1.5;color:#c9d9eb;">
-        <b style="color:#2ef2ff;">JohnLC OSS</b> is the studio brand behind this original voxel strategy project.
+        <b style="color:#2ef2ff;">JohnLC OSS</b> is the studio brand behind this original strategy project.
       </p>
       <p style="margin-top:10px;line-height:1.5;color:#c9d9eb;">
-        <b>FRONTLINE: GLOBAL DOMINION</b> is an original voxel 3D RTS built with TypeScript, Three.js (WebGL2), Vite, custom greedy meshing with baked per-vertex AO, procedural Web Audio synthesis, and a deterministic 20 Hz simulation engine.
+        <b>FRONTLINE: IRON HORIZON</b> is an original 3D RTS built with TypeScript, Three.js (WebGL2), Vite, procedural battlefield rendering, Web Audio synthesis, and a deterministic 20 Hz simulation engine.
       </p>
       <p style="margin-top:10px;color:#9ab0c7;line-height:1.5;">
-        All 122 MagicaVoxel <code>.vox</code> binary source models in <code>assets/vox/</code>, faction lore, 9 commander doctrines, unit stats, audio progressions, and code are original IP created for this project. No art, audio, names, or code were taken from existing RTS games.
+        Faction lore, 9 commander doctrines, unit stats, audio progressions, and code are original IP created for this project. No art, audio, names, or code were taken from existing RTS games.
       </p>
       <p style="margin-top:10px;color:#9ab0c7;line-height:1.5;">
         Known limitations in this build: no network multiplayer, unit transport capacity is not simulated, and the UI is English-only. See the README for the full, honest capability list.
@@ -982,7 +982,7 @@ export class MainMenu {
 
   private openExitConfirm(): void {
     const m = this.openModal('Return to Title Screen?', `
-      <p style="color:#c9d9eb;margin-bottom:14px;">Leave the command menu and return to the animated live voxel Title Screen?</p>
+      <p style="color:#c9d9eb;margin-bottom:14px;">Leave the command menu and return to the animated title screen?</p>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn" id="ex-no">Cancel</button>
         <button class="btn danger" id="ex-yes">Return to Title</button>

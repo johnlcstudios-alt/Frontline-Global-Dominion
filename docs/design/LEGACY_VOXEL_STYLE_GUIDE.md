@@ -1,4 +1,6 @@
-# FRONTLINE: GLOBAL DOMINION — Voxel Style Guide
+# Archived voxel style guide (pre-2.0)
+
+This document describes the retired art pipeline and is preserved for historical reference. It is not the current art direction for FRONTLINE: IRON HORIZON.
 
 ## 1. Master Voxel Scale (Immutable Rule)
 - **Terrain Voxel Unit (`T`):** `1.0 meter` (1 terrain cell = `1 × 1` world unit on X/Z, height quantized in `0.5m` elevation steps).

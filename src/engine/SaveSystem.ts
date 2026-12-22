@@ -1,10 +1,10 @@
 import { GameSettings, PlayerProfile, ReplayData, SaveSlot } from '../types/game';
 
 const KEYS = {
-  settings: 'frontline_gd_settings_v1',
-  profile: 'frontline_gd_profile_v1',
-  saves: 'frontline_gd_saves_v1',
-  replays: 'frontline_gd_replays_v1',
+  settings: 'iron_horizon_settings_v2',
+  profile: 'iron_horizon_profile_v2',
+  saves: 'iron_horizon_saves_v2',
+  replays: 'iron_horizon_replays_v2',
 };
 
 export const DEFAULT_SETTINGS: GameSettings = {

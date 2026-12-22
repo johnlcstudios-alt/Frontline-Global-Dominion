@@ -2,10 +2,8 @@ import * as THREE from 'three';
 import { BIOME_PALETTES, TILE_TYPE_INDEX } from '../data/palettes';
 import { SeededRNG } from '../sim/rng';
 import { BiomeId, TerrainData } from '../types/game';
-import { buildGreedyVoxelMesh, VoxelGrid } from './greedyMesher';
-import { getVoxelMaterial } from './modelBuilder';
 
-/** Generates deterministic voxel terrain across all 8 biomes with roads, rivers, bridges, resources, and props. */
+/** Generates deterministic continuous terrain across all 8 biomes with roads, rivers, bridges, resources, and props. */
 export function generateTerrain(biome: BiomeId, size: number, seed: number): TerrainData {
   const rng = new SeededRNG(seed);
   const elevation = new Float32Array(size * size);
@@ -30,9 +28,9 @@ export function generateTerrain(biome: BiomeId, size: number, seed: number): Ter
         Math.sin(nx * Math.PI * 3 + seed * 0.1) * Math.cos(nz * Math.PI * 3 - seed * 0.05) * 0.8 +
         Math.sin((nx + nz) * Math.PI * 4) * 0.45 +
         (rng.next() - 0.5) * 0.25;
-      let elev = 2 + Math.round(hill);
-      if (biome === 'mountain') elev = 2 + Math.max(0, Math.round(hill * 1.8));
-      if (biome === 'desert' || biome === 'urban' || biome === 'industrial') elev = 2 + (Math.abs(hill) > 0.72 ? 1 : 0);
+      let elev = 2 + hill * 0.72;
+      if (biome === 'mountain') elev = 2 + Math.max(0, hill * 1.35);
+      if (biome === 'desert' || biome === 'urban' || biome === 'industrial') elev = 2 + Math.max(0, Math.abs(hill) - 0.42) * 0.42;
 
       // Keep spawn corners flat and clear
       const d0 = Math.hypot(x - spawns[0].x, z - spawns[0].z);
@@ -121,7 +119,7 @@ export function generateTerrain(biome: BiomeId, size: number, seed: number): Ter
     { name: 'Omega Refinery', x: Math.round(size * 0.8), z: Math.round(size * 0.8) }
   );
 
-  // Scatter voxel props away from spawns/roads/water
+  // Scatter natural battlefield props away from spawns, roads, and water.
   const basePropCount = biome === 'jungle' ? 85 : biome === 'urban' ? 50 : biome === 'industrial' ? 42 : 55;
   const propCount = Math.round(basePropCount * (size * size) / (64 * 64));
   for (let i = 0; i < propCount * 3 && props.length < propCount; i++) {
@@ -164,7 +162,35 @@ export function isWaterTile(terrain: TerrainData, tx: number, tz: number): boole
   return t === TILE_TYPE_INDEX.water;
 }
 
-/** Builds a chunked greedy-meshed THREE.Group for the voxel terrain. Supports fast single-chunk rebuilds for cratering! */
+const groundMaps = new Map<BiomeId, THREE.CanvasTexture>();
+function getGroundMap(biome: BiomeId): THREE.CanvasTexture {
+  const existing = groundMaps.get(biome);
+  if (existing) return existing;
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas texture context unavailable');
+  const image = ctx.createImageData(256, 256);
+  let seed = biome.split('').reduce((sum, char) => sum + char.charCodeAt(0) * 131, 19);
+  for (let i = 0; i < image.data.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const grain = 229 + (seed >>> 24) * .09;
+    image.data[i] = grain; image.data[i + 1] = grain; image.data[i + 2] = grain; image.data[i + 3] = 255;
+  }
+  ctx.putImageData(image, 0, 0);
+  // Fine mineral grains and faint worn patches give the ground scale without a tiled checker.
+  for (let i = 0; i < 190; i++) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const x = (seed >>> 16) & 255; seed = (seed * 1664525 + 1013904223) >>> 0;
+    const y = (seed >>> 16) & 255; const radius = 1 + (seed & 3);
+    ctx.fillStyle = (seed & 4) ? 'rgba(34,38,34,.14)' : 'rgba(255,250,222,.12)';
+    ctx.beginPath(); ctx.ellipse(x, y, radius * 1.7, radius, (seed & 255) / 255, 0, Math.PI * 2); ctx.fill();
+  }
+  const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.repeat.set(8, 8); texture.anisotropy = 4;
+  groundMaps.set(biome, texture); return texture;
+}
+
+/** Builds chunked triangulated terrain. Supports fast single-chunk rebuilds for cratering. */
 export class ChunkedTerrainMesh {
   readonly group = new THREE.Group();
   readonly chunkSize = 16;
@@ -197,7 +223,7 @@ export class ChunkedTerrainMesh {
       }
     }
 
-    // Translucent flat voxel water plane
+    // Soft water surface over low coastal and river tiles.
     const pal = BIOME_PALETTES[this.terrain.biome];
     const wg = new THREE.PlaneGeometry(this.terrain.width, this.terrain.height);
     wg.rotateX(-Math.PI / 2);
@@ -213,7 +239,7 @@ export class ChunkedTerrainMesh {
     this.group.add(this.waterMesh);
   }
 
-  /** Releases all per-instance terrain geometries (voxel materials are shared and cached). */
+  /** Releases per-instance terrain geometry. */
   dispose(): void {
     for (const m of this.chunks.values()) {
       m.geometry.dispose();
@@ -249,8 +275,11 @@ export class ChunkedTerrainMesh {
     const ch = Math.min(this.chunkSize, this.terrain.height - z0);
     if (cw <= 0 || ch <= 0) return;
 
-    const maxY = 6;
-    const grid = new VoxelGrid(cw, maxY, ch);
+    const positions: number[] = [];
+    const colors: number[] = [];
+    const uvs: number[] = [];
+    const normals: number[] = [];
+    const indices: number[] = [];
 
     for (let lz = 0; lz < ch; lz++) {
       for (let lx = 0; lx < cw; lx++) {
@@ -259,46 +288,34 @@ export class ChunkedTerrainMesh {
         const k = tx + tz * this.terrain.width;
         const tt = this.terrain.tileType[k];
         const crater = this.terrain.craters[k];
-        const rawElev = Math.max(0, Math.round(this.terrain.elevation[k] - crater));
-
-        if (tt === TILE_TYPE_INDEX.water) {
-          grid.set(lx, 0, lz, pal.water);
-          continue;
+        const color = tt === TILE_TYPE_INDEX.water ? pal.water : tt === TILE_TYPE_INDEX.shallow ? pal.shallow : tt === TILE_TYPE_INDEX.bridge ? pal.bridge : tt === TILE_TYPE_INDEX.road ? new THREE.Color(pal.groundA).lerp(new THREE.Color(pal.road), .42) : tt === TILE_TYPE_INDEX.concrete ? new THREE.Color(pal.groundA).lerp(new THREE.Color(pal.concrete), .62) : crater >= .6 ? '#423b35' : pal.groundA;
+        const y = (vx: number, vz: number): number => {
+          const ix = Math.max(0, Math.min(this.terrain.width - 1, x0 + vx)), iz = Math.max(0, Math.min(this.terrain.height - 1, z0 + vz));
+          const vk = ix + iz * this.terrain.width, vt = this.terrain.tileType[vk];
+          if (vt === TILE_TYPE_INDEX.water) return .32;
+          if (vt === TILE_TYPE_INDEX.shallow) return .38;
+          return Math.max(.08, (this.terrain.elevation[vk] - this.terrain.craters[vk] * .5) * .5);
+        };
+        const c = typeof color === 'string' ? new THREE.Color(color) : color, base = positions.length / 3;
+        const points: [number, number][] = [[lx, lz], [lx + 1, lz], [lx + 1, lz + 1], [lx, lz + 1]];
+        for (const [px, pz] of points) {
+          const py = y(px, pz);
+          positions.push(px, py, pz); uvs.push((x0 + px) / 16, (z0 + pz) / 16);
+          const dx = y(px + 1, pz) - y(px - 1, pz), dz = y(px, pz + 1) - y(px, pz - 1);
+          const normal = new THREE.Vector3(-dx, 2, -dz).normalize(); normals.push(normal.x, normal.y, normal.z);
+          colors.push(c.r, c.g, c.b);
         }
-        if (tt === TILE_TYPE_INDEX.shallow) {
-          grid.set(lx, 0, lz, pal.shallow);
-          continue;
-        }
-        if (tt === TILE_TYPE_INDEX.bridge) {
-          grid.set(lx, 0, lz, pal.cliff);
-          grid.set(lx, 1, lz, pal.bridge);
-          continue;
-        }
-
-        const topY = Math.max(1, Math.min(maxY - 1, rawElev));
-        const checker = (tx + tz) & 1;
-        let topColor = checker ? pal.groundA : pal.groundB;
-        if (tt === TILE_TYPE_INDEX.road) topColor = pal.road;
-        else if (tt === TILE_TYPE_INDEX.concrete) topColor = pal.concrete;
-        else if (crater >= 0.6) topColor = '#2e2926'; // scorched crater!
-        else if (topY >= 3) topColor = pal.elevHigh;
-
-        for (let y = 0; y <= topY; y++) {
-          grid.set(lx, y, lz, y === topY ? topColor : pal.cliff);
-        }
+        indices.push(base, base + 3, base + 1, base + 1, base + 3, base + 2);
       }
     }
 
-    // Build greedy mesh at 1.0m X/Z with 0.5m Y visual scale
-    const { geometry } = buildGreedyVoxelMesh(grid, 1.0, false, 0);
-    const pos = geometry.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < pos.count; i++) {
-      pos.setY(i, pos.getY(i) * 0.5);
-    }
-    pos.needsUpdate = true;
-    geometry.computeBoundingSphere();
-
-    const mesh = new THREE.Mesh(geometry, getVoxelMaterial('terrain'));
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    geometry.setIndex(indices);
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ map: getGroundMap(this.terrain.biome), vertexColors: true, roughness: .96, metalness: 0, side: THREE.DoubleSide }));
     mesh.position.set(x0, 0, z0);
     mesh.receiveShadow = true;
     this.chunks.set(key, mesh);

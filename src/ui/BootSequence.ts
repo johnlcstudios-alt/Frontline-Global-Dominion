@@ -3,9 +3,9 @@ import { SaveSystem } from '../engine/SaveSystem';
 import { GameSettings } from '../types/game';
 
 const STATUS_LINES = [
-  'Initializing voxel world engine...',
-  'Parsing MagicaVoxel .vox asset manifest...',
-  'Compiling greedy-meshed geometry + baked AO...',
+  'Preparing the battlefield renderer...',
+  'Loading faction forces and theaters...',
+  'Building terrain, roads, and strategic sites...',
   'Building biome terrain chunks...',
   'Staging factions, commanders & tech trees...',
   'Finalizing tactical shaders & audio synth...',
@@ -17,13 +17,13 @@ const TIPS = [
   'TIP: Keep Power positive; low power slows production and disables turrets.',
   'TIP: Use A + Click to Attack-Move so units engage enemies automatically.',
   'TIP: Capture Oil Derricks and Strategic Points for continuous income.',
-  'TIP: Artillery outranges turrets and leaves permanent scorched voxel craters.',
+  'TIP: Artillery outranges turrets and leaves permanent scorched craters.',
 ];
 
 /**
  * Full Start-Up Sequence (§14A):
- * 1) Studio splash (voxel-assembling logo, skippable after 1s)
- * 2) Engine/Voxel tech splash
+ * 1) Studio splash, skippable after 1s
+ * 2) Engine technology splash
  * 3) Live 3D animated Title Screen + REAL async loading progress bar + Press Any Key
  * 4) First-launch setup modal (once)
  * 5) Idle 60s attract mode trigger
@@ -97,8 +97,8 @@ export class BootSequence {
     ];
     this.root.innerHTML = `
       <div class="boot-overlay boot-splash">
-        <div class="voxel-logo-grid">
-          ${cells.map((on, i) => `<div class="voxel-logo-cell" style="opacity:${on ? 1 : 0.1};animation-delay:${i * 28}ms;background:${i < 5 ? '#2ef2ff' : i < 15 ? '#1e6de8' : '#e8eef5'}"></div>`).join('')}
+        <div class="studio-logo-grid">
+          ${cells.map((on, i) => `<div class="studio-logo-cell" style="opacity:${on ? 1 : 0.1};animation-delay:${i * 28}ms;background:${i < 5 ? '#b5c4a1' : i < 15 ? '#697a65' : '#e8eef5'}"></div>`).join('')}
         </div>
         <div style="font-weight:900;letter-spacing:0.32em;font-size:1.3em;color:#e8eef5;">JohnLC OSS</div>
         <div style="font-size:0.78em;color:#8fa6bd;letter-spacing:0.2em;margin-top:6px;">ORIGINAL IP · PRESS ANY KEY TO SKIP</div>
@@ -111,24 +111,24 @@ export class BootSequence {
     this.root.innerHTML = `
       <div class="boot-overlay boot-splash">
         <div style="font-size:0.8em;color:#2ef2ff;letter-spacing:0.3em;margin-bottom:8px;">POWERED BY</div>
-        <div style="font-weight:900;font-size:1.8em;letter-spacing:0.14em;color:#fff;">WEBGL2 · THREE.JS · GREEDY AO</div>
-        <div style="font-size:0.82em;color:#9ab0c7;margin-top:8px;">MagicaVoxel .vox v150 Pipeline · Deterministic 20Hz RTS Core</div>
+        <div style="font-weight:900;font-size:1.8em;letter-spacing:0.14em;color:#fff;">WEBGL2 · THREE.JS · BATTLEFIELD RENDERING</div>
+        <div style="font-size:0.82em;color:#9ab0c7;margin-top:8px;">Real-time combined arms · Deterministic 20Hz RTS Core</div>
       </div>
     `;
     await this.waitSkippable(1200);
   }
 
   private async showTitleAndLoad(loadTasks: Array<{ label: string; work: () => Promise<void> }>): Promise<void> {
-    const segs = Array.from({ length: 20 }, (_, i) => `<div class="vox-load-seg" id="load-seg-${i}"></div>`).join('');
+    const segs = Array.from({ length: 20 }, (_, i) => `<div class="campaign-load-seg" id="load-seg-${i}"></div>`).join('');
     this.root.innerHTML = `
       <div class="boot-overlay" id="title-screen">
         <div class="title-logo-box">
-          <div class="title-eyebrow">JOHNLC OSS PRESENTS · VOXEL REAL-TIME STRATEGY</div>
-          <div class="title-main">FRONTLINE:<br/>GLOBAL DOMINION</div>
-          <div class="title-sub">Build · Command · Shatter Block by Block</div>
+          <div class="title-eyebrow">JOHNLC OSS PRESENTS · REAL-TIME STRATEGY</div>
+          <div class="title-main">FRONTLINE:<br/>IRON HORIZON</div>
+          <div class="title-sub">Build · Command · Conquer</div>
         </div>
-        <div class="vox-loading-wrap" id="load-wrap">
-          <div class="vox-loading-blocks">${segs}</div>
+        <div class="campaign-loading-wrap" id="load-wrap">
+          <div class="campaign-loading-bar">${segs}</div>
           <div style="display:flex;justify-content:space-between;font-size:0.85em;color:#d6e6f5;">
             <span id="load-status">${STATUS_LINES[0]}</span>
             <span id="load-pct">0%</span>
@@ -137,8 +137,8 @@ export class BootSequence {
         </div>
         <button class="press-any-key" id="press-key-btn" style="display:none;">PRESS ANY KEY / CLICK TO CONTINUE</button>
         <div class="boot-footer">
-          <span>BUILD v1.3.0 · VOXEL PIPELINE ACTIVE</span>
-          <span>© 2026 JohnLC OSS · FRONTLINE: GLOBAL DOMINION</span>
+          <span>VERSION 2.0.0 · BATTLEFIELD SYSTEMS ONLINE</span>
+          <span>© 2026 JohnLC OSS · FRONTLINE: IRON HORIZON</span>
         </div>
       </div>
     `;
@@ -257,7 +257,7 @@ export class BootSequence {
             <div class="field">
               <label for="fl-motion">Reduce Motion</label>
               <select id="fl-motion">
-                <option value="0" ${!s.reduceMotion ? 'selected' : ''}>Off (Animated Voxel Backdrop)</option>
+                <option value="0" ${!s.reduceMotion ? 'selected' : ''}>Off (Animated Battlefield)</option>
                 <option value="1" ${s.reduceMotion ? 'selected' : ''}>On (Calm Static Camera)</option>
               </select>
             </div>

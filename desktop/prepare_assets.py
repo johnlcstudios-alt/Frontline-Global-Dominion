@@ -1,4 +1,4 @@
-"""Generates a multi-size crisp voxel Windows .ico icon for FRONTLINE: GLOBAL DOMINION."""
+"""Legacy Windows icon generator for FRONTLINE: IRON HORIZON."""
 import os
 import struct
 import zipfile
@@ -82,7 +82,7 @@ def zip_dist(out_zip: str) -> int:
 
 def main() -> None:
     os.makedirs(DESKTOP_DIR, exist_ok=True)
-    ico = os.path.join(DESKTOP_DIR, "frontline.ico")
+    ico = os.path.join(DESKTOP_DIR, "iron-horizon.ico")
     bundle = os.path.join(DESKTOP_DIR, "dist.zip")
     write_ico(ico)
     n = zip_dist(bundle)

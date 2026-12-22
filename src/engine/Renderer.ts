@@ -1,9 +1,10 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { BIOME_PALETTES } from '../data/palettes';
 import { BiomeId, GameSettings, WeatherType } from '../types/game';
 
-/** Manages WebGL2 Three.js renderer, flat-shaded sun/hemisphere lighting, day/night cycle, fog, and voxel clouds. */
-export class VoxelRenderer {
+/** Manages the RTS battlefield renderer, daylight, atmospheric haze, and soft cloud layer. */
+export class BattlefieldRenderer {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene: THREE.Scene;
   readonly camera: THREE.PerspectiveCamera;
@@ -42,12 +43,19 @@ export class VoxelRenderer {
     this.scene.background = new THREE.Color('#1a2a3d');
     this.scene.fog = new THREE.FogExp2('#c9b898', 0.0085);
 
+    // Neutral image-based fill keeps painted metal and glass readable in every theater and time.
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const room = new RoomEnvironment();
+    this.scene.environment = pmrem.fromScene(room, 0.04).texture;
+    room.dispose();
+    pmrem.dispose();
+
     this.camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.5, 280);
 
-    this.hemi = new THREE.HemisphereLight('#dce8f5', '#4b5563', 0.9);
+    this.hemi = new THREE.HemisphereLight('#dce8f5', '#42483f', 1.05);
     this.scene.add(this.hemi);
 
-    this.sun = new THREE.DirectionalLight('#fff2d1', 1.45);
+    this.sun = new THREE.DirectionalLight('#fff2d1', 2.25);
     this.sun.position.set(42, 62, 34);
     this.sun.castShadow = settings.shadows;
     this.sun.shadow.mapSize.set(2048, 2048);
@@ -61,24 +69,22 @@ export class VoxelRenderer {
     this.sun.shadow.bias = -0.0005;
     this.scene.add(this.sun);
 
-    this.buildVoxelClouds();
+    this.buildCloudLayer();
     this.scene.add(this.cloudsGroup);
 
     window.addEventListener('resize', this.onResize);
   }
 
-  private buildVoxelClouds(): void {
-    const mat = new THREE.MeshLambertMaterial({ color: 0xf4f7fa, transparent: true, opacity: 0.72, flatShading: true });
+  private buildCloudLayer(): void {
+    const mat = new THREE.MeshStandardMaterial({ color: 0xf4f7fa, transparent: true, opacity: 0.58, roughness: 1, depthWrite: false });
     for (let i = 0; i < 14; i++) {
       const cluster = new THREE.Group();
-      const blocks = 3 + (i % 4);
-      for (let b = 0; b < blocks; b++) {
-        const w = 3 + ((i + b) % 4);
-        const h = 1 + (b % 2);
-        const d = 2 + ((i * 2 + b) % 3);
-        const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-        box.position.set((b - 1.5) * 2.2, (b % 2) * 0.6, ((b * 3) % 3) - 1);
-        cluster.add(box);
+      const lobes = 3 + (i % 3);
+      for (let b = 0; b < lobes; b++) {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), mat);
+        puff.scale.set(2.6 + ((i + b) % 3), .48 + (b % 2) * .12, 1.4 + ((i * 2 + b) % 2));
+        puff.position.set((b - (lobes - 1) / 2) * 2.5, Math.sin(b) * .18, Math.cos(b * 1.8) * .35);
+        cluster.add(puff);
       }
       cluster.position.set((i * 9) % 85 - 10, 18 + (i % 5) * 2.5, (i * 13) % 85 - 10);
       this.cloudsGroup.add(cluster);
@@ -110,8 +116,8 @@ export class VoxelRenderer {
     this.scene.fog = new THREE.FogExp2(fogColor, fogDensity);
 
     this.sun.color.set(isNight ? '#6e94cc' : isSunset ? '#ffad70' : pal.sunColor);
-    this.sun.intensity = isNight ? 0.45 : isSunset ? 1.15 : this.weather === 'rain' ? 0.95 : 1.5;
-    this.hemi.intensity = isNight ? 0.42 : 0.92;
+    this.sun.intensity = isNight ? 0.45 : isSunset ? 1.55 : this.weather === 'rain' ? 1.15 : 2.25;
+    this.hemi.intensity = isNight ? 0.48 : 1.05;
 
     const angle = ((t - 6) / 12) * Math.PI;
     this.sun.position.set(

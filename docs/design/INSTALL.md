@@ -1,4 +1,4 @@
-# Installation & Running Guide
+# FRONTLINE: IRON HORIZON — Installation & Running Guide
 
 ## Prerequisites
 - **Node.js** 20+ (verified with `v24.11.0`)
@@ -20,18 +20,18 @@ npm run preview
 The built static bundle outputs to `dist/` with relative asset paths so it can also be served directly from XAMPP Apache at:
 `http://localhost/FRONTLINE/Frontline-Global-Dominion/dist/`
 
-## Regenerating the `.vox` Voxel Asset Library
+## Legacy voxel source files
 ```bash
 npm run vox
 ```
-This uses Node.js only to write 122 real binary MagicaVoxel v150 `.vox` files into `assets/vox/` and updates `assets/vox/manifest.json`.
+This optional legacy command regenerates the archived `assets/vox/` library. The version 2.0 runtime does not load those files.
 
 ## Windows Desktop Executable (`.exe`)
 A single-file native Windows launcher (`WebView2` + embedded `dist.zip`) is output to:
 ```text
-release/Frontline-Global-Dominion.exe
+release/Frontline-Iron-Horizon.exe
 ```
-- **Run:** Double-click `release/Frontline-Global-Dominion.exe` (press `F11` for fullscreen).
+- **Run:** Double-click `release/Frontline-Iron-Horizon.exe` (press `F11` for fullscreen).
 - **Rebuild `.exe`:**
 ```bash
 npm run build:exe

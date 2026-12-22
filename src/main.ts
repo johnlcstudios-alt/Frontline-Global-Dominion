@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { getUnitSpec } from './data/factions';
 import { AudioEngine } from './engine/AudioEngine';
 import { ParticleSystem } from './engine/ParticleSystem';
-import { VoxelRenderer } from './engine/Renderer';
+import { BattlefieldRenderer } from './engine/Renderer';
 import { SaveSystem } from './engine/SaveSystem';
 import { Simulation } from './sim/Simulation';
 import { GameConfig, GameSettings, ReplayData, SaveSlot } from './types/game';
@@ -10,17 +10,17 @@ import { BootSequence } from './ui/BootSequence';
 import { GameSession } from './ui/GameSession';
 import { MainMenu } from './ui/MainMenu';
 import { MapEditor } from './ui/MapEditor';
-import { createBuildingMesh, createPropMesh, createUnitMesh } from './voxel/modelBuilder';
-import { ChunkedTerrainMesh, generateTerrain, getTerrainHeightAt } from './voxel/terrain';
+import { createBuildingMesh, createPropMesh, createUnitMesh } from './battlefield/modelBuilder';
+import { ChunkedTerrainMesh, generateTerrain, getTerrainHeightAt } from './battlefield/terrain';
 import { BIOME_PALETTES } from './data/palettes';
 import './ui/styles.css';
 
 /**
- * Live 3D animated voxel battlefield backdrop used during Start-Up Screen, Title Screen, Main Menu & Attract Mode.
- * Zero video files — 100% real-time greedy-meshed voxel scene!
+ * Live 3D animated battlefield backdrop used during Start-Up Screen, Title Screen, Main Menu & Attract Mode.
+ * Zero video files — the scene is rendered in real time from the same procedural asset families as combat.
  */
 class MenuBackdrop {
-  private vr: VoxelRenderer;
+  private vr: BattlefieldRenderer;
   private group = new THREE.Group();
   private particles: ParticleSystem;
   private terrainMesh: ChunkedTerrainMesh;
@@ -30,14 +30,14 @@ class MenuBackdrop {
   private raf = 0;
   private boomTimer = 2.0;
 
-  constructor(vr: VoxelRenderer, reduceMotion: boolean) {
+  constructor(vr: BattlefieldRenderer, reduceMotion: boolean) {
     this.vr = vr;
     const terrain = generateTerrain('desert', 64, 1042);
     this.vr.applyEnvironment('desert', 'clear', 16.5);
     this.terrainMesh = new ChunkedTerrainMesh(terrain);
     this.group.add(this.terrainMesh.group);
 
-    // Build dramatic voxel showcase base + opposing tanks
+    // Build the showcase ground, faction bases, and opposing armor.
     const hq = createBuildingMesh('hq', 'helios', 3, 3);
     hq.root.position.set(28, getTerrainHeightAt(terrain, 28, 30), 30);
     this.group.add(hq.root);
@@ -59,7 +59,7 @@ class MenuBackdrop {
     imbt.root.position.set(38, getTerrainHeightAt(terrain, 38, 25), 25);
     this.group.add(imbt.root);
 
-    // Ambient voxel props
+    // Ambient battlefield props
     const pal = BIOME_PALETTES.desert;
     for (let i = 0; i < 24; i++) {
       const p = createPropMesh(i % 2 === 0 ? 'cactus' : 'rock', pal.foliageA, pal.foliageB, pal.rock);
@@ -69,7 +69,7 @@ class MenuBackdrop {
       this.group.add(p);
     }
 
-    // Orbiting voxel helicopters
+    // Orbiting helicopters
     for (let i = 0; i < 3; i++) {
       const h = createUnitMesh(getUnitSpec(i === 0 ? 'helios_heli' : 'iron_gunship'));
       this.group.add(h.root);
@@ -128,7 +128,7 @@ class App {
   private settings: GameSettings = SaveSystem.loadSettings();
   private profile = SaveSystem.loadProfile();
   private audio = new AudioEngine();
-  private vr: VoxelRenderer;
+  private vr: BattlefieldRenderer;
   private backdrop: MenuBackdrop | null = null;
   private menu: MainMenu | null = null;
   private session: GameSession | null = null;
@@ -138,7 +138,7 @@ class App {
 
   constructor() {
     this.applySettings(this.settings);
-    this.vr = new VoxelRenderer(this.container, this.settings);
+    this.vr = new BattlefieldRenderer(this.container, this.settings);
     this.applyDisplaySettings(this.settings);
     this.watchFullscreen();
     this.showBoot(false);
@@ -207,7 +207,7 @@ class App {
         this.showMainMenu();
       },
       () => {
-        // Idle 60s attract mode plays a live AI vs AI voxel battle (no HUD; any input returns to the title).
+        // Idle 60s attract mode plays a live AI vs AI battle (no HUD; any input returns to the title).
         this.startSkirmish(
           {
             mode: 'sandbox',
@@ -230,29 +230,20 @@ class App {
       this.vr.gpuRenderer
     );
 
-    // Real async loading tasks bound to the voxel-block progress bar
+    // Prepare the procedural battlefield pipeline and bind genuine startup work to progress.
     boot.run([
       {
-        label: 'Loading MagicaVoxel .vox asset manifest...',
+        label: 'Preparing faction rosters and field equipment...',
         work: async () => {
-          try {
-            const res = await fetch('./assets/vox/manifest.json');
-            if (res.ok) await res.json();
-          } catch {
-            // Static dev fallback — procedural greedy-meshed voxel models remain active
-          }
+          getUnitSpec('helios_mbt'); getUnitSpec('iron_siege'); getUnitSpec('mer_technical');
         },
       },
       {
-        label: 'Compiling greedy-meshed terrain & AO tables...',
+        label: 'Preparing terrain, roads, and surface materials...',
         work: async () => { generateTerrain('desert', 32, 1042); },
       },
       {
-        label: 'Verifying faction rosters & 9 commander doctrines...',
-        work: async () => { getUnitSpec('helios_mbt'); getUnitSpec('iron_siege'); getUnitSpec('mer_technical'); },
-      },
-      {
-        label: 'Warming up WebGL2 scene & voxel particle pool...',
+        label: 'Warming up WebGL battlefield and effects...',
         work: async () => { this.vr.render(); },
       },
     ]);

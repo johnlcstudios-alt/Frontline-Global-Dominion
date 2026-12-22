@@ -1594,7 +1594,7 @@ export const FACTIONS: Record<FactionId, FactionSpec> = {
     accentColor: '#ff8c2b',
     secondaryColor: '#464b54',
     superweaponName: 'Krakatoa Siege Battery',
-    superweaponDesc: 'Strategic thermobaric artillery barrage carving massive voxel craters through enemy bases.',
+    superweaponDesc: 'Strategic thermobaric artillery barrage carving massive craters through enemy bases.',
     units: IRON_UNITS,
     buildings: IRON_BUILDINGS,
   },

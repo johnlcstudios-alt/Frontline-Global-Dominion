@@ -8,14 +8,14 @@ const dist = path.join(root, 'dist');
 
 function bmpEntry(size) {
   const grid = [
-    '00000000', '01111110', '01222210', '01200010',
-    '01233010', '01200010', '01111110', '00000000',
+    '00011000', '00122100', '01233210', '12233221',
+    '12333321', '01233210', '00122100', '00011000',
   ];
   const colors = {
-    '0': [0x22, 0x17, 0x0f, 0xff],
-    '1': [0xe8, 0x6d, 0x1e, 0xff],
-    '2': [0xff, 0xf2, 0x2e, 0xff],
-    '3': [0xf5, 0xee, 0xe8, 0xff],
+    '0': [0x16, 0x20, 0x1c, 0xff],
+    '1': [0x78, 0x89, 0x69, 0xff],
+    '2': [0xd2, 0xa9, 0x57, 0xff],
+    '3': [0xe6, 0xe9, 0xdf, 0xff],
   };
   const pixels = Buffer.alloc(size * size * 4);
   let offset = 0;
@@ -127,6 +127,6 @@ function zipDirectory(source, output) {
 }
 
 fs.mkdirSync(desktop, { recursive: true });
-writeIcon(path.join(desktop, 'frontline.ico'));
+writeIcon(path.join(desktop, 'iron-horizon.ico'));
 const count = zipDirectory(dist, path.join(desktop, 'dist.zip'));
-console.log(`Created desktop/frontline.ico and desktop/dist.zip (${count} files bundled)`);
+console.log(`Created desktop/iron-horizon.ico and desktop/dist.zip (${count} files bundled)`);

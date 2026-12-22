@@ -21,7 +21,7 @@ interface Particle {
   fadeScale: boolean;
 }
 
-/** High-performance pooled InstancedMesh voxel particle system (1 draw call for all explosions, debris, smoke, weather!). */
+/** High-performance pooled instanced effects for explosions, debris, smoke, and weather. */
 export class ParticleSystem {
   readonly mesh: THREE.InstancedMesh;
   private readonly maxCount = 2400;
@@ -33,8 +33,8 @@ export class ParticleSystem {
   private bounds = 64;
 
   constructor(scene: THREE.Scene) {
-    const geo = new THREE.BoxGeometry(1, 1, 1);
-    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const geo = new THREE.IcosahedronGeometry(0.5, 1);
+    const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.04 });
     this.mesh = new THREE.InstancedMesh(geo, mat, this.maxCount);
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.mesh.frustumCulled = false;

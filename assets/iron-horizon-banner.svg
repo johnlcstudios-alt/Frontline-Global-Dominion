@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+  <title id="title">FRONTLINE: IRON HORIZON</title>
+  <desc id="desc">A military theater at dawn with armored vehicles beneath the title.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111b22"/><stop offset=".58" stop-color="#47534e"/><stop offset="1" stop-color="#d2a957"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#59604c"/><stop offset="1" stop-color="#171d19"/></linearGradient>
+    <linearGradient id="title" x2="0" y2="1"><stop stop-color="#f2f1e8"/><stop offset="1" stop-color="#aeb8aa"/></linearGradient>
+    <radialGradient id="sun"><stop stop-color="#f0c773" stop-opacity=".82"/><stop offset="1" stop-color="#f0c773" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v600H0z"/>
+  <circle cx="1120" cy="310" r="230" fill="url(#sun)" filter="url(#soft)"/>
+  <circle cx="1120" cy="320" r="104" fill="#e7bd69" opacity=".72"/>
+  <path fill="#2d3937" d="m0 365 154-112 98 70 144-112 141 126 127-77 140 91 115-102 123 109 108-121 149 133 141-91v221H0z" opacity=".9"/>
+  <path fill="#202a25" d="m0 425 192-93 122 64 178-116 119 101 177-105 154 102 179-105 153 105 151-88 175 94v216H0z"/>
+  <path fill="url(#ground)" d="M0 452q334-69 680 1t920-8v155H0z"/>
+  <path d="M0 476q380-46 734 7t866-8" fill="none" stroke="#d2a957" stroke-opacity=".24" stroke-width="2"/>
+  <g fill="#111915" stroke="#73806c" stroke-opacity=".35" stroke-width="2">
+    <path d="M110 480h278l-18 50H126z"/><path d="M145 451h180l40 29H137z"/><path d="M214 422h82l48 37H194z"/><path d="M243 408h54v36h-54z"/><path d="M285 419h123v7H285z"/><circle cx="161" cy="512" r="18"/><circle cx="224" cy="512" r="18"/><circle cx="288" cy="512" r="18"/><circle cx="352" cy="512" r="18"/>
+    <path d="M1060 484h276l-16 48h-245z"/><path d="M1083 454h188l40 30h-228z"/><path d="M1152 426h75l48 36h-150z"/><path d="M1172 412h54v35h-54z"/><path d="M1214 423h125v7h-125z"/><circle cx="1108" cy="515" r="18"/><circle cx="1172" cy="515" r="18"/><circle cx="1236" cy="515" r="18"/><circle cx="1300" cy="515" r="18"/>
+  </g>
+  <path d="M800 0v164" stroke="#d2a957" stroke-opacity=".42"/>
+  <text x="800" y="193" text-anchor="middle" fill="#d2a957" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="9">JOHNLC OSS PRESENTS</text>
+  <text x="800" y="276" text-anchor="middle" fill="url(#title)" stroke="#0f1715" stroke-opacity=".7" stroke-width="2" paint-order="stroke" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="900" letter-spacing="5">FRONTLINE</text>
+  <path d="M660 294h280" stroke="#d2a957" stroke-width="3"/>
+  <text x="800" y="349" text-anchor="middle" fill="#f1eee1" font-family="Segoe UI,Arial,sans-serif" font-size="35" font-weight="800" letter-spacing="12">IRON HORIZON</text>
+  <text x="800" y="388" text-anchor="middle" fill="#d4dbcf" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="6">COMBINED ARMS · REAL-TIME STRATEGY · VERSION 2.0</text>
+</svg>

@@ -1,4 +1,4 @@
-// End-to-end browser verification for FRONTLINE: GLOBAL DOMINION.
+// End-to-end browser verification for FRONTLINE: IRON HORIZON.
 // Drives the real Vite dev server (or a preview build) in headless Edge via playwright-core.
 //
 //   npm run dev -- --host 127.0.0.1 --port 5180 --strictPort   (in another terminal)
@@ -41,7 +41,7 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 900 
 // Software rendering (SwiftShader) in headless CI is slow with 2048px shadow maps; seed a light-weight
 // settings profile (still first-launch = false so the calibration flow runs) to keep frames responsive.
 await context.addInitScript(() => {
-  const key = 'frontline_gd_settings_v1';
+  const key = 'iron_horizon_settings_v2';
   if (!localStorage.getItem(key)) {
     localStorage.setItem(key, JSON.stringify({
       firstLaunchDone: false, language: 'en', brightness: 1.0, graphicsQuality: 'low', shadows: false, particles: false,
@@ -59,7 +59,7 @@ page.on('console', (m) => {
 });
 
 const shot = (name) => page.screenshot({ path: `${out}/${name}.png` });
-const readSettings = () => page.evaluate(() => JSON.parse(localStorage.getItem('frontline_gd_settings_v1') || 'null'));
+const readSettings = () => page.evaluate(() => JSON.parse(localStorage.getItem('iron_horizon_settings_v2') || 'null'));
 const visible = (sel) => page.locator(sel).first().isVisible();
 /** Lower-cased rendered text (CSS text-transform: uppercase is reflected by innerText). */
 const ltext = (sel) => page.locator(sel).innerText().then((s) => s.trim().toLowerCase());
@@ -384,7 +384,7 @@ await step('Speed control + pause button toggle', async () => {
 await step('Save from HUD writes a local save slot', async () => {
   await page.locator('#hud-save').click();
   await page.waitForTimeout(400);
-  const saves = await page.evaluate(() => JSON.parse(localStorage.getItem('frontline_gd_saves_v1') || '[]'));
+  const saves = await page.evaluate(() => JSON.parse(localStorage.getItem('iron_horizon_saves_v2') || '[]'));
   assert(saves.length === 1, `expected 1 save, got ${saves.length}`);
   await shot('13-skirmish-later');
   return `saved at ${Math.round(saves[0].elapsedSeconds)}s`;

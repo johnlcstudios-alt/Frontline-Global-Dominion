@@ -23,7 +23,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
   page.on('pageerror', (error) => process.stderr.write(`${error.message}\n`));
   await page.addInitScript(() => {
-    localStorage.setItem('frontline_gd_settings_v1', JSON.stringify({ firstLaunchDone: true, skipSplash: true, graphicsQuality: 'medium' }));
+    localStorage.setItem('iron_horizon_settings_v2', JSON.stringify({ firstLaunchDone: true, skipSplash: true, graphicsQuality: 'medium' }));
   });
   await page.goto(url, { waitUntil: 'networkidle' });
   await page.locator('#press-key-btn').waitFor({ state: 'visible', timeout: 30000 });

@@ -1,5 +1,5 @@
 """
-Generates the FRONTLINE: GLOBAL DOMINION original MagicaVoxel (.vox v150) asset library.
+Archived legacy generator for the pre-2.0 MagicaVoxel (.vox v150) asset library.
 Every exported file is a valid binary RIFF VOX v150 file with MAIN, SIZE, XYZI, and RGBA chunks.
 Master scale: 1 detail voxel = 0.25m (4 detail voxels = 1.0m terrain block).
 """

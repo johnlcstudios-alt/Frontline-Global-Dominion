@@ -1,4 +1,4 @@
-# FRONTLINE: GLOBAL DOMINION — Technical Architecture
+# FRONTLINE: IRON HORIZON — Technical Architecture
 
 ## 1. Engine Evaluation (Inspect First)
 | Engine | Host Availability | Voxel RTS Fit | Decision |

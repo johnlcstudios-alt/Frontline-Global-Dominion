@@ -6,12 +6,12 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>Frontline-Global-Dominion</AssemblyName>
-    <Product>FRONTLINE: GLOBAL DOMINION</Product>
+    <AssemblyName>Frontline-Iron-Horizon</AssemblyName>
+    <Product>FRONTLINE: IRON HORIZON</Product>
     <Company>JohnLC OSS</Company>
-    <Description>Voxel 3D Real-Time Strategy Game</Description>
-    <Version>1.3.0</Version>
-    <ApplicationIcon>frontline.ico</ApplicationIcon>
+    <Description>Combined Arms Real-Time Strategy Game</Description>
+    <Version>2.0.0</Version>
+    <ApplicationIcon>iron-horizon.ico</ApplicationIcon>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
@@ -23,8 +23,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="dist.zip" LogicalName="Frontline.dist.zip" />
-    <EmbeddedResource Include="frontline.ico" LogicalName="Frontline.icon.ico" />
+    <EmbeddedResource Include="dist.zip" LogicalName="IronHorizon.dist.zip" />
+    <EmbeddedResource Include="iron-horizon.ico" LogicalName="IronHorizon.icon.ico" />
   </ItemGroup>
 
 </Project>

@@ -26,7 +26,7 @@ import {
   Vec2,
   WeaponSpec,
 } from '../types/game';
-import { generateTerrain, getTerrainHeightAt } from '../voxel/terrain';
+import { generateTerrain, getTerrainHeightAt } from '../battlefield/terrain';
 import { AIController } from './AIController';
 import { findPath } from './pathfinding';
 import { SeededRNG } from './rng';
@@ -1298,7 +1298,7 @@ export class Simulation {
     }
   }
 
-  /** Infantry gain 28% damage reduction beside solid voxel cover or friendly structures. */
+  /** Infantry gain 28% damage reduction beside solid terrain cover or friendly structures. */
   private isInfantryInCover(unit: UnitEntity): boolean {
     const solidProp = this.terrain.props.some((p) =>
       (p.kind === 'rock' || p.kind === 'tree' || p.kind === 'ruin' || p.kind === 'container') && Math.hypot(p.x + 0.5 - unit.x, p.z + 0.5 - unit.z) <= 1.6

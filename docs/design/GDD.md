@@ -1,7 +1,7 @@
-# FRONTLINE: GLOBAL DOMINION — Game Design Document (GDD)
+# FRONTLINE: IRON HORIZON — Game Design Document (GDD)
 
 ## 1. High Concept
-**FRONTLINE: GLOBAL DOMINION** is an original **voxel 3D real-time strategy** game inspired by the tactical depth and asymmetric commander variety of classic modern-warfare RTS games (C&C: Generals – Zero Hour, Supreme Commander, StarCraft II, Company of Heroes, Wargame). All art, factions, commanders, units, audio, maps, and narrative are original.
+**FRONTLINE: IRON HORIZON** is an original **3D combined-arms real-time strategy** game with asymmetric factions, varied commander doctrines, base construction, economy, and large battlefield theaters. All art, factions, commanders, units, audio, maps, and narrative are original.
 
 ## 2. Pillar Comparison (Research Synthesis)
 | Reference | Strength Studied | Original Design Takeaway in Frontline |

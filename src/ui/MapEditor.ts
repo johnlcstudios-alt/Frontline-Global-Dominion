@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { BIOME_PALETTES, TILE_TYPE_INDEX } from '../data/palettes';
 import { CameraController } from '../engine/CameraController';
-import { VoxelRenderer } from '../engine/Renderer';
+import { BattlefieldRenderer } from '../engine/Renderer';
 import { BiomeId, Difficulty, FactionId, GameConfig, TerrainData } from '../types/game';
-import { ChunkedTerrainMesh, generateTerrain } from '../voxel/terrain';
+import { ChunkedTerrainMesh, generateTerrain } from '../battlefield/terrain';
 
 type BrushTool = 'raise' | 'lower' | 'water' | 'road' | 'bridge' | 'grass' | 'supplies' | 'materials';
 
@@ -65,9 +65,9 @@ function deserializeTerrain(raw: string): TerrainData | null {
   }
 }
 
-/** Interactive Voxel Map Editor: sculpt elevation, paint terrain/bridges, drop resources, undo, save/load/export JSON, and launch immediately. */
+/** Interactive battlefield editor: sculpt elevation, paint terrain/bridges, place resources, undo, save/load/export JSON, and launch immediately. */
 export class MapEditor {
-  private vr: VoxelRenderer;
+  private vr: BattlefieldRenderer;
   private cam: CameraController;
   private root: HTMLElement;
   private terrain: TerrainData;
@@ -88,7 +88,7 @@ export class MapEditor {
   private onPlay: (config: GameConfig) => void;
 
   constructor(
-    vr: VoxelRenderer,
+    vr: BattlefieldRenderer,
     root: HTMLElement,
     onBack: () => void,
     onPlay: (config: GameConfig) => void

@@ -4,13 +4,13 @@ using System.Reflection;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-namespace FrontlineLauncher;
+namespace IronHorizonLauncher;
 
 internal static class Program
 {
     public static readonly string LogPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "FrontlineGlobalDominion",
+        "FrontlineIronHorizon",
         "launcher.log"
     );
 
@@ -27,7 +27,7 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        Log("=== Frontline Launcher Starting ===");
+        Log("=== FRONTLINE: IRON HORIZON launcher starting ===");
         Application.ThreadException += (_, e) => Log($"ThreadException: {e.Exception}");
         AppDomain.CurrentDomain.UnhandledException += (_, e) => Log($"UnhandledException: {e.ExceptionObject}");
         ApplicationConfiguration.Initialize();
@@ -46,7 +46,7 @@ internal sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "FRONTLINE: GLOBAL DOMINION — Voxel 3D RTS";
+        Text = "FRONTLINE: IRON HORIZON — Real-Time Strategy";
         BackColor = Color.FromArgb(10, 16, 24);
         Width = 1440;
         Height = 860;
@@ -54,12 +54,12 @@ internal sealed class MainForm : Form
         StartPosition = FormStartPosition.CenterScreen;
         KeyPreview = true;
 
-        using (var icoStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("Frontline.icon.ico"))
+        using (var icoStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("IronHorizon.icon.ico"))
         {
             if (icoStream != null) Icon = new Icon(icoStream);
         }
 
-        LoadEmbeddedAssets("Frontline.dist.zip");
+        LoadEmbeddedAssets("IronHorizon.dist.zip");
 
         _webView = new WebView2
         {
@@ -95,7 +95,7 @@ internal sealed class MainForm : Form
         {
             var userData = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "FrontlineGlobalDominion",
+                "FrontlineIronHorizon",
                 "WebView2"
             );
             Directory.CreateDirectory(userData);
@@ -187,7 +187,7 @@ internal sealed class MainForm : Form
             Program.Log($"OnLoadAsync FAILED: {ex}");
             MessageBox.Show(
                 "Failed to initialize WebView2 runtime.\n\n" + ex.Message,
-                "FRONTLINE: GLOBAL DOMINION",
+                "FRONTLINE: IRON HORIZON",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error
             );

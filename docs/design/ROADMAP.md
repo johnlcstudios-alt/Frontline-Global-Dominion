@@ -1,4 +1,4 @@
-# FRONTLINE: GLOBAL DOMINION — Roadmap & Honest Status
+# FRONTLINE: IRON HORIZON — Roadmap & Honest Status
 
 Status legend: `[x]` Implemented & verified in this build · `[~]` Implemented foundation / partial depth · `[ ]` Planned future work
 
