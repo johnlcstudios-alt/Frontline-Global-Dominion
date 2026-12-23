@@ -4,15 +4,19 @@ import { BuildingType, FactionId, UnitSpec } from '../types/game';
 import { buildGreedyVoxelMesh, VoxelGrid } from './greedyMesher';
 import { parseVoxBuffer } from './voxParser';
 
-const sharedMaterialCache = new Map<string, THREE.MeshLambertMaterial>();
+const sharedMaterialCache = new Map<string, THREE.MeshStandardMaterial>();
 
-export function getVoxelMaterial(key = 'default', emissive = 0x000000): THREE.MeshLambertMaterial {
+export function getVoxelMaterial(key = 'default', emissive = 0x000000): THREE.MeshStandardMaterial {
   const k = `${key}_${emissive}`;
   let m = sharedMaterialCache.get(k);
   if (!m) {
-    m = new THREE.MeshLambertMaterial({
+    // Preserve the deliberately block-built palette while giving painted armor and
+    // infrastructure a consistent, restrained PBR response to the battlefield sun.
+    m = new THREE.MeshStandardMaterial({
       vertexColors: true,
       flatShading: true,
+      metalness: key.includes('terrain') ? 0 : 0.12,
+      roughness: key.includes('terrain') ? 0.94 : 0.78,
       emissive: new THREE.Color(emissive),
       emissiveIntensity: emissive ? 0.35 : 0,
     });
@@ -94,7 +98,7 @@ function makeRing(radius: number, color: number): THREE.Mesh {
   return mesh;
 }
 
-function buildInfantryParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshLambertMaterial): RiggedUnitMesh {
+function buildInfantryParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshStandardMaterial): RiggedUnitMesh {
   const root = new THREE.Group();
   const hull = new THREE.Group();
   root.add(hull);
@@ -160,7 +164,7 @@ function buildInfantryParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.Mes
   return { root, hull, leftLeg, rightLeg, weaponArm, selectionRing, hpBg, hpFill, vetGroup };
 }
 
-function buildVehicleParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshLambertMaterial): RiggedUnitMesh {
+function buildVehicleParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshStandardMaterial): RiggedUnitMesh {
   const root = new THREE.Group();
   const hull = new THREE.Group();
   root.add(hull);
@@ -313,7 +317,7 @@ function buildVehicleParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.Mesh
   return { root, hull, turret, barrel, selectionRing, hpBg, hpFill, vetGroup };
 }
 
-function buildAircraftParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshLambertMaterial): RiggedUnitMesh {
+function buildAircraftParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshStandardMaterial): RiggedUnitMesh {
   const root = new THREE.Group();
   const hull = new THREE.Group();
   root.add(hull);
@@ -428,7 +432,7 @@ function buildAircraftParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.Mes
   return { root, hull, mainRotor, tailRotor, selectionRing, hpBg, hpFill, vetGroup };
 }
 
-function buildNavalParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshLambertMaterial): RiggedUnitMesh {
+function buildNavalParted(spec: UnitSpec, pal: FactionPalette, mat: THREE.MeshStandardMaterial): RiggedUnitMesh {
   const s = spec.scale ?? 1.15;
   const frigate = spec.modelType === 'naval_frigate';
   const root = new THREE.Group();

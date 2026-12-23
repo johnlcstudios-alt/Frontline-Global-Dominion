@@ -184,7 +184,7 @@ export class GameSession {
       this.cam.target.set(rc.x, 1, rc.z);
       this.cam.yaw = rc.yaw;
       this.cam.pitch = rc.pitch;
-      this.cam.distance = rc.distance;
+      this.cam.setDistance(rc.distance, true);
       this.cam.apply(0);
     } else {
       const pSpawn = sim.terrain.spawns[0];
@@ -417,6 +417,7 @@ export class GameSession {
     const aliveUnits = new Set<number>();
     for (const u of this.sim.units) {
       aliveUnits.add(u.id);
+      const spec = getUnitSpec(u.specId);
       let rig = this.unitMeshes.get(u.id);
       if (!rig) {
         rig = createUnitMesh(getUnitSpec(u.specId));
@@ -432,6 +433,16 @@ export class GameSession {
       if (rig.barrel) rig.barrel.position.z = 0.45 - u.recoil * 0.25;
       if (rig.mainRotor) rig.mainRotor.rotation.y += dt * 26;
       if (rig.tailRotor) rig.tailRotor.rotation.x += dt * 32;
+      if (spec.category === 'vehicle' && !spec.isFlying) {
+        // Low amplitude deterministic suspension travel gives ground armor mass
+        // while keeping the silhouette and selection markers easy to read.
+        const speed = Math.hypot(u.vx, u.vz);
+        const travel = Math.min(1, speed / Math.max(0.1, spec.speed));
+        const damageLean = u.hp < u.maxHp * 0.3 ? 0.012 : 0;
+        rig.hull.position.y = Math.sin(u.animPhase * 1.7) * (0.008 + travel * 0.035) - damageLean;
+      } else if (!spec.isFlying) {
+        rig.hull.position.y = 0;
+      }
       if (rig.leftLeg && rig.rightLeg) {
         const swing = Math.sin(u.animPhase) * (Math.hypot(u.vx, u.vz) > 0.2 ? 0.55 : 0);
         rig.leftLeg.rotation.x = swing;

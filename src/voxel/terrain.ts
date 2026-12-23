@@ -201,11 +201,13 @@ export class ChunkedTerrainMesh {
     const pal = BIOME_PALETTES[this.terrain.biome];
     const wg = new THREE.PlaneGeometry(this.terrain.width, this.terrain.height);
     wg.rotateX(-Math.PI / 2);
-    const wm = new THREE.MeshLambertMaterial({
+    const wm = new THREE.MeshStandardMaterial({
       color: pal.water,
       transparent: true,
       opacity: 0.78,
       flatShading: true,
+      metalness: 0.08,
+      roughness: 0.24,
     });
     this.waterMesh = new THREE.Mesh(wg, wm);
     this.waterMesh.position.set(this.terrain.width * 0.5, 0.42, this.terrain.height * 0.5);
