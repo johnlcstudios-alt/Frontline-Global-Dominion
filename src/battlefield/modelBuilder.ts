@@ -91,6 +91,19 @@ function makeRing(radius: number, color: number): THREE.Mesh {
   const m = new THREE.Mesh(new THREE.RingGeometry(radius * .9, radius, 48), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .9, side: THREE.DoubleSide }));
   m.rotation.x = -Math.PI / 2; m.position.y = .08; m.visible = false; return m;
 }
+function addRankStar(parent: THREE.Group, x: number): THREE.Mesh {
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+    const radius = i % 2 === 0 ? .095 : .042;
+    const px = Math.cos(angle) * radius, py = Math.sin(angle) * radius;
+    if (i === 0) shape.moveTo(px, py); else shape.lineTo(px, py);
+  }
+  shape.closePath();
+  const star = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: '#f2c35b', side: THREE.DoubleSide, depthTest: false }));
+  star.position.set(x, 0, 0); star.renderOrder = 1000; parent.add(star);
+  return star;
+}
 
 function buildUnit(spec: UnitSpec, pal: FactionPalette): RiggedUnitMesh {
   const root = new THREE.Group(), hull = new THREE.Group(); root.add(hull);
@@ -209,6 +222,48 @@ function buildUnit(spec: UnitSpec, pal: FactionPalette): RiggedUnitMesh {
           }
         }
       }
+      // Role-specific hull equipment gives APCs and IFVs different read-at-a-glance
+      // construction even before faction paint or the weapon turret is considered.
+      if (spec.modelType === 'apc') {
+        detailedBox(hull, [.62, .32, .72], paint, [0, .55, -.23]);
+        for (const side of [-1, 1]) {
+          const port = box(hull, [.035, .07, .12], pal.dark, [side * .326, .53, -.18]);
+          port.rotation.y = side * .08;
+        }
+        box(hull, [.5, .045, .08], pal.metal, [0, .39, -.68]);
+        for (const x of [-.2, .2]) box(hull, [.035, .11, .035], pal.hazard, [x, .48, -.7]);
+      } else if (spec.modelType === 'ifv') {
+        detailedBox(hull, [.58, .2, .56], paint, [0, .59, -.18]);
+        box(hull, [.68, .1, .1], pal.team, [0, .68, -.2]);
+        for (const side of [-1, 1]) {
+          cylinder(hull, .055, .045, .13, pal.metal, [side * .42, .53, -.15], 10).rotation.x = Math.PI / 2;
+          sphere(hull, [.055, .045, .04], pal.glass, [side * .42, .53, -.15], 10);
+        }
+      } else if (spec.modelType === 'artillery') {
+        box(hull, [.46, .12, .12], pal.dark, [0, .2, -.75]);
+        for (const side of [-1, 1]) {
+          const stabilizer = box(hull, [.07, .08, .5], pal.metal, [side * .48, .16, -.63]);
+          stabilizer.rotation.y = side * .18;
+          cylinder(hull, .035, .035, .11, pal.dark, [side * .48, .12, -.84], 10);
+        }
+      }
+      // Faction kits add structural identity: Helios sensor pods, Iron Pact
+      // applique armor, and Meridian field packs/antenna. These are real meshes.
+      if (spec.faction === 'helios') {
+        for (const side of [-1, 1]) {
+          detailedBox(hull, [.13, .13, .23], mat(pal.secondary), [side * .49, .55, -.28]);
+          sphere(hull, [.045, .045, .045], pal.glass, [side * .49, .61, -.27], 10);
+        }
+      } else if (spec.faction === 'iron_pact') {
+        for (const side of [-1, 1]) {
+          detailedBox(hull, [.08, .32, .62], mat(pal.teamDark), [side * .5, .39, -.05]);
+          for (const z of [-.25, .12]) cylinder(hull, .025, .025, .025, pal.metal, [side * .55, .39, z], 8);
+        }
+      } else {
+        box(hull, [.25, .2, .2], pal.hazard, [.31, .51, -.45]);
+        box(hull, [.19, .16, .18], pal.dark, [-.32, .48, -.47]);
+        cylinder(hull, .018, .018, .32, pal.metal, [-.3, .77, -.42], 8);
+      }
       const truck = spec.modelType === 'supply_truck';
       if (!truck && spec.modelType !== 'technical') {
         turret = new THREE.Group(); turret.position.set(0, .54, -.08); hull.add(turret);
@@ -222,6 +277,12 @@ function buildUnit(spec: UnitSpec, pal: FactionPalette): RiggedUnitMesh {
         const gun = cylinder(barrel, .052, .038, gunLength, pal.metal, [0, 0, gunLength * .45], 14); gun.rotation.x = Math.PI / 2;
         cylinder(barrel, .066, .052, .14, pal.dark, [0, 0, gunLength * .9], 14).rotation.x = Math.PI / 2;
         cylinder(barrel, .07, .07, .026, pal.metal, [0, 0, gunLength * .97], 16).rotation.x = Math.PI / 2;
+        // Small capped armor studs make the military hardware read as carefully assembled
+        // brick-built kits while the low hull, tracks, optics, and weapon silhouettes stay grounded.
+        const turretTop = .54 + .16 + .12;
+        for (const x of [-.2, .2]) for (const z of [-.22, .22]) {
+          cylinder(turret, .045, .045, .035, accent, [x, turretTop, z], 10);
+        }
       }
       if (spec.modelType === 'missile_car' || spec.modelType === 'mlrs' || spec.modelType === 'mobile_aa') {
         const launcher = new THREE.Group(); launcher.position.set(0, .62, -.12); hull.add(launcher);
@@ -242,7 +303,13 @@ function buildUnit(spec: UnitSpec, pal: FactionPalette): RiggedUnitMesh {
   const selectionRing = makeRing(radius, pal.teamRing);
   const hpBg = makeBar(radius * 1.5, .12, 0x141b22), hpFill = makeBar(radius * 1.42, .08, 0x67dc78);
   hpBg.position.y = spec.category === 'infantry' ? 1.48 : 1.42; hpFill.position.y = hpBg.position.y; hpBg.visible = hpFill.visible = false;
-  const vetGroup = new THREE.Group(); vetGroup.position.y = 1.7; root.add(selectionRing, hpBg, hpFill, vetGroup);
+  const vetGroup = new THREE.Group();
+  vetGroup.position.y = spec.category === 'infantry' ? 1.55 : 1.7;
+  addRankStar(vetGroup, -.11);
+  addRankStar(vetGroup, .11);
+  vetGroup.children[1].visible = false;
+  vetGroup.visible = false;
+  root.add(selectionRing, hpBg, hpFill, vetGroup);
   return { root, hull, turret, barrel, mainRotor, tailRotor, leftLeg, rightLeg, weaponArm, selectionRing, hpBg, hpFill, vetGroup };
 }
 
@@ -265,6 +332,10 @@ export function createBuildingMesh(type: BuildingType, faction: FactionId, footp
     const shell = detailedBox(body, [w * .82, height, d * .78], main, [0, .3 + height / 2, 0]);
     // Concrete parapet and restrained faction identification keep the roof and walls functional.
     detailedBox(body, [w * .88, .1, d * .82], darkConcrete, [0, .32 + height, 0]);
+    // Modular roof caps echo scale model construction without turning the bases into toys.
+    for (const x of [-1, 1]) for (const z of [-1, 1]) {
+      cylinder(body, .055, .055, .04, pal.metal, [x * w * .31, .39 + height, z * d * .27], 10);
+    }
     const badge = detailedBox(body, [w * .24, .24, .045], mat(pal.team, .08, .78), [0, .6 + height * .28, d * .397]);
     badge.castShadow = false;
     box(body, [w * .88, .1, .09], pal.dark, [0, .37, d * .42]);

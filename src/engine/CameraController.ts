@@ -4,6 +4,7 @@ export class CameraController {
   readonly camera: THREE.PerspectiveCamera;
   target = new THREE.Vector3(32, 1, 32);
   distance = 36;
+  private targetDistance = 36;
   yaw = Math.PI * 0.25; // classic isometric 45° angle
   pitch = 0.88; // ~50° tilt down
   minDistance = 14;
@@ -56,7 +57,7 @@ export class CameraController {
   };
   private onWheel = (e: WheelEvent) => {
     if (e.target !== this.boundEl && !this.boundEl.contains(e.target as Node)) return;
-    this.distance = Math.max(this.minDistance, Math.min(this.maxDistance, this.distance + Math.sign(e.deltaY) * 3.5));
+    this.targetDistance = Math.max(this.minDistance, Math.min(this.maxDistance, this.targetDistance + Math.sign(e.deltaY) * 3.5));
   };
   private onMouseLeave = () => {
     this.mousePos.x = -1;
@@ -86,7 +87,12 @@ export class CameraController {
   focusOn(x: number, z: number, dist?: number): void {
     this.target.x = Math.max(4, Math.min(this.bounds - 4, x));
     this.target.z = Math.max(4, Math.min(this.bounds - 4, z));
-    if (dist !== undefined) this.distance = Math.max(this.minDistance, Math.min(this.maxDistance, dist));
+    if (dist !== undefined) this.setDistance(dist);
+  }
+
+  setDistance(distance: number, immediate = false): void {
+    this.targetDistance = Math.max(this.minDistance, Math.min(this.maxDistance, distance));
+    if (immediate) this.distance = this.targetDistance;
   }
 
   shake(strength: number, duration = 0.25): void {
@@ -95,6 +101,8 @@ export class CameraController {
   }
 
   update(dt: number, allowInput = true): void {
+    // Damped wheel zoom and event focus stay smooth at any render frame rate.
+    this.distance += (this.targetDistance - this.distance) * (1 - Math.exp(-dt * 11));
     if (allowInput) {
       let forward = 0;
       let right = 0;

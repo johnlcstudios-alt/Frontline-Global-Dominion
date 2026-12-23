@@ -184,7 +184,7 @@ export class GameSession {
       this.cam.target.set(rc.x, 1, rc.z);
       this.cam.yaw = rc.yaw;
       this.cam.pitch = rc.pitch;
-      this.cam.distance = rc.distance;
+      this.cam.setDistance(rc.distance, true);
       this.cam.apply(0);
     } else {
       const pSpawn = sim.terrain.spawns[0];
@@ -417,6 +417,7 @@ export class GameSession {
     const aliveUnits = new Set<number>();
     for (const u of this.sim.units) {
       aliveUnits.add(u.id);
+      const spec = getUnitSpec(u.specId);
       let rig = this.unitMeshes.get(u.id);
       if (!rig) {
         rig = createUnitMesh(getUnitSpec(u.specId));
@@ -432,6 +433,19 @@ export class GameSession {
       if (rig.barrel) rig.barrel.position.z = 0.45 - u.recoil * 0.25;
       if (rig.mainRotor) rig.mainRotor.rotation.y += dt * 26;
       if (rig.tailRotor) rig.tailRotor.rotation.x += dt * 32;
+      if (spec.category === 'vehicle' && !spec.isFlying) {
+        // Restrained deterministic suspension motion adds weight without hiding
+        // the brick-built unit silhouette or changing simulation state.
+        const speed = Math.hypot(u.vx, u.vz);
+        const travel = Math.min(1, speed / Math.max(0.1, spec.speed));
+        const damageLean = u.hp < u.maxHp * 0.3 ? 0.012 : 0;
+        rig.hull.position.y = Math.sin(u.animPhase * 1.7) * (0.008 + travel * 0.035) - damageLean;
+      } else if (!spec.isFlying) {
+        rig.hull.position.y = 0;
+      }
+      rig.vetGroup.visible = u.veterancy > 0;
+      rig.vetGroup.quaternion.copy(this.vr.camera.quaternion);
+      rig.vetGroup.children[1].visible = u.veterancy > 1;
       if (rig.leftLeg && rig.rightLeg) {
         const swing = Math.sin(u.animPhase) * (Math.hypot(u.vx, u.vz) > 0.2 ? 0.55 : 0);
         rig.leftLeg.rotation.x = swing;
@@ -594,6 +608,7 @@ export class GameSession {
     this.root.innerHTML = `
       <div class="hud-top">
         <div class="res-group">
+          <span class="brand-chip" title="The next frontline in the Global Dominion universe">FRONTLINE <i>GLOBAL DOMINION</i> / IRON HORIZON</span>
           <span class="badge" style="color:${FACTIONS[pTeam.faction].accentColor}">${FACTIONS[pTeam.faction].shortName}</span>
           <span class="res-pill" title="Supplies — earned by harvesters and supply drops">💰 <b id="hud-sup">0</b> <span class="inc" id="hud-sup-i">+0</span></span>
           <span class="res-pill" title="Fuel — produced by refineries and captured oil derricks">⛽ <b id="hud-fuel">0</b> <span class="inc" id="hud-fuel-i">+0</span></span>

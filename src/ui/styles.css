@@ -206,6 +206,14 @@ html, body {
   text-transform: uppercase;
 }
 
+.brand-lineage {
+  margin-top: 4px;
+  color: #b9c6cc;
+  font-size: 0.68em;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
 .menu-nav {
   grid-column: 1;
   grid-row: 2;
@@ -419,6 +427,24 @@ html, body {
   gap: 14px;
   font-weight: 700;
 }
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid rgba(240, 184, 72, 0.42);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: 3px;
+  background: linear-gradient(110deg, rgba(102, 74, 29, 0.4), rgba(19, 29, 39, 0.8));
+  color: #e9edf0;
+  font-size: 0.65em;
+  font-weight: 900;
+  letter-spacing: 0.075em;
+  white-space: nowrap;
+}
+
+.brand-chip i { color: var(--accent-gold); font-style: normal; }
 
 .res-pill {
   display: flex;
@@ -870,6 +896,7 @@ html, body {
 .debrief-stats b { color: #fff; font-size: 1.04em; }
 .debrief-stats small { color: var(--text-dim); font-size: .68em; margin-top: 2px; }
 @media (max-width: 760px) { .training-guide { top: 92px; width: min(300px, 56vw); } .debrief-stats { grid-template-columns: repeat(2, minmax(72px, 1fr)); } }
+@media (max-width: 1280px) { .brand-chip { display: none; } }
 
 /* ---- ATTRACT MODE (live AI-vs-AI title backdrop) ---- */
 #ui-root.attract .hud-top,

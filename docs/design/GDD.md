@@ -1,7 +1,7 @@
 # FRONTLINE: IRON HORIZON — Game Design Document (GDD)
 
 ## 1. High Concept
-**FRONTLINE: IRON HORIZON** is an original **3D combined-arms real-time strategy** game with asymmetric factions, varied commander doctrines, base construction, economy, and large battlefield theaters. All art, factions, commanders, units, audio, maps, and narrative are original.
+**FRONTLINE: IRON HORIZON** is the next frontline in the **FRONTLINE: GLOBAL DOMINION** universe: a 3D combined-arms RTS with asymmetric factions, commander doctrines, base construction, economy, and large theaters. Its realistic military miniature art uses grounded silhouettes and materials with restrained brick-built armor details. All art, factions, commanders, units, audio, maps, and narrative are original.
 
 ## 2. Pillar Comparison (Research Synthesis)
 | Reference | Strength Studied | Original Design Takeaway in Frontline |

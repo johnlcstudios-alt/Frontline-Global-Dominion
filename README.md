@@ -4,7 +4,7 @@
 
 # FRONTLINE: IRON HORIZON
 
-### A combined-arms real-time strategy game by **JohnLC OSS**
+### The next FRONTLINE: GLOBAL DOMINION battlefield by **JohnLC OSS**
 
 Build a forward base, coordinate armor, infantry, aircraft, and naval forces, and fight across eight battlefield theaters.
 
@@ -16,7 +16,9 @@ Build a forward base, coordinate armor, infantry, aircraft, and naval forces, an
 
 </div>
 
-**FRONTLINE: IRON HORIZON** is a 3D RTS built with TypeScript, Three.js, and WebGL2. Version 2.0 brings a new identity and a rebuilt battlefield presentation, including continuous terrain, faction-specific military models, role-based unit silhouettes, grounded materials, and an updated Windows launcher.
+**FRONTLINE: IRON HORIZON** is the next frontline in the **FRONTLINE: GLOBAL DOMINION** universe, built with TypeScript, Three.js, and WebGL2. It carries forward Global Dominion's three asymmetric armies, nine commander doctrines, combined-arms warfare, campaign theaters, resource convoys, and superweapon duels. The battlefield uses realistic military silhouettes with a brick-built miniature finish: grounded materials and lighting, layered armor plates, clipped edges, and small construction studs.
+
+The game expands the classic general-command RTS loop with commander-specific support powers, rank-gated abilities, supply hauling, vehicle veterancy, researchable faction upgrades, strategic-point control, timed superweapons, and a nine-commander challenge ladder. These systems build on the genre's recognizable mechanics with original factions, commanders, units, maps, missions, and visual design.
 
 ## Screenshots
 

@@ -243,8 +243,9 @@ export class MainMenu {
     this.root.innerHTML = `
       <div class="menu-screen">
         <div class="menu-brand">
-          <div class="tag">JohnLC OSS · Combined Arms Real-Time Strategy</div>
+          <div class="tag">JOHNLC OSS · A FRONTLINE: GLOBAL DOMINION GAME</div>
           <h1>FRONTLINE: IRON HORIZON</h1>
+          <div class="brand-lineage">GLOBAL DOMINION DNA · THREE ARMIES · NINE COMMAND DOCTRINES</div>
         </div>
 
         <nav class="menu-nav" id="menu-nav" aria-label="Main menu">
@@ -267,7 +268,8 @@ export class MainMenu {
               <span class="badge">3 Factions</span>
               <span class="badge">9 Commanders</span>
               <span class="badge">8 Theaters</span>
-              <span class="badge green">Combined Arms</span>
+              <span class="badge green">Global Dominion DNA</span>
+              <span class="badge">General Challenge</span>
             </div>
             <div class="menu-keys-hint">↑/↓ select · Enter confirm · Esc close dialog · Mouse supported</div>
           </div>

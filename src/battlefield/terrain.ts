@@ -296,7 +296,14 @@ export class ChunkedTerrainMesh {
           if (vt === TILE_TYPE_INDEX.shallow) return .38;
           return Math.max(.08, (this.terrain.elevation[vk] - this.terrain.craters[vk] * .5) * .5);
         };
-        const c = typeof color === 'string' ? new THREE.Color(color) : color, base = positions.length / 3;
+        const c = (typeof color === 'string' ? new THREE.Color(color) : color).clone();
+        // Stable low amplitude variation breaks up the painted miniature ground
+        // without flicker and keeps roads, concrete, water, and craters coherent.
+        let hash = Math.imul(tx + 1, 0x45d9f3b) ^ Math.imul(tz + 1, 0x119de1f3) ^ this.terrain.width;
+        hash = Math.imul(hash ^ (hash >>> 16), 0x45d9f3b);
+        const variation = 0.965 + ((hash >>> 8) & 255) / 255 * 0.07;
+        c.multiplyScalar(variation);
+        const base = positions.length / 3;
         const points: [number, number][] = [[lx, lz], [lx + 1, lz], [lx + 1, lz + 1], [lx, lz + 1]];
         for (const [px, pz] of points) {
           const py = y(px, pz);

@@ -11,6 +11,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "vox": "node scripts/generate_vox_library.mjs",
+    "audit:assets": "node scripts/audit_assets.mjs",
     "screenshots": "node scripts/capture_readme_screenshots.mjs",
     "build:exe": "npm run build && node desktop/prepare_assets.mjs && dotnet publish desktop/IronHorizonLauncher.csproj -c Release -o release"
   },
